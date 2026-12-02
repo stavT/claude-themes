@@ -1,6 +1,7 @@
 import json
 import re
 import shutil
+import time
 from pathlib import Path
 
 class ConfigError(Exception):
@@ -35,6 +36,21 @@ def backup_once(path: Path) -> None:
     shutil.copy2(path, backup)
 
 
+def backup_timestamped(path: Path) -> None:
+    if not path.exists():
+        return
+    stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    backup = Path(str(path) + f".themes-bak.{stamp}")
+    if backup.exists():
+        return
+    shutil.copy2(path, backup)
+
+
+def snapshot_config(path: Path) -> None:
+    backup_once(path)
+    backup_timestamped(path)
+
+
 def apply_status_line(doc, block):
     current = {} if doc is None else dict(doc)
     status = current.get("statusLine")
@@ -48,19 +64,21 @@ def apply_status_line(doc, block):
     return current, "foreign"
 
 
-_THEME_LINE = re.compile(r"^\s*theme\s*=")
-
-
 def set_theme_line(text: str, theme_id: str) -> str:
+    return set_assignment(text, "theme", theme_id)
+
+
+def set_assignment(text: str, key: str, value: str) -> str:
+    pattern = re.compile(rf"^\s*{re.escape(key)}\s*=")
     lines = text.splitlines()
     replaced = False
     output = []
     for line in lines:
-        if not replaced and not line.lstrip().startswith("#") and _THEME_LINE.match(line):
-            output.append(f"theme = {theme_id}")
+        if not replaced and not line.lstrip().startswith("#") and pattern.match(line):
+            output.append(f"{key} = {value}")
             replaced = True
         else:
             output.append(line)
     if not replaced:
-        output.append(f"theme = {theme_id}")
+        output.append(f"{key} = {value}")
     return "\n".join(output) + "\n"

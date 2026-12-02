@@ -1,0 +1,16 @@
+# Changelog
+
+## 0.2.0
+
+- Claude Code marketplace `claude-themes` and plugin `themes`, with `/themes:theme` and a user-level `/theme` command installed by `themes install`.
+- Animated half-block banner in the status line. Styles: `full`, `compact`, `minimal`.
+- Session label and a per-project `.claude-theme.json`.
+- Status-line moods from Bash test hooks, plus an end-of-turn line.
+- Themed `spinnerVerbs` on `themes use`. Persona stays off unless `themes persona enable`.
+- Ghostty `custom-shader`, iTerm2 profile, and Terminal.app palette export. Timestamped backups and `themes uninstall`.
+- Sixth theme, `jungle`, with a fireflies shader.
+
+## 0.1.0
+
+- `themes list`, `themes install`, `themes use`, and `themes preview`.
+- Spock, TARDIS, Rebel, Dune, and Monolith.

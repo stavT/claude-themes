@@ -1,0 +1,186 @@
+{
+  "$schema": "https://raw.githubusercontent.com/system643/claude-code-themes/main/docs/theme.schema.json",
+  "id": "jungle",
+  "name": "Jungle",
+  "tagline": "Fireflies under a dark canopy",
+  "emoji": "\ud83c\udf3f",
+  "description": "A dark canopy on the right, moss underfoot, and amber fireflies that change places.",
+  "universe": "Night jungle",
+  "author": "themes",
+  "tags": [
+    "jungle",
+    "forest",
+    "night"
+  ],
+  "colors": {
+    "accent": "#E6B15A",
+    "secondary": "#A3C48A",
+    "muted": "#9BB0A0"
+  },
+  "banner": [
+    "  /\\/\\    ",
+    " |||||    ",
+    "  \\__/    "
+  ],
+  "pixelArt": {
+    "palette": {
+      "l": "#1E4A32",
+      "t": "#6B4423",
+      "m": "#3E5A40",
+      "a": "#E6B15A",
+      "f": "#F6E27A",
+      "r": "#E07A6A"
+    },
+    "fps": 4,
+    "frames": [
+      [
+        "..............lll...",
+        ".............lllll..",
+        "............lllllll.",
+        "...........llltlll..",
+        "..........llttttll..",
+        ".........llttttttl..",
+        "............tta.tt..",
+        "............tttt....",
+        "...........tttttt...",
+        "..........mmmmmmm...",
+        "........mmmmmmmmmm..",
+        "......mmmmmmmmmmmm.."
+      ],
+      [
+        "..............lll...",
+        ".............lllll..",
+        "............lllllll.",
+        "...........llltlll..",
+        "..........llttttll..",
+        ".........llttttttl..",
+        "............tt.ftt..",
+        "............tttt....",
+        "...........tttttt...",
+        "..........mmmmmmm...",
+        "........mmmmmmmmmm..",
+        "......mmmmmmmmmmmm.."
+      ],
+      [
+        "..............lll...",
+        ".............lllll..",
+        "............lllllll.",
+        "...........llltlll..",
+        "..........llttttll..",
+        ".........llttttttl..",
+        "............ttf.tt..",
+        "............tttt....",
+        "...........tttttt...",
+        "..........mmmmmmm...",
+        "........mmmmmmmmmm..",
+        "......mmmmmmmmmmmm.."
+      ],
+      [
+        "..............lll...",
+        ".............lllll..",
+        "............lllllll.",
+        "...........llltlll..",
+        "..........llttttll..",
+        ".........llttttttl..",
+        "............tta.tt..",
+        "............tttt....",
+        "...........tttttt...",
+        "..........mmmmmmm...",
+        "........mmmmmmmmmm..",
+        "......mmmmmmmmmmmm.."
+      ]
+    ]
+  },
+  "quotes": [
+    "The canopy keeps its own hours.",
+    "A firefly is a small lamp.",
+    "Moss takes the long path.",
+    "Step over the root.",
+    "The amber light moves.",
+    "Leave the trail where you found it."
+  ],
+  "spinnerVerbs": [
+    "Foraging",
+    "Prowling",
+    "Swinging",
+    "Listening to the leaves",
+    "Following the amber light"
+  ],
+  "durationLines": [
+    "Wandered for {d}",
+    "Settled in {d}"
+  ],
+  "status": {
+    "idle": "canopy quiet",
+    "working": "moving through leaves"
+  },
+  "welcome": "Jungle: the fireflies are out.",
+  "persona": [
+    "You speak quietly, with at most one image of leaves, moss, or a firefly per reply. You do not claim to be an animal or a guide from a film, and you do not quote one."
+  ],
+  "moods": {
+    "error": {
+      "status": "path lost",
+      "quotes": [
+        "Stop. The marker failed."
+      ],
+      "frames": [
+        [
+          "..............rrr...",
+          ".............rrrrr..",
+          "............rrrrrrr.",
+          "...........rrrtlll..",
+          "..........llttttll..",
+          ".........llttttttl..",
+          "............tt..tt..",
+          "............tttt....",
+          "...........tttttt...",
+          "..........mmmmmmm...",
+          "........mmmmmmmmmm..",
+          "......mmmmmmmmmmmm.."
+        ]
+      ]
+    },
+    "success": {
+      "status": "trail clear",
+      "quotes": [
+        "The path holds."
+      ]
+    }
+  },
+  "wallpapers": [
+    {
+      "name": "Fireflies under a dark canopy",
+      "file": "assets/wallpaper.jpg"
+    }
+  ],
+  "terminal": {
+    "name": "Claude \u00b7 Jungle",
+    "background": "#0C1410",
+    "foreground": "#E7F2E4",
+    "cursorColor": "#E6B15A",
+    "selectionBackground": "#3C3720",
+    "black": "#1E2621",
+    "red": "#E07A6A",
+    "green": "#8FCB8A",
+    "yellow": "#E6C36A",
+    "blue": "#7EAEA8",
+    "purple": "#C4B0D4",
+    "cyan": "#8FD0C0",
+    "white": "#E7F2E4",
+    "brightBlack": "#6D726F",
+    "brightRed": "#EBA99E",
+    "brightGreen": "#B6DDB3",
+    "brightYellow": "#EFD89E",
+    "brightBlue": "#ABCAC6",
+    "brightPurple": "#D9CCE3",
+    "brightCyan": "#B6E0D6",
+    "brightWhite": "#FFFFFF",
+    "effects": {
+      "backgroundImage": "assets/wallpaper.jpg",
+      "backgroundImageOpacity": 0.85,
+      "backgroundImageStretchMode": "uniformToFill",
+      "shader": "fireflies"
+    }
+  }
+}

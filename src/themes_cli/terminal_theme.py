@@ -66,6 +66,45 @@ def iterm_profile(theme: Theme) -> dict:
     return profile
 
 
+def with_wallpaper(profile: dict, path: str) -> dict:
+    updated = dict(profile)
+    updated["Background Image Location"] = path
+    return updated
+
+
+def terminal_app_plist(theme: Theme, wallpaper: str | None = None) -> str:
+    terminal = theme.raw["terminal"]
+    colors = [
+        ("background", terminal["background"]),
+        ("foreground", terminal["foreground"]),
+        ("cursor", terminal["cursorColor"]),
+        ("selection", terminal["selectionBackground"]),
+    ]
+    for index, key in enumerate(_ANSI):
+        colors.append((f"ansi{index}", terminal[key]))
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">',
+        '<plist version="1.0"><dict>',
+        "<key>name</key>",
+        f"<string>Claude · {theme.name}</string>",
+        "<key>type</key><string>Window Settings</string>",
+        "<key>ProfileCurrentVersion</key><real>2.07</real>",
+    ]
+    for name, hex_color in colors:
+        red, green, blue = (int(hex_color.lstrip("#")[i : i + 2], 16) / 255 for i in (0, 2, 4))
+        lines.append(f"<key>{name}</key><dict>")
+        lines.append(f"<key>Red Component</key><real>{red}</real>")
+        lines.append(f"<key>Green Component</key><real>{green}</real>")
+        lines.append(f"<key>Blue Component</key><real>{blue}</real>")
+        lines.append("<key>Color Space</key><string>sRGB</string></dict>")
+    if wallpaper:
+        lines.append("<key>BackgroundImagePath</key>")
+        lines.append(f"<string>{wallpaper}</string>")
+    lines.append("</dict></plist>")
+    return "\n".join(lines) + "\n"
+
+
 def osc_payload(theme: Theme) -> str:
     terminal = theme.raw["terminal"]
     chunks = [

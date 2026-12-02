@@ -3,8 +3,17 @@ import sys
 import time
 from pathlib import Path
 
-from themes_cli.files import ConfigError, atomic_write, backup_once, read_json_object, set_theme_line
-from themes_cli.terminal_theme import ghostty_body, iterm_profile, osc_payload
+from themes_cli.assets import install_shader, install_wallpaper
+from themes_cli.files import (
+    ConfigError,
+    atomic_write,
+    backup_once,
+    read_json_object,
+    set_assignment,
+    set_theme_line,
+    snapshot_config,
+)
+from themes_cli.terminal_theme import ghostty_body, iterm_profile, osc_payload, terminal_app_plist, with_wallpaper
 from themes_cli.theme import failing_contrast, load_pack
 
 
@@ -42,8 +51,12 @@ def use_theme(home: Path, pack: Path, theme_id: str, stdout, is_tty: bool) -> in
         "muted": colors["muted"],
         "foreground": terminal["foreground"],
         "background": terminal["background"],
+        "banner": "full",
         "at": now,
     }
+    snapshot_config(ambiance_config)
+    snapshot_config(claude_settings)
+    snapshot_config(home / ".config" / "ghostty" / "config")
     atomic_write(home / ".themes" / "active.json", json.dumps(active, indent=2) + "\n")
     ambiance = {} if ambiance_doc is None else dict(ambiance_doc)
     ambiance["defaultTheme"] = theme.id
@@ -60,15 +73,27 @@ def use_theme(home: Path, pack: Path, theme_id: str, stdout, is_tty: bool) -> in
                 )
     claude = {} if claude_doc is None else dict(claude_doc)
     claude["theme"] = f"custom:{theme.id}"
+    verbs = theme.raw.get("spinnerVerbs")
+    if isinstance(verbs, list) and verbs:
+        claude["spinnerVerbs"] = {"mode": "replace", "verbs": verbs}
     if claude_settings.exists():
         backup_once(claude_settings)
     atomic_write(claude_settings, json.dumps(claude, indent=2) + "\n")
     for item in themes:
+        wallpaper = install_wallpaper(home, item.id)
+        profile = iterm_profile(item)
+        if wallpaper is not None:
+            profile = with_wallpaper(profile, str(wallpaper))
         atomic_write(home / ".themes" / "terminals" / "ghostty" / item.id, ghostty_body(item))
         atomic_write(
             home / ".themes" / "terminals" / "iterm" / f"{item.id}.json",
-            json.dumps(iterm_profile(item), indent=2) + "\n",
+            json.dumps(profile, indent=2) + "\n",
         )
+        atomic_write(
+            home / ".themes" / "terminals" / "terminal" / f"{item.id}.terminal",
+            terminal_app_plist(item, str(wallpaper) if wallpaper else None),
+        )
+        install_shader(home, item.id)
     ghostty_dir = home / ".config" / "ghostty"
     if ghostty_dir.is_dir():
         atomic_write(ghostty_dir / "themes" / theme.id, ghostty_body(theme))
@@ -76,14 +101,32 @@ def use_theme(home: Path, pack: Path, theme_id: str, stdout, is_tty: bool) -> in
         current = config.read_text() if config.exists() else ""
         if config.exists():
             backup_once(config)
-        atomic_write(config, set_theme_line(current, theme.id))
+        updated = set_theme_line(current, theme.id)
+        shader = home / ".themes" / "shaders" / f"{theme.id}.glsl"
+        if shader.is_file():
+            updated = set_assignment(updated, "custom-shader", str(shader))
+        wallpaper = home / ".themes" / "wallpapers" / f"{theme.id}.jpg"
+        if wallpaper.is_file():
+            updated = set_assignment(updated, "background-image", str(wallpaper))
+            updated = set_assignment(updated, "background-image-opacity", "0.85")
+        atomic_write(config, updated)
+    else:
+        print("Ghostty config directory is absent; skipped the live Ghostty file", file=sys.stderr)
     iterm_dir = home / "Library" / "Application Support" / "iTerm2"
     if iterm_dir.is_dir():
-        profiles = [iterm_profile(item) for item in themes]
+        profiles = []
+        for item in themes:
+            profile = iterm_profile(item)
+            wallpaper = home / ".themes" / "wallpapers" / f"{item.id}.jpg"
+            if wallpaper.is_file():
+                profile = with_wallpaper(profile, str(wallpaper))
+            profiles.append(profile)
         atomic_write(
             iterm_dir / "DynamicProfiles" / "themes.json",
             json.dumps({"Profiles": profiles}, indent=2) + "\n",
         )
+    else:
+        print("iTerm2 support directory is absent; skipped the live iTerm2 file", file=sys.stderr)
     if is_tty:
         stdout.write(osc_payload(theme))
     return 0

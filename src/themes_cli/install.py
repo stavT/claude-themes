@@ -5,12 +5,39 @@ import subprocess
 import sys
 from pathlib import Path
 
+from themes_cli.assets import SHADER_FOR, install_shader, install_wallpaper
 from themes_cli.claude_theme import claude_document
-from themes_cli.files import ConfigError, apply_status_line, atomic_write, backup_once, read_json_object
+from themes_cli.files import (
+    ConfigError,
+    apply_status_line,
+    atomic_write,
+    backup_once,
+    read_json_object,
+    snapshot_config,
+)
 from themes_cli.terminal_theme import ghostty_body, iterm_profile
 from themes_cli.theme import failing_contrast, load_pack
 
 PLUGIN_LINE = "claude plugin install ambiance --marketplace sytem643/claude-code-themes"
+COMMAND_MARKER = "themes-cli-command"
+THEME_COMMAND = """---
+description: List themes or switch the active one
+argument-hint: "[id|full|compact|minimal]"
+allowed-tools: Bash(themes *)
+---
+
+<!-- themes-cli-command -->
+
+The user wants the active CLI theme changed. Arguments: $ARGUMENTS
+
+Run exactly one command and show its output:
+
+- No arguments: `themes list`
+- `full`, `compact`, or `minimal`: `themes banner` with that word
+- Any other argument: `themes use` with that id
+
+Leave persona off unless the user asks for it. Do not add any marketplace other than stavT/claude-themes.
+"""
 
 
 def install(home: Path, pack: Path, probe=None) -> int:
@@ -31,6 +58,8 @@ def install(home: Path, pack: Path, probe=None) -> int:
     except ConfigError as exc:
         print(str(exc), file=sys.stderr)
         return 2
+    snapshot_config(claude_settings)
+    snapshot_config(home / ".config" / "ghostty" / "config")
     for theme in themes:
         destination = home / ".ambiance" / "themes" / theme.id
         destination.mkdir(parents=True, exist_ok=True)
@@ -45,12 +74,17 @@ def install(home: Path, pack: Path, probe=None) -> int:
         atomic_write(home / ".claude" / "themes" / f"{theme.id}.json", json.dumps(claude_document(theme), indent=2) + "\n")
         atomic_write(home / ".themes" / "terminals" / "ghostty" / theme.id, ghostty_body(theme))
         atomic_write(home / ".themes" / "terminals" / "iterm" / f"{theme.id}.json", json.dumps(iterm_profile(theme), indent=2) + "\n")
+        install_shader(home, theme.id)
+        install_wallpaper(home, theme.id)
     source = Path(__file__).resolve().parent / "statusline.py"
     status_path = home / ".themes" / "statusline"
     shutil.copy2(source, status_path)
     status_path.chmod(status_path.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
     command = str(status_path)
-    _write_status(claude_settings, claude_doc, {"type": "command", "command": command})
+    _write_status(claude_settings, claude_doc, {"type": "command", "command": command, "refreshInterval": 1})
+    command_path = home / ".claude" / "commands" / "theme.md"
+    packaged = Path(__file__).resolve().parents[2] / "plugins" / "themes" / "commands" / "theme.md"
+    atomic_write(command_path, packaged.read_text() if packaged.is_file() else THEME_COMMAND)
     _write_status(
         cursor_settings,
         cursor_doc,
@@ -70,6 +104,88 @@ def _write_status(path: Path, doc, block: dict) -> None:
     if path.exists():
         backup_once(path)
     atomic_write(path, json.dumps(updated, indent=2) + "\n")
+
+
+def uninstall(home: Path) -> int:
+    restored = []
+    for path in (
+        home / ".claude" / "settings.json",
+        home / ".cursor" / "cli-config.json",
+        home / ".ambiance" / "config.json",
+    ):
+        backup = Path(str(path) + ".themes-bak")
+        if backup.is_file():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(backup.read_text())
+            restored.append(str(path))
+        if path.is_file():
+            _strip_owned_keys(path)
+            try:
+                if json.loads(path.read_text()) == {}:
+                    path.unlink()
+            except json.JSONDecodeError:
+                pass
+    ghostty = home / ".config" / "ghostty" / "config"
+    ghostty_bak = Path(str(ghostty) + ".themes-bak")
+    if ghostty_bak.is_file():
+        ghostty.write_text(ghostty_bak.read_text())
+        restored.append(str(ghostty))
+    elif ghostty.is_file():
+        _strip_ghostty(ghostty)
+    command = home / ".claude" / "commands" / "theme.md"
+    if command.is_file() and COMMAND_MARKER in command.read_text():
+        command.unlink()
+    persona = home / ".claude" / "output-styles" / "theme-persona.md"
+    if persona.is_file():
+        persona.unlink()
+    for theme_id in SHADER_FOR:
+        for path in (
+            home / ".claude" / "themes" / f"{theme_id}.json",
+            home / ".ambiance" / "themes" / theme_id,
+            home / ".config" / "ghostty" / "themes" / theme_id,
+        ):
+            if path.is_file():
+                path.unlink()
+            elif path.is_dir():
+                shutil.rmtree(path)
+    themes_dir = home / ".themes"
+    if themes_dir.is_dir():
+        shutil.rmtree(themes_dir)
+    if restored:
+        print("restored " + ", ".join(restored))
+    print("uninstalled themes files from " + str(home))
+    return 0
+
+
+def _strip_ghostty(path: Path) -> None:
+    kept = []
+    for line in path.read_text().splitlines():
+        key, _, value = line.partition("=")
+        name = key.strip()
+        if name in {"custom-shader", "background-image", "background-image-opacity"}:
+            continue
+        if name == "theme" and value.strip() in SHADER_FOR:
+            continue
+        kept.append(line)
+    path.write_text(("\n".join(kept) + "\n") if kept else "")
+
+
+def _strip_owned_keys(path: Path) -> None:
+    try:
+        doc = json.loads(path.read_text())
+    except json.JSONDecodeError:
+        return
+    if not isinstance(doc, dict):
+        return
+    status = doc.get("statusLine")
+    if isinstance(status, dict) and ".themes/statusline" in str(status.get("command", "")):
+        doc.pop("statusLine", None)
+    theme = doc.get("theme")
+    if isinstance(theme, str) and theme.startswith("custom:"):
+        doc.pop("theme", None)
+    if doc.get("outputStyle") == "theme-persona":
+        doc.pop("outputStyle", None)
+    atomic_write(path, json.dumps(doc, indent=2) + "\n")
 
 
 def _default_probe():

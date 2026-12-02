@@ -1,0 +1,22 @@
+{
+  "name": "claude-themes",
+  "description": "Original pixel themes for Claude Code: banners, status moods, and spinner verbs.",
+  "version": "0.2.0",
+  "owner": {
+    "name": "Stav Tsechansky",
+    "url": "https://github.com/stavT/claude-themes"
+  },
+  "plugins": [
+    {
+      "name": "themes",
+      "source": "./plugins/themes",
+      "description": "Switch a theme, show its pixel banner, and color the status line from test results.",
+      "version": "0.2.0",
+      "author": {
+        "name": "themes"
+      },
+      "license": "MIT",
+      "keywords": ["theme", "statusline", "pixel-art"]
+    }
+  ]
+}

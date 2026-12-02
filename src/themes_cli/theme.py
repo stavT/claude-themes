@@ -21,7 +21,15 @@ def pack_dir() -> Path:
     override = os.environ.get("THEMES_PACK")
     if override:
         return Path(override)
-    return Path(__file__).resolve().parents[2] / "pack"
+    here = Path(__file__).resolve()
+    root = here.parents[2]
+    source = root / "pack"
+    if (source / "spock" / "theme.json").is_file() and (root / "pyproject.toml").is_file():
+        return source
+    bundled = here.parent / "pack"
+    if (bundled / "spock" / "theme.json").is_file():
+        return bundled
+    return source
 
 
 def load_theme(path: Path) -> Theme:

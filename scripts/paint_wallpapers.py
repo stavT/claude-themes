@@ -40,6 +40,14 @@ def dune(draw) -> None:
     draw.ellipse((2148, 540, 2212, 620), fill=(26, 18, 8))
 
 
+def jungle(draw) -> None:
+    draw.polygon([(1760, 1180), (1960, 360), (2160, 1180)], fill=(30, 74, 50))
+    draw.polygon([(2080, 1200), (2280, 280), (2480, 1200)], fill=(20, 64, 42))
+    draw.rectangle((2240, 760, 2320, 1200), fill=(90, 58, 32))
+    draw.ellipse((2360, 520, 2396, 556), fill=(230, 177, 90))
+    draw.ellipse((2140, 640, 2168, 668), fill=(246, 226, 122))
+
+
 def monolith(draw) -> None:
     draw.rectangle((1600, 0, 2559, 1439), fill=(232, 232, 232))
     draw.rectangle((1900, 180, 2140, 1200), fill=(10, 10, 10))
@@ -52,6 +60,7 @@ def main() -> None:
     save("rebel", (16, 14, 12), rebel)
     save("dune", (26, 18, 8), dune)
     save("monolith", (10, 10, 10), monolith)
+    save("jungle", (12, 20, 16), jungle)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,16 @@
+name: Bug
+description: A theme or command did something wrong
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Command you ran
+      description: Include --home if you used a spare directory. Do not paste your real settings.json.
+    validations:
+      required: true

@@ -7,6 +7,7 @@ EXPECTED = {
     "rebel": ("Rebel", "✨", "foils locked", "stars"),
     "dune": ("Dune", "🏜️", "suit sealed", "glow"),
     "monolith": ("Monolith", "🔴", "eye open", "crt"),
+    "jungle": ("Jungle", "🌿", "canopy quiet", "fireflies"),
 }
 
 
@@ -25,6 +26,7 @@ def test_pack_matches_spec_contract():
             "rebel": "The foils are locked.",
             "dune": "Keep an uneven step.",
             "monolith": "The slab does not explain itself.",
+            "jungle": "The canopy keeps its own hours.",
         }[theme_id]
         assert len(theme.raw["quotes"]) == 6
         assert len(theme.raw["spinnerVerbs"]) == 5
@@ -50,3 +52,5 @@ def test_animation_beats():
     assert "wwww" in themes["dune"].raw["pixelArt"]["frames"][3][7]
     assert "R" in themes["monolith"].raw["pixelArt"]["frames"][1][3]
     assert "R" not in themes["monolith"].raw["pixelArt"]["frames"][0][3]
+    assert themes["jungle"].raw["pixelArt"]["frames"][0][6] != themes["jungle"].raw["pixelArt"]["frames"][1][6]
+    assert "f" in themes["jungle"].raw["pixelArt"]["frames"][1][6]

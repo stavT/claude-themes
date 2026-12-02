@@ -1,134 +1,185 @@
 # CLI themes
 
-### Five worlds for a coding CLI. Same tool. Different room.
+### Six rooms for a coding CLI. Same tool. Different light.
 
-Spock, a blue box, a starfighter, a stillsuit, and a black slab. Each theme is one palette, one pixel banner, one wallpaper, and a shared status line for Claude Code and Cursor CLI.
+Spock, a blue box, a starfighter, a stillsuit, a black slab, and a night canopy. Each theme is a palette, a pixel banner, a wallpaper, a Ghostty shader, and a status line for Claude Code and Cursor CLI.
 
-**[Quick start](#quick-start)** · **[Themes](#themes)** · **[What changes](#what-a-theme-changes)** · **[Commands](#commands)**
+![Six themes](docs/hero.png)
+
+![Banner animation](docs/demo.gif)
+
+**[Quick start](#quick-start)** · **[Themes](#themes)** · **[Banner and moods](#banner-and-moods)** · **[Commands](#commands)**
 
 ## Quick start
 
-Python 3.11 or newer.
+Claude Code plugin, then the terminal CLI.
 
 ```bash
-git clone https://github.com/stavT/claude-themes.git
-cd claude-themes
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e .
-themes list
-themes preview spock
+claude plugin marketplace add stavT/claude-themes
+claude plugin install themes@claude-themes
+```
+
+In a Claude Code session the plugin command is `/themes:theme jungle`. With no argument it lists the themes. `themes install` also writes `~/.claude/commands/theme.md`, which Claude Code runs as `/theme`.
+
+Terminal colors, the status line, and the shaders come from the Python CLI:
+
+```bash
+uv tool install git+https://github.com/stavT/claude-themes@feat/cli-themes
 themes install
 themes use spock
 ```
 
-`themes preview spock` only prints. `themes install` and `themes use spock` write into your home directory:
+`pipx` is the same install:
 
-- `~/.claude/themes/<id>.json` and a status-line command in `~/.claude/settings.json`
-- a status-line command in `~/.cursor/cli-config.json`
-- theme folders in `~/.ambiance/themes/<id>/`
-- terminal palette copies in `~/.themes/terminals/`
-- the active theme in `~/.themes/active.json`
+```bash
+pipx install git+https://github.com/stavT/claude-themes@feat/cli-themes
+```
 
-The first time a settings file is edited, a copy is saved beside it as `<file>.themes-bak`. Later installs leave that backup alone. Other keys in those JSON files stay. If a status line from something else is already set, it is left in place and the block this pack would have written is printed instead.
+Or one readable script. It installs this repo with `uv` or `pipx`, then runs `themes install`. It does not register the marketplace. Read it first if you like: [scripts/install.sh](scripts/install.sh).
 
-`themes install` may print a third-party `claude plugin install` line when that plugin is missing. Do not run it. This pack does not install plugins, and it does not need one for the colors or the status line.
+```bash
+curl -fsSL https://raw.githubusercontent.com/stavT/claude-themes/feat/cli-themes/scripts/install.sh | sh
+```
 
-Try a theme against a spare home first:
+Try a spare home before your own:
 
 ```bash
 themes --home /tmp/themes-try install
 themes --home /tmp/themes-try use tardis
+themes --home /tmp/themes-try banner
 ```
+
+`themes install` may print a third-party `claude plugin install` line when that other plugin is missing. Do not run it. This pack does not install it.
 
 ## Themes
 
-The small picture is the pixel banner. The picture under it is the wallpaper subject. The full wallpaper is a 2560×1440 JPEG with the left side kept dark so terminal text stays readable. The id under the name is what you pass to `themes use`.
+The small picture is the first banner frame. The picture under it is the right side of the wallpaper. The full file is a 2560×1440 JPEG. The left side stays dark so terminal text can sit on it. The id under the name is what you pass to `themes use`.
 
 <table>
 <tr>
-<td align="center" width="20%">
-<img src="docs/previews/spock-banner.png" width="160" alt="Spock pixel banner"><br>
-<img src="docs/previews/spock-scene.jpg" width="160" alt="Spock wallpaper"><br>
+<td align="center" width="16%">
+<img src="docs/previews/spock-banner.png" width="140" alt="Spock pixel banner"><br>
+<img src="docs/previews/spock-scene.jpg" width="140" alt="Spock wallpaper"><br>
 <b>🖖 Spock</b><br>
 <code>spock</code><br>
-Logic in a dark console
+Logic in a dark console<br>
+starfield
 </td>
-<td align="center" width="20%">
-<img src="docs/previews/tardis-banner.png" width="160" alt="TARDIS pixel banner"><br>
-<img src="docs/previews/tardis-scene.jpg" width="160" alt="TARDIS wallpaper"><br>
+<td align="center" width="16%">
+<img src="docs/previews/tardis-banner.png" width="140" alt="TARDIS pixel banner"><br>
+<img src="docs/previews/tardis-scene.jpg" width="140" alt="TARDIS wallpaper"><br>
 <b>💙 TARDIS</b><br>
 <code>tardis</code><br>
-A blue box with the lamp on
+A blue box with the lamp on<br>
+glow
 </td>
-<td align="center" width="20%">
-<img src="docs/previews/rebel-banner.png" width="160" alt="Rebel pixel banner"><br>
-<img src="docs/previews/rebel-scene.jpg" width="160" alt="Rebel wallpaper"><br>
+<td align="center" width="16%">
+<img src="docs/previews/rebel-banner.png" width="140" alt="Rebel pixel banner"><br>
+<img src="docs/previews/rebel-scene.jpg" width="140" alt="Rebel wallpaper"><br>
 <b>✨ Rebel</b><br>
 <code>rebel</code><br>
-One pass over a pale moon
+One pass over a pale moon<br>
+rain
 </td>
-<td align="center" width="20%">
-<img src="docs/previews/dune-banner.png" width="160" alt="Dune pixel banner"><br>
-<img src="docs/previews/dune-scene.jpg" width="160" alt="Dune wallpaper"><br>
+<td align="center" width="16%">
+<img src="docs/previews/dune-banner.png" width="140" alt="Dune pixel banner"><br>
+<img src="docs/previews/dune-scene.jpg" width="140" alt="Dune wallpaper"><br>
 <b>🏜️ Dune</b><br>
 <code>dune</code><br>
-A sealed suit on the ridge
+A sealed suit on the ridge<br>
+sand
 </td>
-<td align="center" width="20%">
-<img src="docs/previews/monolith-banner.png" width="160" alt="Monolith pixel banner"><br>
-<img src="docs/previews/monolith-scene.jpg" width="160" alt="Monolith wallpaper"><br>
+<td align="center" width="16%">
+<img src="docs/previews/monolith-banner.png" width="140" alt="Monolith pixel banner"><br>
+<img src="docs/previews/monolith-scene.jpg" width="140" alt="Monolith wallpaper"><br>
 <b>🔴 Monolith</b><br>
 <code>monolith</code><br>
-A black slab and one red eye
+A black slab and one red eye<br>
+CRT
+</td>
+<td align="center" width="16%">
+<img src="docs/previews/jungle-banner.png" width="140" alt="Jungle pixel banner"><br>
+<img src="docs/previews/jungle-scene.jpg" width="140" alt="Jungle wallpaper"><br>
+<b>🌿 Jungle</b><br>
+<code>jungle</code><br>
+Fireflies under a dark canopy<br>
+fireflies
 </td>
 </tr>
 </table>
 
-Full wallpapers: [Spock](pack/spock/assets/wallpaper.jpg), [TARDIS](pack/tardis/assets/wallpaper.jpg), [Rebel](pack/rebel/assets/wallpaper.jpg), [Dune](pack/dune/assets/wallpaper.jpg), [Monolith](pack/monolith/assets/wallpaper.jpg).
+A status row with the Spock banner above it:
+
+<img src="docs/previews/terminal-spock.png" width="480" alt="Spock banner and status line">
+
+## Banner and moods
+
+The status line prints the banner above its text row. Frames advance with the clock. `themes banner` switches the size:
+
+| Style | What you see |
+| --- | --- |
+| `full` | All 12 pixel rows, drawn as six half-block lines |
+| `compact` | The middle of the picture |
+| `minimal` | No picture. The status row stays |
+
+`themes use` starts on `full`. Claude Code reruns the status line about once a second, which is what moves the frames.
+
+A committed `.claude-theme.json` picks the theme for that project. Copy [docs/claude-theme.example.json](docs/claude-theme.example.json). `themes use jungle --project` writes one in the current directory. The status line prefers that file over the machine default. The label field is the session name in the footer.
+
+The footer row is emoji, name, session label, idle phrase, folder, branch, and context percent. After a Bash test or build, a plugin hook sets the phrase to the theme's success or error line for two minutes. The color follows the theme green or red. The Stop hook adds one end-of-turn line such as `Wandered for this turn`.
+
+`themes use` writes Claude Code `spinnerVerbs` in replace mode from the theme. Persona text stays in the JSON. `themes persona enable` is the only switch that turns it on, and `themes persona disable` turns it off.
+
+## Terminal
+
+Ghostty is the primary terminal. When `~/.config/ghostty/` already exists, `themes use` sets `theme`, `custom-shader`, and `background-image`, and leaves every other line alone. Shaders live in [shaders/](shaders/): starfield, glow, rain, sand, crt, fireflies.
+
+iTerm2 gets a dynamic profile when its support directory exists. The default profile is not changed. Terminal.app gets a `.terminal` palette under `~/.themes/terminals/terminal/`. On a Mac, open that file and import the settings.
+
+The first time a settings file or Ghostty config is edited, a copy is saved beside it as `<file>.themes-bak`. Every edit also writes `<file>.themes-bak.<timestamp>`. `themes uninstall` puts the first backup back and deletes the files this tool added.
+
+## Commands
+
+```text
+themes list                     emoji, id, name, tagline
+themes preview <id>             pixel frames and swatches, writes nothing
+themes install                  copy themes, shaders, status line, and /theme
+themes use <id>                 point Claude Code and the terminal at <id>
+themes use <id> --project       also write .claude-theme.json here
+themes banner [full|compact|minimal]
+themes persona status|enable|disable
+themes uninstall
+themes --home <dir> …           use <dir> instead of your home
+```
+
+From a checkout: `python3 -m themes_cli list`.
+
+Unknown id exits 1. Settings JSON that must be merged, and is not valid JSON, exits 2 before any write. A text color under 4.5:1 exits 1 before any write.
 
 ## What a theme changes
 
 | Claude Code | Cursor CLI | Terminal |
 | --- | --- | --- |
-| A custom dark theme, `custom:<id>` | The terminal palette, when the terminal below is in use | Ghostty theme file, when `~/.config/ghostty/` already exists |
-| A status-line row. Footer badges stay | The built-in footer is replaced by this status line | iTerm2 dynamic profile, when iTerm2 is installed. The default profile is not changed |
-| A theme folder a banner tool can read | Heading colors stay on Cursor's side | OSC palette colors when `themes use` runs in a terminal |
-
-The status line always shows the idle phrase: emoji, theme name, idle line, folder, git branch, and context percent when Claude Code sends one. It does not guess whether a turn is in flight.
-
-Persona text is stored in each theme and left off. There are no sound files. One theme is the machine default. A per-repo theme file is not part of this pack.
-
-## Commands
-
-```text
-themes list                 emoji, id, name, tagline
-themes preview <id>         pixel frames and swatches, writes nothing
-themes install              copy themes and attach the status line
-themes use <id>             point Claude Code, the status line, and the terminal at <id>
-themes --home <dir> …       use <dir> instead of your home
-```
-
-From a checkout without installing the script: `python3 -m themes_cli list`.
-
-Unknown id exits 1. Settings JSON that must be merged, and is not valid JSON, exits 2 before any write. A color under 4.5:1 contrast exits 1 before any write.
+| `custom:<id>`, spinner verbs, `/theme` | The status line in `~/.cursor/cli-config.json` | Ghostty palette, shader, and wallpaper |
+| Pixel banner and mood phrase on the status line | Heading colors stay on Cursor's side | iTerm2 dynamic profile and a Terminal.app palette |
+| Optional persona, off until you enable it | | OSC colors when `themes use` runs in a terminal |
 
 ## FAQ
 
 **Does this install another project?**
 
-No. `themes install` copies this pack's files and edits the Claude Code and Cursor settings named above. If it prints a plugin install command, that command is a hint for a different project. Leave it unrun.
+No. The marketplace command above adds this repository. If `themes install` prints a different plugin command, leave it unrun.
 
 **Does the persona reach the model?**
 
-No. The sentences stay in `theme.json`. Nothing in this pack turns them on.
+Only after `themes persona enable`. The installer does not set it.
 
 **Where is the art?**
 
-`pack/<id>/theme.json` is the theme. `pack/<id>/assets/wallpaper.jpg` is the wallpaper. Pixel frames live in the JSON. `themes preview <id>` prints them.
+`pack/<id>/theme.json` is the theme. `pack/<id>/assets/wallpaper.jpg` is the wallpaper. `shaders/*.glsl` is the Ghostty background. The schema is [docs/theme.schema.json](docs/theme.schema.json).
 
 ## Credits
 
-Pictures and lines in this pack are original. No logos, film stills, or copied dialogue.
+Pictures, shaders, and lines in this pack are original. No logos, film stills, or copied dialogue.
 
 This is an unofficial pack. It is not affiliated with Paramount, the BBC, Lucasfilm, the Dune rights holders, or Anthropic. Claude and Claude Code are trademarks of Anthropic.

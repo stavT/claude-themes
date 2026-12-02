@@ -1,7 +1,7 @@
 [project]
 name = "themes-cli"
-version = "0.1.0"
-description = "Star Trek, Doctor Who, Star Wars, Dune, and 2001 themes for Claude Code and Cursor CLI"
+version = "0.2.0"
+description = "Original themes for Claude Code and the terminal: pixel banners, palettes, and shaders"
 requires-python = ">=3.11"
 dependencies = []
 

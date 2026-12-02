@@ -3,6 +3,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import unicodedata
 from pathlib import Path
 
@@ -31,8 +32,10 @@ def _paint(text: str, hex_color: str) -> str:
 def render_line(active, directory, branch, percent, columns):
     parts = [
         ("mark", f"{active['emoji']} {active['name']}", active["accent"]),
-        ("phrase", active["idle"], active["secondary"]),
     ]
+    if active.get("session"):
+        parts.append(("session", str(active["session"]), active.get("sessionColor", active["accent"])))
+    parts.append(("phrase", active["idle"], active["secondary"]))
     if directory and Path(directory).name:
         parts.append(("folder", Path(directory).name, active["foreground"]))
     if branch:
@@ -84,6 +87,146 @@ def git_branch(directory: str):
     return name or None
 
 
+def _rgb(hex_color: str) -> tuple[int, int, int]:
+    raw = hex_color.lstrip("#")
+    return tuple(int(raw[i : i + 2], 16) for i in (0, 2, 4))
+
+
+def _half_block(upper: tuple[int, int, int], lower: tuple[int, int, int]) -> str:
+    red, green, blue = upper
+    back_red, back_green, back_blue = lower
+    return (
+        f"\033[38;2;{red};{green};{blue}m"
+        f"\033[48;2;{back_red};{back_green};{back_blue}m▀\033[0m"
+    )
+
+
+def render_banner(theme: dict, style: str, now: float | None = None) -> str:
+    if style == "minimal":
+        return ""
+    art = theme.get("pixelArt") or {}
+    frames = art.get("frames") or []
+    palette = art.get("palette") or {}
+    if not frames:
+        return ""
+    moment = time.time() if now is None else now
+    fps = art.get("fps") or 4
+    frame = frames[int(moment * fps) % len(frames)]
+    rows = list(frame)
+    if style == "compact":
+        rows = rows[4:10] if len(rows) >= 10 else rows
+    background = _rgb((theme.get("terminal") or {}).get("background", "#000000"))
+    lines = []
+    for index in range(0, len(rows), 2):
+        upper_row = rows[index]
+        lower_row = rows[index + 1] if index + 1 < len(rows) else ""
+        width = max(len(upper_row), len(lower_row))
+        chunks = []
+        for column in range(width):
+            upper = _pixel(upper_row, column, palette, background)
+            lower = _pixel(lower_row, column, palette, background)
+            chunks.append(_half_block(upper, lower))
+        lines.append("".join(chunks))
+    return "\n".join(lines)
+
+
+def _pixel(row: str, column: int, palette: dict, background: tuple[int, int, int]):
+    if column >= len(row) or row[column] == ".":
+        return background
+    color = palette.get(row[column])
+    if not color:
+        return background
+    return _rgb(color)
+
+
+def _data_dir(state: Path) -> Path:
+    if os.environ.get("THEMES_HOME"):
+        return Path(os.environ["THEMES_HOME"]) / ".themes"
+    if state.parent.name == ".themes":
+        return state.parent
+    return state.parent
+
+
+def _read_json(path: Path):
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text())
+    except json.JSONDecodeError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def project_theme(directory: str | None):
+    if not directory:
+        return None
+    current = Path(directory)
+    for _ in range(12):
+        found = _read_json(current / ".claude-theme.json")
+        if found is not None:
+            return found
+        if current.parent == current:
+            break
+        current = current.parent
+    return None
+
+
+def installed_theme(home: Path, theme_id: str):
+    return _read_json(home / ".ambiance" / "themes" / theme_id / "theme.json")
+
+
+def apply_project(active: dict, project: dict | None, home: Path) -> dict:
+    if not project:
+        return active
+    shown = dict(active)
+    label = project.get("label")
+    if label:
+        shown["session"] = str(label)
+    style = project.get("banner")
+    if style in {"full", "compact", "minimal"}:
+        shown["banner"] = style
+    theme_id = project.get("id")
+    if not theme_id:
+        return shown
+    theme = installed_theme(home, str(theme_id))
+    if not theme:
+        shown["session"] = shown.get("session") or str(theme_id)
+        return shown
+    shown["id"] = theme.get("id", theme_id)
+    shown["name"] = theme.get("name", shown.get("name"))
+    shown["emoji"] = theme.get("emoji", shown.get("emoji"))
+    status = theme.get("status") or {}
+    if status.get("idle"):
+        shown["idle"] = status["idle"]
+    colors = theme.get("colors") or {}
+    terminal = theme.get("terminal") or {}
+    for key, source in (
+        ("accent", colors.get("accent")),
+        ("secondary", colors.get("secondary")),
+        ("muted", colors.get("muted")),
+        ("foreground", terminal.get("foreground")),
+        ("background", terminal.get("background")),
+    ):
+        if source:
+            shown[key] = source
+    return shown
+
+
+def apply_mood(active: dict, data: Path, now: float) -> dict:
+    mood = _read_json(data / "mood.json")
+    if not mood or mood.get("mood") not in {"proud", "angry"}:
+        return active
+    at = mood.get("at")
+    if isinstance(at, (int, float)) and now - (at / 1000) > 120:
+        return active
+    shown = dict(active)
+    if mood.get("phrase"):
+        shown["idle"] = mood["phrase"]
+    if mood.get("color"):
+        shown["secondary"] = mood["color"]
+    return shown
+
+
 def main() -> int:
     state = Path(os.environ.get("THEMES_STATE", Path.home() / ".themes" / "active.json"))
     if not state.is_file():
@@ -91,6 +234,7 @@ def main() -> int:
     active = json.loads(state.read_text())
     raw = sys.stdin.read()
     directory = branch = percent = None
+    payload = None
     if raw.strip():
         try:
             payload = json.loads(raw)
@@ -100,7 +244,19 @@ def main() -> int:
             directory, percent = session_bits(payload)
             if directory:
                 branch = git_branch(directory)
-    sys.stdout.write(render_line(active, directory, branch, percent, _columns()) + "\n")
+    data = _data_dir(state)
+    home = data.parent if data.name == ".themes" else data
+    shown = apply_project(active, project_theme(directory), home)
+    if isinstance(payload, dict) and payload.get("session_id") and not shown.get("session"):
+        shown["session"] = str(payload["session_id"])[-4:]
+    shown = apply_mood(shown, data if data.name == ".themes" else data, time.time())
+    style = shown.get("banner", "minimal")
+    theme_id = shown.get("id")
+    theme = installed_theme(home, theme_id) if theme_id else None
+    banner = render_banner(theme, style) if theme else ""
+    if banner:
+        sys.stdout.write(banner + "\n")
+    sys.stdout.write(render_line(shown, directory, branch, percent, _columns()) + "\n")
     return 0
 
 

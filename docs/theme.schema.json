@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/stavT/claude-themes/blob/feat/cli-themes/docs/theme.schema.json",
+  "title": "CLI theme",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "name",
+    "tagline",
+    "emoji",
+    "description",
+    "universe",
+    "author",
+    "colors",
+    "banner",
+    "pixelArt",
+    "quotes",
+    "spinnerVerbs",
+    "durationLines",
+    "status",
+    "welcome",
+    "persona",
+    "moods",
+    "wallpapers",
+    "terminal"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string" },
+    "tagline": { "type": "string" },
+    "emoji": { "type": "string" },
+    "author": { "const": "themes" },
+    "colors": {
+      "type": "object",
+      "required": ["accent", "secondary", "muted"],
+      "properties": {
+        "accent": { "type": "string", "pattern": "^#[0-9A-F]{6}$" },
+        "secondary": { "type": "string", "pattern": "^#[0-9A-F]{6}$" },
+        "muted": { "type": "string", "pattern": "^#[0-9A-F]{6}$" }
+      }
+    },
+    "banner": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "string", "minLength": 10, "maxLength": 10 }
+    },
+    "pixelArt": {
+      "type": "object",
+      "required": ["palette", "fps", "frames"],
+      "properties": {
+        "fps": { "const": 4 },
+        "frames": { "type": "array", "minItems": 4, "maxItems": 4 }
+      }
+    },
+    "quotes": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "type": "string" } },
+    "spinnerVerbs": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "type": "string" } },
+    "durationLines": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string" } },
+    "persona": { "type": "array", "minItems": 1, "maxItems": 1, "items": { "type": "string" } },
+    "status": {
+      "type": "object",
+      "required": ["idle", "working"]
+    },
+    "wallpapers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["file"],
+        "properties": { "file": { "const": "assets/wallpaper.jpg" } }
+      }
+    },
+    "terminal": {
+      "type": "object",
+      "required": ["background", "foreground", "effects"],
+      "properties": {
+        "effects": {
+          "type": "object",
+          "required": ["shader", "backgroundImage"],
+          "properties": {
+            "shader": { "type": "string" },
+            "backgroundImage": { "const": "assets/wallpaper.jpg" }
+          }
+        }
+      }
+    }
+  }
+}

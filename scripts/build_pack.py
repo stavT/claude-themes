@@ -209,6 +209,40 @@ DUNE_ERR = rows(
 )
 
 
+def jungle(fly: str) -> list[str]:
+    return rows(
+        "..............lll...",
+        ".............lllll..",
+        "............lllllll.",
+        "...........llltlll..",
+        "..........llttttll..",
+        ".........llttttttl..",
+        "............tt" + fly + "tt..",
+        "............tttt....",
+        "...........tttttt...",
+        "..........mmmmmmm...",
+        "........mmmmmmmmmm..",
+        "......mmmmmmmmmmmm..",
+    )
+
+
+def jungle_error() -> list[str]:
+    return rows(
+        "..............rrr...",
+        ".............rrrrr..",
+        "............rrrrrrr.",
+        "...........rrrtlll..",
+        "..........llttttll..",
+        ".........llttttttl..",
+        "............tt..tt..",
+        "............tttt....",
+        "...........tttttt...",
+        "..........mmmmmmm...",
+        "........mmmmmmmmmm..",
+        "......mmmmmmmmmmmm..",
+    )
+
+
 def monolith(eye: str) -> list[str]:
     return rows(
         "............wwwwwwww",
@@ -414,6 +448,32 @@ THEMES = [
         "palette": {"w": "#E8E8E8", "k": "#0A0A0A", "r": "#FF4D4D", "R": "#FFB4B4"},
         "frames": [monolith("r"), monolith("R"), monolith("r"), monolith("R")],
         "err_frame": monolith("R"),
+    },
+    {
+        "id": "jungle",
+        "name": "Jungle",
+        "emoji": "🌿",
+        "tagline": "Fireflies under a dark canopy",
+        "universe": "Night jungle",
+        "description": "A dark canopy on the right, moss underfoot, and amber fireflies that change places.",
+        "tags": ["jungle", "forest", "night"],
+        "shader": "fireflies",
+        "banner": ["  /\\/\\    ", " |||||    ", "  \\__/    "],
+        "colors": {"bg": "#0C1410", "fg": "#E7F2E4", "accent": "#E6B15A", "sec": "#A3C48A", "muted": "#9BB0A0", "red": "#E07A6A", "green": "#8FCB8A", "yellow": "#E6C36A", "blue": "#7EAEA8", "purple": "#C4B0D4", "cyan": "#8FD0C0"},
+        "quotes": ["The canopy keeps its own hours.", "A firefly is a small lamp.", "Moss takes the long path.", "Step over the root.", "The amber light moves.", "Leave the trail where you found it."],
+        "spinner": ["Foraging", "Prowling", "Swinging", "Listening to the leaves", "Following the amber light"],
+        "duration": ["Wandered for {d}", "Settled in {d}"],
+        "idle": "canopy quiet",
+        "working": "moving through leaves",
+        "welcome": "Jungle: the fireflies are out.",
+        "persona": "You speak quietly, with at most one image of leaves, moss, or a firefly per reply. You do not claim to be an animal or a guide from a film, and you do not quote one.",
+        "err_status": "path lost",
+        "err_quote": "Stop. The marker failed.",
+        "ok_status": "trail clear",
+        "ok_quote": "The path holds.",
+        "palette": {"l": "#1E4A32", "t": "#6B4423", "m": "#3E5A40", "a": "#E6B15A", "f": "#F6E27A", "r": "#E07A6A"},
+        "frames": [jungle("a."), jungle(".f"), jungle("f."), jungle("a.")],
+        "err_frame": jungle_error(),
     },
 ]
 

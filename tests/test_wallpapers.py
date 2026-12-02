@@ -16,7 +16,7 @@ def _luminance(image: Image.Image) -> float:
 
 def test_wallpapers_are_dark_on_the_left():
     root = Path("pack")
-    for theme_id in ("spock", "tardis", "rebel", "dune", "monolith"):
+    for theme_id in ("spock", "tardis", "rebel", "dune", "monolith", "jungle"):
         path = root / theme_id / "assets" / "wallpaper.jpg"
         assert path.is_file()
         assert path.stat().st_size < 1_000_000

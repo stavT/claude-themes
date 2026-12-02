@@ -1,0 +1,13 @@
+{
+  "name": "themes",
+  "displayName": "CLI Themes",
+  "version": "0.2.0",
+  "description": "Pixel banners, themed spinner verbs, and a status line that reacts to test results.",
+  "author": {
+    "name": "themes"
+  },
+  "homepage": "https://github.com/stavT/claude-themes",
+  "repository": "https://github.com/stavT/claude-themes",
+  "license": "MIT",
+  "keywords": ["theme", "statusline", "banner"]
+}
