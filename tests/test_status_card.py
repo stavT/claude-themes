@@ -1,9 +1,16 @@
 import json
+import os
 import shutil
+import subprocess
+import sys
+from io import StringIO
 from pathlib import Path
 
 from themes_cli.statusline import main
+from themes_cli.switch import use_theme
 from themes_cli.theme import pack_dir
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def _cells(line: str) -> list[tuple[str, tuple[int, int, int] | None, tuple[int, int, int] | None]]:
@@ -83,3 +90,40 @@ def test_statusline_card_is_short_and_skips_transparent_backgrounds(tmp_path: Pa
             if up == "." and down == ".":
                 assert char == " "
                 assert bg is None
+
+
+def test_use_rewrites_a_stale_statusline_and_theme_file(tmp_path: Path):
+    home = tmp_path / "home"
+    home.mkdir()
+    assert use_theme(home, pack_dir(), "spock", StringIO(), False) == 0
+    status = home / ".themes" / "statusline"
+    status.write_bytes(b"# stale 20-row statusline\n" * 30)
+    claude = home / ".claude" / "themes" / "spock.json"
+    claude.write_text('{"name": "stale"}\n')
+    assert use_theme(home, pack_dir(), "spock", StringIO(), False) == 0
+    source = Path(main.__code__.co_filename).read_bytes()
+    assert status.read_bytes() == source
+    assert b"# stale" not in status.read_bytes()
+    assert json.loads(claude.read_text())["name"] == "Spock"
+
+
+def test_vendored_install_resolves_vendor_pack(tmp_path: Path):
+    home = tmp_path / "home"
+    home.mkdir()
+    vendor = ROOT / "plugins" / "themes" / "vendor"
+    env = os.environ.copy()
+    env.pop("THEMES_PACK", None)
+    env.pop("THEMES_SHADERS", None)
+    code = (
+        "import sys\n"
+        f"sys.path.insert(0, {str(vendor)!r})\n"
+        "from themes_cli.install import install\n"
+        "from themes_cli.theme import pack_dir\n"
+        "from pathlib import Path\n"
+        f"assert pack_dir() == Path({str(vendor / 'pack')!r})\n"
+        f"raise SystemExit(install(Path({str(home)!r}), pack_dir()))\n"
+    )
+    result = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    assert (home / ".themes" / "statusline").is_file()
+    assert (home / ".claude" / "themes" / "spock.json").is_file()

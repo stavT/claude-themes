@@ -45,3 +45,23 @@ def test_plugin_script_on_a_fresh_home(tmp_path: Path):
     settings = json.loads((home / ".claude" / "settings.json").read_text())
     assert settings["theme"] == "custom:spock"
     assert "Restart Claude Code to see colors/status line." in result.stdout
+
+
+def test_plugin_script_replaces_a_stale_statusline(tmp_path: Path):
+    home = tmp_path / "home"
+    home.mkdir()
+    root = Path(__file__).resolve().parents[1]
+    script = root / "plugins" / "themes" / "scripts" / "theme_set.py"
+    env = os.environ.copy()
+    env["THEMES_HOME"] = str(home)
+    env.pop("THEMES_PACK", None)
+    first = subprocess.run([sys.executable, str(script), "spock"], env=env, capture_output=True, text=True)
+    assert first.returncode == 0, first.stderr
+    status = home / ".themes" / "statusline"
+    status.write_bytes(b"# stale 20-row statusline\n" * 30)
+    (home / ".claude" / "themes" / "spock.json").write_text('{"name": "stale"}\n')
+    second = subprocess.run([sys.executable, str(script), "spock"], env=env, capture_output=True, text=True)
+    assert second.returncode == 0, second.stderr
+    packaged = (root / "plugins" / "themes" / "vendor" / "themes_cli" / "statusline.py").read_bytes()
+    assert status.read_bytes() == packaged
+    assert json.loads((home / ".claude" / "themes" / "spock.json").read_text())["name"] == "Spock"

@@ -4,6 +4,7 @@ import time
 from pathlib import Path
 
 from themes_cli.assets import install_shader, install_terminal_wallpaper, install_wallpaper
+from themes_cli.claude_theme import claude_document
 from themes_cli.terminal_app import apply_terminal_app
 from themes_cli.install import install
 from themes_cli.files import (
@@ -16,7 +17,7 @@ from themes_cli.files import (
     snapshot_config,
 )
 from themes_cli.terminal_theme import ghostty_body, iterm_profile, osc_payload, terminal_app_plist, with_wallpaper
-from themes_cli.theme import failing_contrast, load_pack
+from themes_cli.theme import failing_contrast, load_pack, load_theme
 
 
 def _artifacts_ready(home: Path, theme_id: str) -> bool:
@@ -25,6 +26,27 @@ def _artifacts_ready(home: Path, theme_id: str) -> bool:
         and (home / ".themes" / "statusline").is_file()
         and (home / ".claude" / "commands" / "theme-set.md").is_file()
     )
+
+
+def _payloads_match(home: Path, pack: Path) -> bool:
+    """False when a previous install left an older status line or theme file."""
+    source = Path(__file__).resolve().parent / "statusline.py"
+    status = home / ".themes" / "statusline"
+    if not status.is_file() or status.read_bytes() != source.read_bytes():
+        return False
+    for theme_dir in sorted(pack.iterdir()):
+        theme_json = theme_dir / "theme.json"
+        if not theme_json.is_file():
+            continue
+        theme = load_theme(theme_json)
+        claude_path = home / ".claude" / "themes" / f"{theme.id}.json"
+        expected = json.dumps(claude_document(theme), indent=2) + "\n"
+        if not claude_path.is_file() or claude_path.read_text() != expected:
+            return False
+        installed = home / ".ambiance" / "themes" / theme.id / "theme.json"
+        if not installed.is_file() or installed.read_bytes() != theme_json.read_bytes():
+            return False
+    return True
 
 
 def _report(stdout, home: Path, theme_id: str, theme_name: str, terminal_applied: bool) -> int:
@@ -64,7 +86,7 @@ def use_theme(home: Path, pack: Path, theme_id: str, stdout, is_tty: bool) -> in
         for name, color, background, ratio in failures:
             print(f"{theme.id} {name} {color} on {background} contrast {ratio:.2f}", file=sys.stderr)
         return 1
-    if not _artifacts_ready(home, theme.id):
+    if not _artifacts_ready(home, theme.id) or not _payloads_match(home, pack):
         code = install(home, pack)
         if code != 0:
             return code

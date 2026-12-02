@@ -26,6 +26,10 @@ def pack_dir() -> Path:
     source = root / "pack"
     if (source / "spock" / "theme.json").is_file() and (root / "pyproject.toml").is_file():
         return source
+    # Vendored plugin: themes_cli lives in vendor/, and the pack is vendor/pack.
+    vendor = here.parents[1] / "pack"
+    if (vendor / "spock" / "theme.json").is_file():
+        return vendor
     bundled = here.parent / "pack"
     if (bundled / "spock" / "theme.json").is_file():
         return bundled

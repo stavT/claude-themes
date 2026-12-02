@@ -22,6 +22,9 @@ def shader_dir() -> Path:
     source = root / "shaders"
     if source.is_dir() and (root / "pyproject.toml").is_file() and any(source.glob("*.glsl")):
         return source
+    vendor = here.parents[1] / "shaders"
+    if vendor.is_dir() and any(vendor.glob("*.glsl")):
+        return vendor
     bundled = here.parent / "shaders"
     if bundled.is_dir() and any(bundled.glob("*.glsl")):
         return bundled
