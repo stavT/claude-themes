@@ -62,7 +62,7 @@ def pixel(letter: str):
     return tuple(int(raw[i : i + 2], 16) for i in (0, 2, 4))
 
 
-def blit_mascot(canvas: Image.Image, frame: list[str], origin: tuple[int, int], scale: int) -> None:
+def blit_mascot(canvas: Image.Image, frame: list[str], origin: tuple[int, int], scale: int, solid: tuple[int, int, int] | None = None) -> None:
     draw = canvas.load()
     ox, oy = origin
     for y, row in enumerate(frame):
@@ -70,6 +70,8 @@ def blit_mascot(canvas: Image.Image, frame: list[str], origin: tuple[int, int], 
             color = pixel(letter)
             if color is None:
                 continue
+            if solid is not None:
+                color = solid
             for dy in range(scale):
                 for dx in range(scale):
                     draw[ox + x * scale + dx, oy + y * scale + dy] = color
@@ -111,18 +113,21 @@ def window(state: dict) -> Image.Image:
     body_color = state.get("body_color", FG)
     if body:
         text(draw, (28, 140), body, body_color, 16)
-    draw.line((28, 188, WIDTH - 28, 188), fill=(80, 96, 120), width=1)
     frame = FRAMES[state.get("frame", 1)]
-    blit_mascot(image, frame, (28, 204), 5)
-    text(draw, (130, 210), "SPOCK", ACCENT, 16)
+    scale = 4
+    blit_mascot(image, frame, (28, 176), scale)
+    card_x = 28 + len(frame[0]) * scale + 18
+    text(draw, (card_x, 178), "SPOCK", ACCENT, 16)
     tag = " · " + THEME["tagline"]
-    text(draw, (130 + draw.textlength("SPOCK", font=font(16)), 210), tag, SECONDARY, 16)
+    text(draw, (card_x + line_width(draw, "SPOCK", 16), 178), tag, SECONDARY, 16)
     quote = state.get("quote", THEME["quotes"][0])
-    text(draw, (130, 234), f"“{quote}”", FG, 15)
-    text(draw, (130, 258), "/theme:set to switch · hide", MUTED, 14)
-    draw.line((28, 308, WIDTH - 28, 308), fill=(80, 96, 120), width=1)
+    text(draw, (card_x, 202), f"“{quote}”", FG, 15)
+    text(draw, (card_x, 226), "/theme:set to switch · hide", MUTED, 14)
+    rule = (90, 104, 128)
+    draw.line((28, 268, WIDTH - 28, 268), fill=rule, width=1)
     typed = state.get("input", "")
-    text(draw, (28, 328), f"› {typed}", FG, 16)
+    text(draw, (28, 278), f"› {typed}", FG, 16)
+    draw.line((28, 312, WIDTH - 28, 312), fill=rule, width=1)
     phrase = state.get("phrase", "on the bridge")
     phrase_color = state.get("phrase_color", ACCENT)
     text(draw, (28, 492), f"{SALUTE} Spock · {phrase}", phrase_color, 15)
@@ -133,10 +138,21 @@ def window(state: dict) -> Image.Image:
     return image
 
 
-def thumbnail() -> Image.Image:
+def _mascot_plate(frame: list[str], solid: tuple[int, int, int] | None = None) -> Image.Image:
     image = Image.new("RGB", (480, 270), (11, 16, 32))
-    blit_mascot(image, FRAMES[1], (480 // 2 - 16 * 8 // 2, 270 // 2 - 10 * 8 // 2), 8)
+    scale = 8
+    width = len(frame[0]) * scale
+    height = len(frame) * scale
+    blit_mascot(image, frame, ((480 - width) // 2, (270 - height) // 2), scale, solid=solid)
     return image
+
+
+def thumbnail() -> Image.Image:
+    return _mascot_plate(FRAMES[1])
+
+
+def silhouette() -> Image.Image:
+    return _mascot_plate(FRAMES[1], solid=(236, 240, 246))
 
 
 def main() -> None:
@@ -153,6 +169,7 @@ def main() -> None:
     )
     still.save(preview_dir / "spock-window.png")
     thumbnail().save(preview_dir / "spock-mascot.png")
+    silhouette().save(preview_dir / "spock-silhouette.png")
     beats = [
         (16, {"frame": 0, "phrase": "on the bridge"}),
         (12, {"prompt": "fix the login bug", "frame": 1, "phrase": "at the science station"}),

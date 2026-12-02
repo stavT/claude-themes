@@ -2,7 +2,7 @@
 
 ### A nebula, a small ship, a science station.
 
-Spock is the theme in progress: a NASA nebula photograph as the window, a small original ship beside a three-line card, and a one-line footer. The other five themes are the earlier set. They still install, and their art is unchanged.
+Spock is the theme in progress: a NASA photograph of Mars as the window, a small original ship beside a three-line card, and a one-line footer. The other five themes are the earlier set. They still install, and their art is unchanged.
 
 ## Spock
 
