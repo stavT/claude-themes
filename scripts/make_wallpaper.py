@@ -8,7 +8,7 @@ pixel accents are applied. The mascot is not painted into the image.
 import argparse
 from pathlib import Path
 
-from PIL import Image, ImageEnhance, ImageFilter
+from PIL import Image, ImageChops, ImageEnhance, ImageFilter
 
 WIDTH, HEIGHT = 2560, 1440
 
@@ -102,6 +102,28 @@ def _cool_darks(image: Image.Image, tint: tuple[int, int, int], amount: float) -
     return image
 
 
+def _push_shadows(image: Image.Image, tint: tuple[int, int, int], amount: float) -> Image.Image:
+    """Bend darker pixels toward the theme navy. Bright ground stays warm."""
+    pixels = image.load()
+    for y in range(image.height):
+        for x in range(image.width):
+            red, green, blue = pixels[x, y]
+            luma = (0.30 * red + 0.50 * green + 0.20 * blue) / 255
+            mix = amount * (1 - luma) ** 1.6
+            pixels[x, y] = tuple(int(channel * (1 - mix) + aim * mix) for channel, aim in zip((red, green, blue), tint))
+    return image
+
+
+def _rim_glow(image: Image.Image) -> Image.Image:
+    """A soft light on the dark side of the planet's limb."""
+    mask = image.convert("L").point(lambda value: 255 if value > 26 else 0)
+    dilated = mask.filter(ImageFilter.MaxFilter(11))
+    rim = ImageChops.subtract(dilated, mask).filter(ImageFilter.GaussianBlur(7))
+    glow = Image.new("RGB", image.size, (150, 176, 210))
+    lit = Image.blend(image, glow, 0.55)
+    return Image.composite(lit, image, rim)
+
+
 def place_orb(source: Path, output: Path, center: tuple[int, int], scale: float, tint: str, accent: str, accents: int, quality: int) -> None:
     """Put a planet-on-black photograph on the canvas, limb toward the lower right."""
     photo = Image.open(source).convert("RGB")
@@ -110,8 +132,11 @@ def place_orb(source: Path, output: Path, center: tuple[int, int], scale: float,
     left = int(center[0] - resized.width / 2)
     top = int(center[1] - resized.height / 2)
     canvas.paste(resized, (left, top))
-    canvas = _cool_darks(canvas, _hex(tint), 0.65)
+    canvas = ImageEnhance.Color(canvas).enhance(0.62)
+    canvas = ImageEnhance.Brightness(canvas).enhance(0.58)
+    canvas = _push_shadows(canvas, _hex(tint), 0.48)
     canvas = _vignette(canvas)
+    canvas = _rim_glow(canvas)
     canvas = _stars(canvas, _hex(accent), accents)
     output.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(output, "JPEG", quality=quality, optimize=True)

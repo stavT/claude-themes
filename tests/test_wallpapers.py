@@ -40,8 +40,8 @@ def test_spock_wallpaper_is_a_graded_photo():
     assert image.size == (2560, 1440)
     sky = image.crop((40, 40, 800, 500))
     planet = image.crop((1500, 800, 2480, 1400))
-    assert _mean_channel(sky) < 0.12
-    assert _mean_channel(planet) > 0.22
+    assert _mean_channel(sky) < 0.08
+    assert 0.10 < _mean_channel(planet) < 0.28
     reds = [pixel[0] for pixel in planet.getdata()]
     blues = [pixel[2] for pixel in planet.getdata()]
     assert sum(reds) > sum(blues) * 1.4
