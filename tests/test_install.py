@@ -62,6 +62,7 @@ def test_install_preserves_key_backs_up_once_and_prints_plugin_line(tmp_path: Pa
     assert (home / ".claude" / "themes" / "spock.json").is_file()
     script = home / ".themes" / "statusline"
     assert script.stat().st_mode & stat.S_IXUSR
+    assert script.read_text().startswith("#!/usr/bin/env python3")
     assert PLUGIN_LINE in capsys.readouterr().out
 
 
