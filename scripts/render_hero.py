@@ -101,10 +101,6 @@ def _background(x: int, y: int, frame: int):
         cover = _smooth(1 - abs(x - 162) / 78)
         if (BAYER[y % 4][x % 4] + 0.5) / 16 < cover:
             color = moon
-    # Foam on the water, only while the wave is the ground.
-    if  horizon - 2 <= y <= horizon + 1 and 70 < x < 150:
-        if (BAYER[y % 4][x % 4] + 0.5) / 16 < _smooth(1 - abs(x - 110) / 50):
-            color = (196, 184, 156)
     return color
 
 
@@ -174,7 +170,8 @@ def render() -> None:
         px[298, 14] = hud
         _blit(image, ship_frames[frame % 4], ship_palette, (4, 18), 2)
         _blit(image, wave_frames[frame % 4], wave_palette, (74, 12), 1)
-        _blit(image, wing_frames[frame % 4], wing_palette, (132, 8), 1)
+        # Nose toward the moon, body across its lower-left rather than its centre.
+        _blit(image, wing_frames[frame % 4], wing_palette, (108, 16), 1)
         _blit(image, worm_frames[frame % 4], worm_palette, (198, 8), 1)
         _blit(image, quad_frames[frame % 4], quad_palette, (276, 6), 2)
         for y in range(54, LOW_H):
