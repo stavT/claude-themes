@@ -1,0 +1,276 @@
+{
+  "$schema": "https://github.com/stavT/claude-themes/blob/main/docs/theme.schema.json",
+  "id": "rebel",
+  "name": "Rebel",
+  "tagline": "One pass over a pale moon",
+  "emoji": "\u2728",
+  "description": "An original starfighter crosses a pale moon. The foils open for the run, and the hull goes red when a check fails.",
+  "universe": "Star Wars",
+  "author": "themes",
+  "tags": [
+    "star-wars",
+    "rebel"
+  ],
+  "colors": {
+    "accent": "#E07A3D",
+    "secondary": "#C4B49A",
+    "muted": "#A89880"
+  },
+  "banner": [
+    "  __/\\__  ",
+    " /_||||_\\ ",
+    "   /  \\   "
+  ],
+  "pixelArt": {
+    "palette": {
+      "a": "#282122",
+      "b": "#816D62",
+      "c": "#A58B83",
+      "d": "#FBECD6",
+      "e": "#972D24",
+      "f": "#5D2C21",
+      "g": "#C75932",
+      "h": "#4C404B",
+      "i": "#F4863C",
+      "j": "#FAC062",
+      "k": "#FBDC98",
+      "l": "#C6AC9D",
+      "m": "#A5A7BB",
+      "n": "#7D84A5",
+      "o": "#63678D",
+      "p": "#000000"
+    },
+    "fps": 4,
+    "frames": [
+      [
+        "................................................aaaa............",
+        "................................................bcddda..........",
+        "..........efee..ggaaaa..........................abbbdaha........",
+        "........eeegiijijabcakkkh....aaa..............alcaabcbccca......",
+        "............ggijkahalkaaal..hbhccb........aalkklkcccaa...ackd...",
+        "..............ggiahaclabacaahhabakkaa...akleeeekkaa........caaa.",
+        "...............egiaacaabaaaaaaaackcddaaaleeeeekkaa.........ac...",
+        "...................aacaabllbhhhaackahakkkkkkkca.................",
+        "........akka........aabllllkcbkdddaahacklckaa...................",
+        "..feegiillkkkkb.aaaaaaaaclbllalamnonabacaa......................",
+        ".fegiikdbbcdaaaegkkeekkkbaacbalaaaaaaaaa........................",
+        "....egjkbbbcakhhlckkeecckklaallaamaaada.........................",
+        "......ggaaacacldaaacccccchhaaclkaaoaaama........................",
+        "........gg..aa.allkappaaaaaaccllkkaaaaahahaa....................",
+        ".................ackdahhaaaahllleelkddddddalkka.................",
+        "................aabacohhllklabbleeeegkdddddabkkkaaaa............",
+        "..............allllccbbaldaaaabhblleeeekddddaahhbbkaka..........",
+        ".............plllbllbcblkaaacaaaabbbleeelkdggga.aaacdhaa........",
+        "...........aleelllkkkaacbahaa.....aabbbleeeeddda...ccacka.......",
+        "........aakeeeekkkaa..ahcaaca........aablcellddda...acaaakp.aa..",
+        ".......ackkeekkaa.......aaa.............abhlllddda........aakaaa",
+        ".......abbckaa...........................aalllccca..........caaa",
+        ".......abbbaaa...............................accca..........aa..",
+        ".........abacla.................................................",
+        "...........a.alda.a.............................................",
+        "...............alkaa............................................",
+        ".................cahha..........................................",
+        ".................ab............................................."
+      ],
+      [
+        "................................................aaaa............",
+        "................................................bcddda..........",
+        "..........efee..ggaaaa..........................abbbdaha........",
+        "........eeegiijijabcakkkh....aaa..............alcaabcbccca......",
+        "............ggijkahalkaaal..hbhccb........aalkklkcccaa...ackd...",
+        "..............ggiahaclabacaahhabakkaa...akleeeekkaa........caaa.",
+        "...............egiaacaabaaaaaaaackcddaaaleeeeekkaa.........ac...",
+        "...................aacaabllbhhhaackahakkkkkkkca.................",
+        "........akka........aabllllkcbkdddaahacklckaa...................",
+        "..feegiillkkkka.aaaaaaaaclbllalamnonabacaa......................",
+        ".fegiikdbbcdaaaegkkeekkkbaacbalaaaaaaaaa........................",
+        "....egjkbbbcakhhlckkeecckklaallaamaaada.........................",
+        "......ggaaacacldaaacccccchhaaclkaaoaaama........................",
+        "........gg..aa.allkappaaaaaaccllkkaaaaahahaa....................",
+        ".................ackdahhaaaahllleelkddddddalkka.................",
+        "................aabacohhllklabbleeeegkdddddabkkkaaaa............",
+        "..............allllccbbaldaaaabhblleeeekddddaahhbbkaka..........",
+        ".............plllbllbcblkaaacaaaabbbleeelkdggga.aaacdhaa........",
+        "...........aleelllkkkaacbahaa.....aabbbleeeeddda...ccacka.......",
+        "........aakeeeekkkaa..ahcaaca........aablcellddda...acaaakp.aa..",
+        ".......ackkeekkaa.......aaa.............abhlllddda........aakaaa",
+        ".......abbckaa...........................aalllccca..........caaa",
+        ".......abbbaaa...............................accca..........aa..",
+        ".........abacla.................................................",
+        "...........a.alda.a.............................................",
+        "...............alkaa............................................",
+        ".................cahha..........................................",
+        ".................ab............................................."
+      ],
+      [
+        "................................................aaaa............",
+        "................................................bcddda..........",
+        "..........efee..ggaaaa..........................abbbdaha........",
+        "........eeegiijijabcakkkh....aaa..............alcaabcbccca......",
+        "............ggijkahalkaaal..hbhccb........aalkklkcccaa...ackd...",
+        "..............ggiahaclabacaahhabakkaa...akleeeekkaa........caaa.",
+        "...............egiaacaabaaaaaaaackcddaaaleeeeekkaa.........ac...",
+        "...................aacaabllbhhhaackahakkkkkkkca.................",
+        "........akka........aabllllkcbkdddaahacklckaa...................",
+        "..feegiillkkkka.aaaaaaaaclbllalamnonabacaa......................",
+        ".fegiikdbbcdaaaegkkeekkkbaacbalaaaaaaaaa........................",
+        "....egjkbbbcakhhlckkeecckklaallaamaaada.........................",
+        "......ggaaacacldaaacccccchhaaclkaaoaaama........................",
+        "........gg..aa.allkappaaaaaaccllkkaaaaahahaa....................",
+        ".................ackdahhaaaahllleelkddddddalkka.................",
+        "................aabacohhllklabbleeeegkdddddabkkkaaaa............",
+        "..............allllcdbbaldaaaabhblleeeekddddaahhbbkaka..........",
+        ".............plllbllbcblkaaacaaaabbbleeelkdggga.aaacdhaa........",
+        "...........aleelllkkkaacbahaa.....aabbbleeeeddda...ccacka.......",
+        "........aakeeeekkkaa..ahcaaca........aablcellddda...acaaakp.aa..",
+        ".......ackkeekkaa.......aaa.............abhlllddda........aakaaa",
+        ".......abbckaa...........................aalllccca..........caaa",
+        ".......abbbaaa...............................accca..........aa..",
+        ".........abacla.................................................",
+        "...........a.alda.a.............................................",
+        "...............alkaa............................................",
+        ".................cahha..........................................",
+        ".................ab............................................."
+      ],
+      [
+        "................................................aaaa............",
+        "................................................bcddda..........",
+        "..........efee..ggaaaa..........................abbbdaha........",
+        "........eeegiijijabcakkkh....aaa..............alcaabcbccca......",
+        "............ggijkahalkaaal..hbhccb........aalkklkcccaa...ackd...",
+        "..............ggiahaclabacaahhabakkaa...akleeeekkaa........caaa.",
+        "...............egiaacaabaaaaaaaackcddaaaleeeeekkaa.........ac...",
+        "...................aacaabllbhhhaackahakkkkkkkca.................",
+        "........akka........aabllllkcbkdddaahacklckaa...................",
+        "..feegiillkkkkb.aaaaaaaaclbllalamnonabacaa......................",
+        ".fegiikdbbcdaaaegkkeekkkbaacbalaaaaaaaaa........................",
+        "....egjkbbbcakhhlckkeecckklaallaamaaada.........................",
+        "......ggaaacacldaaacccccchhaaclkaaoaaama........................",
+        "........gg..aa.allkappaaaaaaccllkkaaaaahahaa....................",
+        ".................ackdahhaaaahllleelkddddddalkka.................",
+        "................aabacohhllklabbleeeegkdddddabkkkaaaa............",
+        "..............allllcdbbaldaaaabhblleeeekddddaahhbbkaka..........",
+        ".............plllbllbcblkaaacaaaabbbleeelkdggga.aaacdhaa........",
+        "...........aleelllkkkaacbahaa.....aabbbleeeeddda...ccacka.......",
+        "........aakeeeekkkaa..ahcaaca........aablcellddda...acaaakp.aa..",
+        ".......ackkeekkaa.......aaa.............abhlllddda........aakaaa",
+        ".......abbckaa...........................aalllccca..........caaa",
+        ".......abbbaaa...............................accca..........aa..",
+        ".........abacla.................................................",
+        "...........a.alda.a.............................................",
+        "...............alkaa............................................",
+        ".................cahha..........................................",
+        ".................ab............................................."
+      ]
+    ]
+  },
+  "quotes": [
+    "The foils are locked.",
+    "Stay low. The moon is bright.",
+    "One pass. Make the patch count.",
+    "The hull is orange against the black.",
+    "Trust the run. Read the scope.",
+    "We have a window. Take it."
+  ],
+  "spinnerVerbs": [
+    "Locking the foils",
+    "Dropping toward the moon",
+    "Reading the scope",
+    "Holding the approach",
+    "Checking the hull"
+  ],
+  "durationLines": [
+    "Flew for {d}",
+    "Approached in {d}"
+  ],
+  "status": {
+    "idle": "foils locked",
+    "working": "on approach"
+  },
+  "welcome": "Rebel: one pass, make it count.",
+  "persona": [
+    "You sound like a pilot on a short run, plain and steady, with at most one image of a ship, a moon, or open foils per reply. You do not name a film, and you do not quote one."
+  ],
+  "presentation": "window",
+  "moods": {
+    "error": {
+      "status": "abort the run",
+      "quotes": [
+        "Pull up. The check failed."
+      ],
+      "frames": [
+        [
+          "................................................aaaa............",
+          "................................................bcddda..........",
+          "..........efee..ggaaaa..........................abbbdaha........",
+          "........eeegiijijabcakkkh....aaa..............alcaabcbccca......",
+          "............ggijkahalkaaal..hbhccb........aalkklkcccaa...ackd...",
+          "..............ggiahaclabacaahhabakkaa...akleeeekkaa........caaa.",
+          "...............egiaacaabaaaaaaaackcddaaaleeeeekkaa.........ac...",
+          "...................aacaabllbhhhaackahakkkkkkkca.................",
+          "........akka........aabllllkcbkdddaahacklckaa...................",
+          "..feegiillkkkka.aaaaaaaaclbllalamnonabacaa......................",
+          ".fegiikdbbcdaaaegkkeekkkbaacbalaaaaaaaaa........................",
+          "....egjkbbbcakhhlckkeecckklaallaamaaada.........................",
+          "......ggaaacacldaaacccccchhaaclkaaoaaama........................",
+          "........gg..aa.allkappaaaaaaccllkkaaaaahahaa....................",
+          ".................ackdahhaaaahllleelkddddddalkka.................",
+          "................aabacohhllklabbleeeegkdddddabkkkaaaa............",
+          "..............allllccbbaldaaaabhblleeeekddddaahhbbkaka..........",
+          ".............plllbllbcblkaaacaaaabbbleeelkdggga.aaacdhaa........",
+          "...........aleelllkkkaacbahaa.....aabbbleeeeddda...ccacka.......",
+          "........aakeeeekkkaa..ahcaaca........aablcellddda...acaaakp.aa..",
+          ".......ackkeekkaa.......aaa.............abhlllddda........aakaaa",
+          ".......abbckaa...........................aalllccca..........caaa",
+          ".......abbbaaa...............................accca..........aa..",
+          ".........abacla.................................................",
+          "...........a.alda.a.............................................",
+          "...............alkaa............................................",
+          ".................cahha..........................................",
+          ".................ab............................................."
+        ]
+      ]
+    },
+    "success": {
+      "status": "clear",
+      "quotes": [
+        "The run is clear."
+      ]
+    }
+  },
+  "wallpapers": [
+    {
+      "name": "One pass over a pale moon",
+      "file": "assets/wallpaper.jpg"
+    }
+  ],
+  "terminal": {
+    "name": "Claude \u00b7 Rebel",
+    "background": "#100E0C",
+    "foreground": "#F0E6D2",
+    "cursorColor": "#E07A3D",
+    "selectionBackground": "#3E2617",
+    "black": "#221F1C",
+    "red": "#E06B5A",
+    "green": "#8FBF7A",
+    "yellow": "#E6C36A",
+    "blue": "#7EA0C4",
+    "purple": "#C4A0B0",
+    "cyan": "#8FB8B0",
+    "white": "#F0E6D2",
+    "brightBlack": "#6F6D6B",
+    "brightRed": "#EB9F94",
+    "brightGreen": "#B6D5A9",
+    "brightYellow": "#EFD89E",
+    "brightBlue": "#ABC1D9",
+    "brightPurple": "#D9C1CC",
+    "brightCyan": "#B6D1CC",
+    "brightWhite": "#FFFFFF",
+    "effects": {
+      "backgroundImage": "assets/wallpaper.jpg",
+      "backgroundImageOpacity": 0.85,
+      "backgroundImageStretchMode": "uniformToFill",
+      "shader": "stars"
+    }
+  }
+}

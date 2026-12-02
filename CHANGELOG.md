@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `/theme:set` runs from the plugin alone. `themes use` installs the theme file and status line when they are missing, and it says to restart Claude Code.
+- Plugin 0.2.1 vendors the theme package so a cached plugin install can switch themes. Update with `claude plugin marketplace update claude-themes` and `claude plugin update theme@claude-themes`.
 - Removed TARDIS, Monolith, and Jungle. The pack is Spock, Great Wave, Rebel, Dune, and Drone.
 - Great Wave keeps the dim full-bleed print. The crest, the Rebel X-wing, and the Dune sandworm are larger original pixel drawings.
 - Rebel, Dune, and Drone use the same window: a full-bleed public-domain photograph, a feathered scrim, and a small mascot. Rebel crosses Mimas in an original X-wing, Dune crosses the Namib dunes on a sandworm, and Drone holds over NASA desert fields.

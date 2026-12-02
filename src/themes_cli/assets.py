@@ -1,3 +1,4 @@
+import os
 import shutil
 from pathlib import Path
 
@@ -13,6 +14,9 @@ SHADER_FOR = {
 
 
 def shader_dir() -> Path:
+    override = os.environ.get("THEMES_SHADERS")
+    if override:
+        return Path(override)
     here = Path(__file__).resolve()
     root = here.parents[2]
     source = root / "shaders"

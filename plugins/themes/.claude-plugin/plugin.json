@@ -1,7 +1,7 @@
 {
   "name": "theme",
   "displayName": "CLI Themes",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Pixel banners, themed spinner verbs, and a status line that reacts to test results.",
   "author": {
     "name": "themes"

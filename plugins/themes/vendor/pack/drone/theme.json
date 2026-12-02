@@ -1,0 +1,252 @@
+{
+  "$schema": "https://github.com/stavT/claude-themes/blob/main/docs/theme.schema.json",
+  "id": "drone",
+  "name": "Drone",
+  "tagline": "Autonomy online",
+  "emoji": "\ud83d\ude81",
+  "description": "A public-domain airfield from above, and a small quadcopter holding position. The rotors turn, and the nav light blinks.",
+  "universe": "The air",
+  "author": "themes",
+  "tags": [
+    "drone",
+    "aerial",
+    "flight"
+  ],
+  "colors": {
+    "accent": "#5ED0D8",
+    "secondary": "#E4D2A8",
+    "muted": "#8AA8B0"
+  },
+  "banner": [
+    "  __  __  ",
+    " /__||__\\ ",
+    "   /  \\   "
+  ],
+  "pixelArt": {
+    "palette": {
+      "a": "#17151D",
+      "b": "#76716D",
+      "c": "#5A574C",
+      "d": "#868074",
+      "e": "#303033",
+      "f": "#64655C",
+      "g": "#49474D",
+      "h": "#000000",
+      "i": "#FD8923",
+      "j": "#FB7D10",
+      "k": "#988E80",
+      "l": "#A99D8D",
+      "m": "#C4793E",
+      "n": "#E57020",
+      "o": "#C2B6A2",
+      "p": "#DFD3C9"
+    },
+    "fps": 4,
+    "frames": [
+      [
+        "...............aaa...............................aaa............",
+        ".............aaabca.aaaa..................aaaaa.adcaaaeeeaaa....",
+        "......aaffffceeagaaaeeffffaaa..........acccfcgegaaaaaeeeeeaa....",
+        "...........aaaaagaa.aa......................aaaaaaeahaaaa.......",
+        "...............gije.............................ajjea...........",
+        "........aaa...adccccaa........................afakecca..........",
+        ".....aaabbca..adcaakkkgga..................aallfakecgakka.......",
+        "accfcgegacagccaacaaacckkkkaaa..akkkka.aallllccabaafcfaaaafffaaa.",
+        ".aaaaaa.agahaaaaaahhagccfkkgkkacccgaaalllccaaagccfgeaageaaeeaaa.",
+        ".......aminca.........aaakkooooooellllcfaaa.........haeea.......",
+        ".......adcccaaaaaaaaaaaooooooolffalccaaaccah.....h..akbcca......",
+        ".......adcacccccfeccccoeeefaeaalecaaaaafolllllllllllakfcca......",
+        ".......adcaaaaaccccccaeeeecaaalceccccccaccccccccccccaaccca......",
+        "........acaa.......aaoeeeceaalcccccppcccccgccccga....accc.......",
+        "........aca.........aeeefeaooccccccppccccaaaaa.......acca.......",
+        "....................ooooooocccceeccccccica............gc........",
+        "....................oceeccecccgeeeeeaaca........................",
+        ".....................aaaaacccecaaaaaaa..........................",
+        "......................aabaaa........aaa.........................",
+        "......................aaaag..........aa.........................",
+        ".......................aeae.....................................",
+        ".......................aca......................................"
+      ],
+      [
+        "...............aaa...............................aaa............",
+        ".............aaabca.aaaa..................aaaaa.adcaaaeeeaaa....",
+        "......aaffffceeagaaaeeffffaaa..........acccfcgegaaaaaeeeeeaa....",
+        "...........aaaaagaa.aa......................aaaaaaeahaaaa.......",
+        "...............gije.............................ajjea...........",
+        "........aaa...adccccaa........................afakecca..........",
+        ".....aaabbca..adcaakkkgga..................aallfakecgakka.......",
+        "accfcgegacagccaacaaacckkkkaaa..akkkka.aallllccaaaafcfaaaafffaaa.",
+        ".aaaaaa.agahaaaaaahhagccfkkgkkacccgaaalllccaaagccfgeaageaaeeaaa.",
+        ".......aminca.........aaakkooooooellllcfaaa.........haeea.......",
+        ".......adcccaaaaaaaaaaaooooooolffalccaaaccah.....h..akbcca......",
+        ".......adcacccccfeccccoeeefaeaalecaaaaafolllllllllllakfcca......",
+        ".......adcaaaaaccccccaeeeecaaalceccccccaccccccccccccaaccca......",
+        "........acaa.......aaoeeeceaalcccccppcccccgccccga....accc.......",
+        "........aca.........aeeefeaooccccccppccccaaaaa.......acca.......",
+        "....................ooooooocccceeccccccica............gc........",
+        "....................oceeccecccgeeeeeaaca........................",
+        ".....................aaaaacccecaaaaaaa..........................",
+        "......................aabaaa........aaa.........................",
+        "......................aaaag..........aa.........................",
+        ".......................aeae.....................................",
+        ".......................aca......................................"
+      ],
+      [
+        "...............aaa...............................aaa............",
+        ".............aaabca.aaaa..................aaaaa.adcaaaeeeaaa....",
+        "......aaffffceeagaaaeeffffaaa..........acccfcgegaaaaaeeeeeaa....",
+        "...........aaaaagaa.aa......................aaaaaaeahaaaa.......",
+        "...............gije.............................ajjea...........",
+        "........aaa...adccccaa........................afakecca..........",
+        ".....aaabbca..adcaakkkgga..................aallfakecgakka.......",
+        "accfcgegacagccaacaaacckkkkaaa..akkkka.aallllccaaaafcfaaaafffaaa.",
+        ".aaaaaa.agahaaaaaahhagccfkkgkkacccgaaalllccaaagccfgeaageaaeeaaa.",
+        ".......aminca.........aaakkooooooellllcfaaa.........haeea.......",
+        ".......adcccaaaaaaaaaaaooooooolffalccaaaccah.....h..akbcca......",
+        ".......adcacccccfeccccoeeefaeaalecaaaaafolllllllllllakfcca......",
+        ".......aecaaaaaccccccaeeeecaaalceccccccaccccccccccccaaccca......",
+        "........acaa.......aaoeeeceaalcccccppcccccgccccga....accc.......",
+        "........aca.........aeeefeaooccccccppccccaaaaa.......acca.......",
+        "....................ooooooocccceeccccccica............gc........",
+        "....................oceeccecccgeeeeeaaca........................",
+        ".....................aaaaacccecaaaaaaa..........................",
+        "......................aabaaa........aaa.........................",
+        "......................aaaag..........aa.........................",
+        ".......................aeae.....................................",
+        ".......................aca......................................"
+      ],
+      [
+        "...............aaa...............................aaa............",
+        ".............aaabca.aaaa..................aaaaa.adcaaaeeeaaa....",
+        "......aaffffceeagaaaeeffffaaa..........acccfcgegaaaaaeeeeeaa....",
+        "...........aaaaagaa.aa......................aaaaaaeahaaaa.......",
+        "...............gije.............................ajjea...........",
+        "........aaa...adccccaa........................afakecca..........",
+        ".....aaabbca..adcaakkkgga..................aallfakecgakka.......",
+        "accfcgegacagccaacaaacckkkkaaa..akkkka.aallllccabaafcfaaaafffaaa.",
+        ".aaaaaa.agahaaaaaahhagccfkkgkkacccgaaalllccaaagccfgeaageaaeeaaa.",
+        ".......aminca.........aaakkooooooellllcfaaa.........haeea.......",
+        ".......adcccaaaaaaaaaaaooooooolffalccaaaccah.....h..akbcca......",
+        ".......adcacccccfeccccoeeefaeaalecaaaaafolllllllllllakfcca......",
+        ".......aecaaaaaccccccaeeeecaaalceccccccaccccccccccccaaccca......",
+        "........acaa.......aaoeeeceaalcccccppcccccgccccga....accc.......",
+        "........aca.........aeeefeaooccccccppccccaaaaa.......acca.......",
+        "....................ooooooocccceeccccccica............gc........",
+        "....................oceeccecccgeeeeeaaca........................",
+        ".....................aaaaacccecaaaaaaa..........................",
+        "......................aabaaa........aaa.........................",
+        "......................aaaag..........aa.........................",
+        ".......................aeae.....................................",
+        ".......................aca......................................"
+      ]
+    ]
+  },
+  "quotes": [
+    "Hold the altitude.",
+    "The lock is good.",
+    "Four rotors, one heading.",
+    "The wind is in the log.",
+    "Stay inside the fence.",
+    "The picture is steady."
+  ],
+  "spinnerVerbs": [
+    "Arming motors",
+    "Acquiring GPS lock",
+    "Holding position",
+    "Planning waypoints",
+    "Fusing IMU data"
+  ],
+  "durationLines": [
+    "Flew for {d}",
+    "Held for {d}"
+  ],
+  "status": {
+    "idle": "on station",
+    "working": "holding position",
+    "activities": [
+      "on station",
+      "holding position"
+    ]
+  },
+  "welcome": "Drone: motors are armed.",
+  "persona": [
+    "You speak like a pilot reading a checklist, short and plain, with at most one image of a rotor, a light, or the ground below per reply. You do not claim a call sign, and you do not quote a manual."
+  ],
+  "glyph": "\u271a",
+  "presentation": "window",
+  "moods": {
+    "error": {
+      "status": "Failsafe: RTL",
+      "quotes": [
+        "Failsafe: RTL"
+      ],
+      "frames": [
+        [
+          "...............aaa...............................aaa............",
+          ".............aaabca.aaaa..................aaaaa.adcaaaeeeaaa....",
+          "......aaffffceeagaaaeeffffaaa..........acccfcgegaaaaaeeeeeaa....",
+          "...........aaaaagaa.aa......................aaaaaaeahaaaa.......",
+          "...............gije.............................ajjea...........",
+          "........aaa...adccccaa........................afakecca..........",
+          ".....aaabbca..adcaakkkgga..................aallfakecgakka.......",
+          "accfcgegacagccaacaaacckkkkaaa..akkkka.aallllccaaaafcfaaaafffaaa.",
+          ".aaaaaa.agahaaaaaahhagccfkkgkkacccgaaalllccaaagccfgeaageaaeeaaa.",
+          ".......aminca.........aaakkooooooellllcfaaa.........haeea.......",
+          ".......adcccaaaaaaaaaaaooooooolffalccaaaccah.....h..akbcca......",
+          ".......adcacccccfeccccoeeefaeaalecaaaaafolllllllllllakfcca......",
+          ".......adcaaaaaccccccaeeeecaaalceccccccaccccccccccccaaccca......",
+          "........acaa.......aaoeeeceaalcccccppcccccgccccga....accc.......",
+          "........aca.........aeeefeaooccccccppccccaaaaa.......acca.......",
+          "....................ooooooocccceeccccccica............gc........",
+          "....................oceeccecccgeeeeeaaca........................",
+          ".....................aaaaacccecaaaaaaa..........................",
+          "......................aabaaa........aaa.........................",
+          "......................aaaag..........aa.........................",
+          ".......................aeae.....................................",
+          ".......................aca......................................"
+        ]
+      ]
+    },
+    "success": {
+      "status": "Mission complete",
+      "quotes": [
+        "Mission complete"
+      ]
+    }
+  },
+  "wallpapers": [
+    {
+      "name": "Autonomy online",
+      "file": "assets/wallpaper.jpg"
+    }
+  ],
+  "terminal": {
+    "name": "Claude \u00b7 Drone",
+    "background": "#0C1418",
+    "foreground": "#E6F4F6",
+    "cursorColor": "#5ED0D8",
+    "selectionBackground": "#1E3D42",
+    "black": "#1D262A",
+    "red": "#E07A6A",
+    "green": "#7DCEA0",
+    "yellow": "#E6C36A",
+    "blue": "#5ED0D8",
+    "purple": "#C4B0D4",
+    "cyan": "#8FE0E4",
+    "white": "#E6F4F6",
+    "brightBlack": "#6C7275",
+    "brightRed": "#EBA99E",
+    "brightGreen": "#AADFC1",
+    "brightYellow": "#EFD89E",
+    "brightBlue": "#96E0E6",
+    "brightPurple": "#D9CCE3",
+    "brightCyan": "#B6EBED",
+    "brightWhite": "#FFFFFF",
+    "effects": {
+      "backgroundImage": "assets/wallpaper.jpg",
+      "backgroundImageOpacity": 0.85,
+      "backgroundImageStretchMode": "uniformToFill",
+      "shader": "glow"
+    }
+  }
+}

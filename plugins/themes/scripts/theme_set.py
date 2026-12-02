@@ -1,24 +1,14 @@
 #!/usr/bin/env python3
-"""Switch a theme from the plugin checkout. No separate CLI install."""
+"""Switch a theme from the plugin. No separate CLI install."""
 
 import os
 import sys
-from pathlib import Path
 
-
-def _repo_root() -> Path:
-    for parent in Path(__file__).resolve().parents:
-        if (parent / "src" / "themes_cli").is_dir() and (parent / "pack").is_dir():
-            return parent
-    raise SystemExit(
-        "Could not find the claude-themes files next to this plugin. "
-        "Reinstall with: claude plugin marketplace add stavT/claude-themes"
-    )
+import bootstrap
 
 
 def main(argv: list[str] | None = None) -> int:
-    root = _repo_root()
-    sys.path.insert(0, str(root / "src"))
+    bootstrap.prepare()
     from themes_cli.cli import main as themes_main
 
     args = list(sys.argv[1:] if argv is None else argv)

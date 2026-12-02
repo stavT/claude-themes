@@ -19,6 +19,8 @@ claude plugin install theme@claude-themes
 
 Quit and reopen Claude Code, then `/theme:set spock`. Restart once more to see colors and the status line. Claude Code's built-in welcome mascot can't be replaced; the theme mascot shows in the status line and banner.
 
+Already installed: `claude plugin marketplace update claude-themes`, then `claude plugin update theme@claude-themes`, then restart.
+
 ## Themes
 
 | | Theme | |

@@ -38,6 +38,18 @@ The script installs the theme files if they are missing. Show the restart line i
 """
 
 
+def _set_command_text() -> str:
+    here = Path(__file__).resolve()
+    candidates = (
+        here.parents[2] / "plugins" / "themes" / "commands" / "set.md",
+        here.parents[2] / "commands" / "set.md",
+    )
+    for path in candidates:
+        if path.is_file():
+            return path.read_text()
+    return THEME_COMMAND
+
+
 def install(home: Path, pack: Path, probe=None) -> int:
     themes = load_pack(pack)
     failures = []
@@ -81,8 +93,7 @@ def install(home: Path, pack: Path, probe=None) -> int:
     command = str(status_path)
     _write_status(claude_settings, claude_doc, {"type": "command", "command": command, "refreshInterval": 1})
     command_path = home / ".claude" / "commands" / "theme-set.md"
-    packaged = Path(__file__).resolve().parents[2] / "plugins" / "themes" / "commands" / "set.md"
-    atomic_write(command_path, packaged.read_text() if packaged.is_file() else THEME_COMMAND)
+    atomic_write(command_path, _set_command_text())
     _write_status(
         cursor_settings,
         cursor_doc,
