@@ -154,26 +154,35 @@ def _smooth(edge0: float, edge1: float, value: float) -> float:
 
 
 def _grade_wave_photo(image: Image.Image, tint: tuple[int, int, int]) -> Image.Image:
-    """Pull the print down to a low key. Paper goes grey-navy, foam stays a muted cream."""
+    """Low-key grade. Paper becomes a dim warm grey-navy, foam a muted cream, indigo a faded Prussian."""
     pixels = image.load()
     tr, tg, tb = tint
-    paper_hue = (tr * 0.25 + 36, tg * 0.3 + 40, tb * 0.2 + 52)
-    foam_cap = (118.0, 110.0, 96.0)
+    paper_hue = (tr * 0.18 + 28, tg * 0.18 + 30, tb * 0.14 + 36)
+    foam_cap = (96.0, 90.0, 78.0)
     for y in range(image.height):
         for x in range(image.width):
             red, green, blue = [float(channel) for channel in pixels[x, y]]
             luma = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255
+            chroma = (max(red, green, blue) - min(red, green, blue)) / 255
             warmth = (red - blue) / 255
-            paper = _smooth(0.03, 0.14, warmth) * _smooth(0.4, 0.75, luma)
-            foam = _smooth(0.72, 0.92, luma) * (1 - _smooth(0.05, 0.16, warmth))
-            gain = 0.16 + 0.34 * (1 - luma)
-            darkened_r = red * gain
-            darkened_g = green * gain
-            darkened_b = blue * gain
-            shift = paper * 0.8 * (1 - foam * 0.35)
-            mixed_r = darkened_r * (1 - shift) + paper_hue[0] * shift
-            mixed_g = darkened_g * (1 - shift) + paper_hue[1] * shift
-            mixed_b = darkened_b * (1 - shift) + paper_hue[2] * shift
+            blue_lead = max(0.0, blue - max(red, green)) / 255
+            gain = 0.17 + 0.30 * (1 - luma)
+            mixed_r = red * gain
+            mixed_g = green * gain
+            mixed_b = blue * gain
+            paper = (1 - _smooth(0.035, 0.16, chroma)) * _smooth(0.30, 0.68, luma)
+            paper *= 1 - _smooth(0.04, 0.14, blue_lead)
+            shift = paper * 0.92
+            mixed_r = mixed_r * (1 - shift) + paper_hue[0] * shift
+            mixed_g = mixed_g * (1 - shift) + paper_hue[1] * shift
+            mixed_b = mixed_b * (1 - shift) + paper_hue[2] * shift
+            # Keep the water's luminance, drop the chroma toward a grey Prussian.
+            tide = _smooth(0.012, 0.07, blue_lead) * (1 - paper) * 0.82
+            grey = 0.2126 * mixed_r + 0.7152 * mixed_g + 0.0722 * mixed_b
+            mixed_r = mixed_r * (1 - tide) + (grey * 0.82) * tide
+            mixed_g = mixed_g * (1 - tide) + (grey * 0.92) * tide
+            mixed_b = mixed_b * (1 - tide) + (grey * 1.05 + 8) * tide
+            foam = _smooth(0.58, 0.84, luma) * _smooth(0.0, 0.10, max(warmth, 0.0)) * (1 - min(1.0, tide))
             pixels[x, y] = (
                 int(max(0.0, min(255.0, mixed_r * (1 - foam) + foam_cap[0] * foam))),
                 int(max(0.0, min(255.0, mixed_g * (1 - foam) + foam_cap[1] * foam))),
@@ -182,42 +191,103 @@ def _grade_wave_photo(image: Image.Image, tint: tuple[int, int, int]) -> Image.I
     return image
 
 
-def _text_scrims(image: Image.Image) -> Image.Image:
-    """Darken the left text column and the footer. The print stays in its own orientation."""
+def _smooth_paper(image: Image.Image) -> Image.Image:
+    """Blur the paper and the specks. Long woodblock lines and foam claws stay put."""
+    blur = image.filter(ImageFilter.GaussianBlur(radius=6))
+    gray = image.convert("L")
+    tone = gray.load()
     pixels = image.load()
+    soft = blur.load()
     width, height = image.size
     for y in range(height):
+        y0 = max(0, y - 7)
+        y1 = min(height - 1, y + 7)
+        for x in range(width):
+            x0 = max(0, x - 7)
+            x1 = min(width - 1, x + 7)
+            horizontal = abs(int(tone[x0, y]) - int(tone[x1, y]))
+            vertical = abs(int(tone[x, y0]) - int(tone[x, y1]))
+            # A claw or a cut line is long in one direction. A speck changes both.
+            if max(horizontal, vertical) > 26 and min(horizontal, vertical) < 16:
+                continue
+            pixels[x, y] = soft[x, y]
+    return image
+
+
+def _remove_specks(image: Image.Image) -> Image.Image:
+    """Drop isolated paper specks. A long line keeps a high difference along its length."""
+    import numpy as np
+
+    median_image = image.filter(ImageFilter.MedianFilter(size=9))
+    source = np.asarray(image).astype(np.int16)
+    median = np.asarray(median_image).astype(np.int16)
+    gray = source.mean(axis=2)
+    difference = np.abs(gray - median.mean(axis=2))
+    window = 15
+    pad = window // 2
+
+    def rolling_mean(values: np.ndarray, axis: int) -> np.ndarray:
+        if axis == 1:
+            padded = np.pad(values, ((0, 0), (pad, pad)), mode="edge")
+            cumulative = np.cumsum(padded, axis=1)
+            cumulative = np.concatenate([np.zeros((values.shape[0], 1)), cumulative], axis=1)
+            total = cumulative[:, window : window + values.shape[1]] - cumulative[:, : values.shape[1]]
+        else:
+            padded = np.pad(values, ((pad, pad), (0, 0)), mode="edge")
+            cumulative = np.cumsum(padded, axis=0)
+            cumulative = np.concatenate([np.zeros((1, values.shape[1])), cumulative], axis=0)
+            total = cumulative[window : window + values.shape[0], :] - cumulative[: values.shape[0], :]
+        return total / window
+
+    along = np.maximum(rolling_mean(difference, 1), rolling_mean(difference, 0))
+    speck = (difference > 11) & (along < 16)
+    source[speck] = median[speck]
+    return Image.fromarray(source.astype(np.uint8), "RGB")
+
+
+def _text_scrims(image: Image.Image) -> Image.Image:
+    """Feather a left scrim and a footer scrim. No flat band and no hard edge.
+
+    The densest point of the left scrim keeps about a fifth of the print,
+    so the water still reads through it.
+    """
+    pixels = image.load()
+    width, height = image.size
+    dark = (5, 8, 14)
+    for y in range(height):
         y_term = y / (height - 1)
-        bottom = _smooth(0.68, 0.92, y_term)
+        bottom = _smooth(0.58, 1.0, y_term) * 0.70
         for x in range(width):
             x_term = x / (width - 1)
-            if x_term <= 0.46:
-                left = 1.0
-            else:
-                left = 1 - _smooth(0.46, 0.60, x_term)
-            shade = 1 - (1 - left * 0.86) * (1 - bottom * 0.74)
+            # Gaussian falloff from the left edge. Peak mix is 0.80, so 20% of the print remains.
+            left = 0.80 * (2.718281828 ** -((x_term / 0.66) ** 2))
+            shade = 1 - (1 - left) * (1 - bottom)
             red, green, blue = pixels[x, y]
             pixels[x, y] = (
-                int(red * (1 - shade) + 5 * shade),
-                int(green * (1 - shade) + 8 * shade),
-                int(blue * (1 - shade) + 14 * shade),
+                int(red * (1 - shade) + dark[0] * shade),
+                int(green * (1 - shade) + dark[1] * shade),
+                int(blue * (1 - shade) + dark[2] * shade),
             )
     return image
 
 
 def place_print(source: Path, output: Path, tint: str, quality: int) -> None:
-    """Full-bleed the print in its original orientation, with the curl kept large."""
+    """Full-bleed the print in its original orientation, past the cartouche."""
     src = Image.open(source).convert("RGB")
-    src = src.filter(ImageFilter.GaussianBlur(radius=0.6))
-    scale = max(WIDTH / src.width, HEIGHT / src.height) * 1.12
-    resized = src.resize((round(src.width * scale), round(src.height * scale)), Image.Resampling.LANCZOS)
-    left = int((resized.width - WIDTH) * 0.18)
-    overflow = resized.height - HEIGHT
-    top = int(overflow * 0.34)
-    image = resized.crop((left, top, left + WIDTH, top + HEIGHT))
+    # The Met scan's cartouche sits in the upper left. Start the crop to its right
+    # so the curl fills the frame and Fuji stays inside a 16:9 full-bleed.
+    left = 420
+    top = 90
+    crop_w = src.width - left
+    crop_h = int(round(crop_w * 9 / 16))
+    if top + crop_h > src.height:
+        crop_h = src.height - top
+        crop_w = int(round(crop_h * 16 / 9))
+    image = src.crop((left, top, left + crop_w, top + crop_h))
+    image = image.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
     image = _grade_wave_photo(image, _hex(tint))
-    image = image.filter(ImageFilter.MedianFilter(size=3))
-    image = _vignette(image)
+    image = _smooth_paper(image)
+    image = _remove_specks(image)
     image = _text_scrims(image)
     output.parent.mkdir(parents=True, exist_ok=True)
     image.save(output, "JPEG", quality=quality, optimize=True)

@@ -38,7 +38,7 @@ def test_pack_matches_spec_contract():
         elif theme_id == "great-wave":
             assert theme.raw["pixelArt"]["fps"] == 4
             assert len(frames) == 4
-            assert all(len(frame) == 14 and all(len(row) == 24 for row in frame) for frame in frames)
+            assert all(len(frame) == 13 and all(len(row) == 32 for row in frame) for frame in frames)
             assert theme.raw["presentation"] == "window"
             assert theme.raw["status"]["activities"] == ["on the water", "under the curl"]
         else:
@@ -62,8 +62,8 @@ def test_animation_beats():
     assert themes["rebel"].raw["pixelArt"]["frames"][0][2] == "." * 20
     assert "wwww" in themes["dune"].raw["pixelArt"]["frames"][3][7]
     wave_frames = themes["great-wave"].raw["pixelArt"]["frames"]
-    assert wave_frames[0][13] == "B" * 24
-    assert "c" in "".join(wave_frames[1])
+    assert "W" in wave_frames[1][0]
+    assert "N" in "".join(wave_frames[1])
     assert wave_frames[0] != wave_frames[1]
     assert wave_frames[1] != wave_frames[2]
     assert wave_frames[2] != wave_frames[3]

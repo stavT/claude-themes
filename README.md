@@ -53,7 +53,7 @@ themes use spock
 
 ## Themes
 
-Spock is the theme that meets the standard. The other themes still install. They stay out of this table until their window, mascot, and silhouette match it.
+Spock set the standard: a full-bleed photograph, a small mascot, and text that clears 4.5:1. A theme joins this table when its window matches that.
 
 <table>
   <tr>
@@ -61,6 +61,11 @@ Spock is the theme that meets the standard. The other themes still install. They
       <img src="docs/previews/spock-mascot.png" width="200" alt="Spock mascot, a small ship on a dark plate."><br>
       <b>🖖 Spock</b><br>
       <code>spock</code>
+    </td>
+    <td align="center">
+      <img src="docs/previews/great-wave-mascot.png" width="200" alt="Great Wave mascot, a pixel crest from the print."><br>
+      <b>🌊 Great Wave</b><br>
+      <code>great-wave</code>
     </td>
   </tr>
 </table>

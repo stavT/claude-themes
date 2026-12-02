@@ -22,4 +22,4 @@ Great Wave’s wallpaper is a public-domain impression of Hokusai’s print, kep
 - Credit: The Metropolitan Museum of Art, Open Access. H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929. Object 45434. `isPublicDomain` is true.
 - File: `pack/great-wave/assets/wallpaper.jpg`
 
-The pixel mascot is an original curl. It is not traced from the print.
+The pixel mascot is a 32 by 13 quantization of that same print, reduced to navy, faded Prussian, and cream. It is the crest of the print, not a separate drawing.
