@@ -1,8 +1,9 @@
 """Original X-wing for the Rebel theme.
 
-Front-quarter view: S-foils open in an X, four engine nacelles, a long nose,
-an astromech dome, and red stripes. Drawn in pixels. Not copied from a film
-still, a poster, or a game sprite.
+Side and rear three-quarter view, nose to the right. A thick wedge hull,
+a glass canopy, an astromech dome, and S-foils as thick plates opening
+toward the engines. Drawn in pixels. Not copied from a film still or a
+game sprite.
 
 This is an unofficial fan tribute. It is not affiliated with or endorsed by
 Lucasfilm or Disney.
@@ -22,90 +23,100 @@ def _ship(glow: str) -> list[str]:
         if 0 <= x < WIDTH and 0 <= y < HEIGHT and (force or grid[y][x] == "."):
             grid[y][x] = color
 
-    def stroke(x0: float, y0: float, x1: float, y1: float, radius: float, color: str) -> None:
-        steps = int(max(abs(x1 - x0), abs(y1 - y0)) * 2) + 1
+    def plate(x0: float, y0: float, x1: float, y1: float, thick: float) -> None:
+        steps = int(max(abs(x1 - x0), abs(y1 - y0)) * 3) + 1
+        dx, dy = x1 - x0, y1 - y0
+        length = max((dx * dx + dy * dy) ** 0.5, 0.001)
+        px, py = -dy / length, dx / length
         for step in range(steps + 1):
             blend = step / steps
-            cx = x0 + (x1 - x0) * blend
-            cy = y0 + (y1 - y0) * blend
-            reach = int(radius) + 2
-            for y in range(int(cy) - reach, int(cy) + reach + 1):
-                for x in range(int(cx) - reach, int(cx) + reach + 1):
-                    if (x - cx) ** 2 + (y - cy) ** 2 <= radius * radius:
-                        put(x, y, color)
+            cx = x0 + dx * blend
+            cy = y0 + dy * blend
+            span = int(thick) + 2
+            for offset in range(-span, span + 1):
+                if abs(offset) > thick:
+                    continue
+                x = int(round(cx + px * offset))
+                y = int(round(cy + py * offset))
+                # The sunlit edge of each plate is the side toward the top of the sprite.
+                if offset < -0.6:
+                    color = "g"
+                elif offset > 0.8:
+                    color = "u"
+                else:
+                    color = "m"
+                put(x, y, color, force=True)
 
-    wings = ((22, 18, 5, 4), (22, 22, 5, 35), (30, 18, 43, 5), (30, 22, 43, 35))
-    for x0, y0, x1, y1 in wings:
-        stroke(x0, y0, x1, y1, 2.4, "f")
-    for x0, y0, x1, y1 in wings:
-        stroke(x0 + (x1 - x0) * 0.42, y0 + (y1 - y0) * 0.42, x0 + (x1 - x0) * 0.58, y0 + (y1 - y0) * 0.58, 1.15, "r")
-    # Nacelles sit inboard of the wingtips. The tip itself is the cannon.
-    for x0, y0, x1, y1 in wings:
-        ex = x0 + (x1 - x0) * 0.78
-        ey = y0 + (y1 - y0) * 0.78
-        stroke(ex, ey, ex, ey, 2.6, "n")
-        if glow != ".":
-            for dy in range(-1, 2):
-                for dx in range(-1, 2):
-                    if dx * dx + dy * dy <= 2:
-                        gx, gy = int(ex) + dx, int(ey) + dy
-                        if 0 <= gx < WIDTH and 0 <= gy < HEIGHT:
-                            grid[gy][gx] = glow
-        tip_x, tip_y = int(x1), int(y1)
-        if 0 <= tip_x < WIDTH and 0 <= tip_y < HEIGHT:
-            grid[tip_y][tip_x] = "k"
-    for y in range(16, 25):
-        for x in range(14, 36):
-            half = 2 if x < 32 else max(0, (38 - x) // 3)
-            if abs(y - 20) <= half:
-                put(x, y, "o", force=True)
-    for x in range(34, 47):
-        half = max(0, (46 - x) // 4)
-        for y in range(20 - half, 21 + half):
-            put(x, y, "o", force=True)
-    put(46, 20, "o", force=True)
-    for y in range(17, 21):
-        for x in range(27, 33):
-            put(x, y, "c", force=True)
-    put(29, 18, "h", force=True)
-    put(30, 18, "h", force=True)
-    for y in range(14, 19):
-        for x in range(19, 25):
-            if (x - 21) ** 2 + (y - 16) ** 2 <= 6:
-                put(x, y, "a", force=True)
-    put(21, 15, "h", force=True)
-    outline = []
-    for y in range(HEIGHT):
-        for x in range(WIDTH):
-            if grid[y][x] not in ("o", "f"):
+    # Two pairs, opening to the left. A gap between the pairs keeps them from becoming one wedge.
+    plate(18, 16, 6, 5, 2.0)
+    plate(20, 18, 4, 11, 2.0)
+    plate(20, 22, 4, 29, 2.0)
+    plate(18, 24, 6, 35, 2.0)
+    # Thick through the cockpit, then a short point. Six pixels tall at the rear.
+    for x in range(12, 47):
+        if x < 36:
+            half = 2.6
+        else:
+            half = 2.6 * (46 - x) / 10
+        for y in range(HEIGHT):
+            delta = y - 20
+            if abs(delta) > half + 0.35:
                 continue
-            for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
-                if nx < 0 or ny < 0 or nx >= WIDTH or ny >= HEIGHT or grid[ny][nx] == ".":
-                    outline.append((x, y))
-                    break
-    for x, y in outline:
-        if grid[y][x] == "o":
-            grid[y][x] = "k"
+            if delta < -1:
+                color = "g"
+            elif delta > 1:
+                color = "u"
+            else:
+                color = "m"
+            put(x, y, color, force=True)
+    put(46, 20, "g", force=True)
+    for mark in (18, 24, 31):
+        for y in range(18, 23):
+            if grid[y][mark] in ("g", "m", "u"):
+                grid[y][mark] = "r"
+    for y in range(16, 21):
+        for x in range(34, 40):
+            if (x - 37) ** 2 + (y - 18) ** 2 <= 7:
+                put(x, y, "c", force=True)
+    put(36, 17, "h", force=True)
+    for y in range(15, 21):
+        for x in range(27, 33):
+            if (x - 29) ** 2 + (y - 18) ** 2 <= 7:
+                put(x, y, "a", force=True)
+    for x in range(27, 32):
+        put(x, 18, "b", force=True)
+    put(29, 16, "h", force=True)
+    for cx, cy in ((5, 8), (3, 14), (3, 26), (5, 32)):
+        for y in range(cy - 3, cy + 4):
+            for x in range(cx - 3, cx + 4):
+                if (x - cx) ** 2 + (y - cy) ** 2 <= 4.5:
+                    put(x, y, "n", force=True)
+        if glow != ".":
+            put(cx - 2, cy, glow, force=True)
+            put(cx - 1, cy, glow, force=True)
+            put(cx - 2, cy - 1, glow, force=True)
     return ["".join(row) for row in grid]
 
 
 def fighter():
     palette = {
-        "k": "#1C1614",
-        "o": "#C47A40",
-        "f": "#B0A48C",
-        "r": "#B02828",
-        "n": "#3A2A24",
-        "e": "#FFB43C",
-        "c": "#E8D6AA",
-        "h": "#FFF8EC",
-        "a": "#D4D8DE",
+        "g": "#E4E8EE",
+        "m": "#B4BCC8",
+        "u": "#5E6874",
+        "k": "#1A1E24",
+        "r": "#C42828",
+        "c": "#1A3044",
+        "h": "#F4FBFF",
+        "a": "#E6EEF6",
+        "b": "#6AA4D0",
+        "n": "#2C3238",
+        "e": "#FF5A1E",
+        "E": "#FFC46A",
+        "R": "#E06B5A",
     }
     frames = (_ship("E"), _ship("e"), _ship("E"), _ship("."))
-    palette["E"] = "#FFE28A"
     for frame in frames:
         if len(frame) != HEIGHT or any(len(row) != WIDTH for row in frame):
             raise RuntimeError("fighter grid must stay 48 by 40")
-    failed = [row.replace("e", "r").replace("E", "r").replace("o", "R") for row in frames[0]]
-    palette["R"] = "#E06B5A"
+    failed = [row.replace("e", "r").replace("E", "r").replace("g", "R") for row in frames[0]]
     return palette, [list(frame) for frame in frames], failed

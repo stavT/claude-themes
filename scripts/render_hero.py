@@ -6,6 +6,7 @@ blinks a cursor, twinkles stars, shimmers the wave, flickers the engines,
 and spins the rotors. docs/hero.png is the first frame.
 """
 
+import math
 import subprocess
 import tempfile
 from pathlib import Path
@@ -37,31 +38,14 @@ TITLE_FONT = ImageFont.truetype("/usr/share/fonts/truetype/jetbrains-mono/JetBra
 SUB_FONT = ImageFont.truetype("/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Regular.ttf", 13)
 
 
-def _mix(a, b, amount: float, x: int, y: int):
-    if amount <= 0:
-        return a
-    if amount >= 1:
-        return b
-    threshold = (BAYER[y % 4][x % 4] + 0.5) / 16
-    return b if amount >= threshold else a
-
-
-def _ramp(x: int, start: int, end: int) -> float:
-    if x <= start:
-        return 0.0
-    if x >= end:
-        return 1.0
-    return (x - start) / (end - start)
-
-
 def _stars(frame: int):
     points = []
     seed = 17
     for n in range(28):
         seed = (seed * 1103515245 + 12345) & 0x7FFFFFFF
-        x = 2 + seed % 58
+        x = 2 + seed % 120
         seed = (seed * 1103515245 + 12345) & 0x7FFFFFFF
-        y = 2 + seed % 52
+        y = 2 + seed % 48
         points.append((x, y, n))
     lit = []
     for x, y, n in points:
@@ -71,37 +55,56 @@ def _stars(frame: int):
     return lit
 
 
+def _lerp(a, b, amount: float):
+    return tuple(int(a[channel] + (b[channel] - a[channel]) * amount) for channel in range(3))
+
+
+def _smooth(amount: float) -> float:
+    amount = max(0.0, min(1.0, amount))
+    return amount * amount * (3 - 2 * amount)
+
+
 def _background(x: int, y: int, frame: int):
-    sky = (7, 11, 22)
-    wave = (14, 36, 72)
-    space = (8, 10, 16)
-    # Grey moon disc in the third fifth.
-    moon = space
-    dx, dy = x - 158, y - 30
-    if dx * dx + dy * dy < 26 * 26:
-        moon = (118, 122, 128)
-        if (dx + 8) ** 2 + (dy - 4) ** 2 < 16:
-            moon = (78, 82, 88)
-        if (dx - 10) ** 2 + (dy + 8) ** 2 < 10:
-            moon = (90, 94, 100)
-    dune = (92, 58, 28) if (y // 3 + x // 7) % 2 == 0 else (140, 92, 46)
-    if y > 48:
-        dune = (168, 112, 58)
-    field = (36, 92, 48) if (y // 2) % 2 == 0 else (24, 70, 36)
-    if (x + y * 3) % 17 == 0:
-        field = (58, 120, 62)
-    colors = (sky, wave, moon, dune, field)
-    # Soft handoff across 18px at each fifth.
-    edges = (64, 128, 192, 256)
-    index = 0
-    for edge in edges:
-        if x >= edge:
-            index += 1
-    color = colors[index]
-    if index > 0:
-        color = _mix(colors[index - 1], color, _ramp(x, edges[index - 1] - 9, edges[index - 1] + 9), x, y)
-    if x < 62 and (x, y) in {(sx, sy) for sx, sy, _ in ()}:
-        pass
+    """Sky and ground slide from one world into the next. No hard column."""
+    skies = ((6, 10, 22), (10, 28, 64), (8, 10, 18), (72, 48, 32), (78, 112, 136))
+    grounds = ((6, 10, 22), (18, 48, 96), (18, 20, 16), (150, 96, 48), (42, 104, 52))
+    # Walk the four handoffs. Each one eases across the whole width, so they overlap.
+    position = x / (LOW_W - 1) * 4
+    band = min(3, int(position))
+    local = _smooth(position - band)
+    sky = _lerp(skies[band], skies[band + 1], local)
+    ground = _lerp(grounds[band], grounds[band + 1], local)
+    horizon = 30 + int(3 * math.sin(x * 0.04))
+    color = sky if y < horizon else ground
+    # Dune ridges lighten and darken the ground where the desert is present.
+    desert = _smooth(1 - abs(x - 214) / 80)
+    if y >= horizon - 4 and desert > 0:
+        crest = 14 * math.sin(y * 0.22)
+        slope = math.cos((x - crest) * 0.09)
+        lift = int(46 * slope * desert)
+        grain = (BAYER[y % 4][x % 4] - 8) // 2
+        color = tuple(max(0, min(255, channel + lift + grain)) for channel in color)
+    # Crop rows fade in over the fields.
+    crops = _smooth((x - 230) / 70)
+    if y >= horizon and crops > 0 and (y - horizon) % 3 == 0:
+        if (BAYER[y % 4][x % 4] + 0.5) / 16 < crops:
+            color = tuple(max(0, channel - 28) for channel in color)
+    # A cratered moon, lit on the left, sitting on the horizon.
+    dx, dy = x - 162, y - (horizon - 8)
+    if dx * dx + dy * dy < 20 * 20:
+        lit = dx < 1
+        moon = (186, 188, 194) if lit else (58, 60, 66)
+        if (dx + 6) ** 2 + (dy - 2) ** 2 < 14:
+            moon = (140, 142, 148) if lit else (36, 38, 44)
+        if (dx - 7) ** 2 + (dy + 5) ** 2 < 8:
+            moon = (160, 162, 168) if lit else (32, 34, 40)
+        cover = _smooth(1 - abs(x - 162) / 78)
+        if (BAYER[y % 4][x % 4] + 0.5) / 16 < cover:
+            color = moon
+    # Foam on the water, only while the wave is the ground.
+    if  horizon - 2 <= y <= horizon + 1 and 70 < x < 150:
+        if (BAYER[y % 4][x % 4] + 0.5) / 16 < _smooth(1 - abs(x - 110) / 50):
+            color = (196, 184, 156)
     return color
 
 
@@ -159,7 +162,9 @@ def render() -> None:
             for x in range(LOW_W):
                 px[x, y] = _background(x, y, frame)
         for x, y, color in stars[frame]:
-            px[x, y] = color
+            fade = x / 120
+            if (BAYER[y % 4][x % 4] + 0.5) / 16 > fade:
+                px[x, y] = color
         # Cyan brackets in the open corner of the fields, above the title strip.
         hud = (94, 208, 216)
         for x, y, sx, sy in ((286, 6, 1, 1), (310, 6, -1, 1), (310, 22, -1, -1)):
