@@ -64,6 +64,8 @@ def _pill(text: str, foreground: str, background: str, nerd: bool) -> str:
 
 
 def _window_line(active, columns):
+    # The mark is the theme emoji (🖖 for Spock). Ghostty on macOS falls back to
+    # Apple Color Emoji for it, and to a symbol face for ✻. No private-use icons.
     emoji = active.get("emoji") or ""
     name = active.get("name") or ""
     phrase = active.get("idle") or ""

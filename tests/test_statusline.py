@@ -64,6 +64,7 @@ def test_rich_line_paints_a_mood_pill_and_a_nerd_fallback(monkeypatch):
 def test_window_footer_is_a_plain_activity_line():
     shown = {**ACTIVE, "chrome": "window", "activities": ["on the bridge", "at the science station"], "idle": "on the bridge"}
     line = render_line(shown, "/work/themes", "main", 12, 80)
+    assert "🖖" in line
     assert "on the bridge" in line or "at the science station" in line
     assert "themes" not in line
     assert "48;2;" not in line

@@ -15,6 +15,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from spock_scene import enterprise
 
 FONT_PATH = ROOT / "docs" / "fonts" / "JetBrainsMono-Regular.ttf"
+SYMBOL_PATH = ROOT / "docs" / "fonts" / "NotoSansSymbols2-Asterisk.ttf"
+EMOJI_PATH = ROOT / "docs" / "fonts" / "NotoEmoji-Salute.ttf"
+ASTERISK = "\u273b"
+SALUTE = "\U0001f596"
 WALLPAPER = ROOT / "pack" / "spock" / "assets" / "wallpaper.jpg"
 THEME = json.loads((ROOT / "pack" / "spock" / "theme.json").read_text())
 WIDTH, HEIGHT = 960, 540
@@ -29,8 +33,16 @@ GREEN = (125, 206, 160)
 RED = (224, 107, 107)
 
 
-def font(size: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(str(FONT_PATH), size)
+def font_path(char: str) -> Path:
+    if char == ASTERISK:
+        return SYMBOL_PATH
+    if char == SALUTE:
+        return EMOJI_PATH
+    return FONT_PATH
+
+
+def font(size: int, char: str = "A") -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(font_path(char)), size)
 
 
 def cover(path: Path, size: tuple[int, int]) -> Image.Image:
@@ -63,8 +75,16 @@ def blit_mascot(canvas: Image.Image, frame: list[str], origin: tuple[int, int], 
                     draw[ox + x * scale + dx, oy + y * scale + dy] = color
 
 
+def line_width(draw: ImageDraw.ImageDraw, value: str, size: int) -> float:
+    return sum(draw.textlength(char, font=font(size, char)) for char in value)
+
+
 def text(draw: ImageDraw.ImageDraw, xy, value, fill, size):
-    draw.text(xy, value, font=font(size), fill=fill)
+    x, y = xy
+    for char in value:
+        face = font(size, char)
+        draw.text((x, y), char, font=face, fill=fill)
+        x += draw.textlength(char, font=face)
 
 
 def window(state: dict) -> Image.Image:
@@ -81,10 +101,9 @@ def window(state: dict) -> Image.Image:
         cx = 18 + index * 18
         draw.ellipse((cx, 12, cx + 12, 24), fill=color)
     title = "Claude · Spock — ~/projects/my-app"
-    text(draw, ((WIDTH - draw.textlength(title, font=font(14))) / 2, 10), title, FG, 14)
-    text(draw, (28, 56), "✻ Claude Code", ACCENT, 16)
-    path = "~/projects/my-app"
-    text(draw, (WIDTH - 28 - draw.textlength(path, font=font(15)), 57), path, MUTED, 15)
+    text(draw, ((WIDTH - line_width(draw, title, 14)) / 2, 10), title, FG, 14)
+    text(draw, (28, 52), f"{ASTERISK} Claude Code", ACCENT, 16)
+    text(draw, (28, 74), "~/projects/my-app", MUTED, 15)
     prompt = state.get("prompt", "")
     if prompt:
         text(draw, (28, 104), f"› {prompt}", FG, 16)
@@ -106,11 +125,11 @@ def window(state: dict) -> Image.Image:
     text(draw, (28, 328), f"› {typed}", FG, 16)
     phrase = state.get("phrase", "on the bridge")
     phrase_color = state.get("phrase_color", ACCENT)
-    text(draw, (28, 492), f"✦ Spock · {phrase}", phrase_color, 15)
-    right = "✦ Spock"
-    text(draw, (WIDTH - 28 - draw.textlength(right, font=font(15)), 492), right, ACCENT, 15)
+    text(draw, (28, 492), f"{SALUTE} Spock · {phrase}", phrase_color, 15)
+    right = f"{SALUTE} Spock"
+    text(draw, (WIDTH - 28 - line_width(draw, right, 15), 492), right, ACCENT, 15)
     hint = "? for shortcuts"
-    text(draw, (WIDTH - 28 - draw.textlength(hint, font=font(13)), 516), hint, MUTED, 13)
+    text(draw, (WIDTH - 28 - line_width(draw, hint, 13), 516), hint, MUTED, 13)
     return image
 
 
@@ -126,7 +145,7 @@ def main() -> None:
     still = window(
         {
             "prompt": "fix the login bug",
-            "body": "✻ Computing the odds…",
+            "body": f"{ASTERISK} Computing the odds…",
             "body_color": ACCENT,
             "frame": 1,
             "phrase": "on the bridge",
@@ -137,10 +156,10 @@ def main() -> None:
     beats = [
         (16, {"frame": 0, "phrase": "on the bridge"}),
         (12, {"prompt": "fix the login bug", "frame": 1, "phrase": "at the science station"}),
-        (8, {"prompt": "fix the login bug", "body": "✻ Considering the variables…", "body_color": ACCENT, "frame": 2, "phrase": "on the bridge"}),
-        (8, {"prompt": "fix the login bug", "body": "✻ Discarding the unlikely…", "body_color": ACCENT, "frame": 3, "phrase": "at the science station"}),
-        (8, {"prompt": "fix the login bug", "body": "✻ Checking the premise…", "body_color": ACCENT, "frame": 1, "phrase": "on the bridge"}),
-        (8, {"prompt": "fix the login bug", "body": "✻ Sweeping the scanner…", "body_color": ACCENT, "frame": 2, "phrase": "at the science station"}),
+        (8, {"prompt": "fix the login bug", "body": f"{ASTERISK} Considering the variables…", "body_color": ACCENT, "frame": 2, "phrase": "on the bridge"}),
+        (8, {"prompt": "fix the login bug", "body": f"{ASTERISK} Discarding the unlikely…", "body_color": ACCENT, "frame": 3, "phrase": "at the science station"}),
+        (8, {"prompt": "fix the login bug", "body": f"{ASTERISK} Checking the premise…", "body_color": ACCENT, "frame": 1, "phrase": "on the bridge"}),
+        (8, {"prompt": "fix the login bug", "body": f"{ASTERISK} Sweeping the scanner…", "body_color": ACCENT, "frame": 2, "phrase": "at the science station"}),
         (16, {"prompt": "fix the login bug", "body": "The test failed.", "body_color": RED, "frame": 0, "phrase": "the hypothesis failed", "phrase_color": AMBER, "quote": THEME["quotes"][1]}),
         (16, {"prompt": "fix the login bug", "body": "The trace was one pixel off. Fixed.", "body_color": GREEN, "frame": 1, "phrase": "logic prevails", "phrase_color": GREEN, "quote": THEME["quotes"][0]}),
         (12, {"prompt": "fix the login bug", "body": "The trace was one pixel off. Fixed.", "body_color": GREEN, "input": "/theme:set", "frame": 2, "phrase": "logic prevails", "phrase_color": GREEN}),
