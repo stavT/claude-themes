@@ -11,4 +11,4 @@ Env PATH "/workspace/.venv/bin:/usr/bin:/bin"
 Env TERM "xterm-256color"
 Type "bash /workspace/scripts/demo-spock.sh"
 Enter
-Sleep 16s
+Sleep 12s

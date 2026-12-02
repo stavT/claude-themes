@@ -46,12 +46,19 @@ def test_rich_line_paints_a_mood_pill_and_a_nerd_fallback(monkeypatch):
     )
     assert "✦" in proud and "Opus" in proud and "bridge" in proud
     assert "48;2;125;206;160" in proud
+    assert " Spock " in proud
     angry = render_line({**ACTIVE, "moodMark": "✗", "moodName": "angry", "idle": "The hypothesis does not hold."}, None, None, None, None)
     assert "48;2;230;195;106" in angry
+    from themes_cli.color import contrast
+    from themes_cli.statusline import ANGRY_BG, ANGRY_FG, PROUD_BG, PROUD_FG
+
+    assert contrast(PROUD_FG, PROUD_BG) >= 4.5
+    assert contrast(ANGRY_FG, ANGRY_BG) >= 4.5
     monkeypatch.setenv("THEMES_NERD", "1")
     nerd = render_line(ACTIVE, "/work/themes", "main", 12, None)
     assert "\ue0a0" in nerd
     assert "\uf07b" in nerd
+    assert "\ue0b6" in nerd and "\ue0b4" in nerd
 
 
 def test_session_bits_cursor_and_claude_shapes():

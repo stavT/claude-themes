@@ -4,9 +4,29 @@
 
 Spock is the theme in progress: a bridge viewscreen, a nebula, and a ship crossing the glass, plus a palette, a wallpaper, a Ghostty shader, and a status line. The other five themes are the earlier set. They still install, and their art is unchanged.
 
-![Six themes](docs/hero.png)
+## Spock
 
-![Banner animation](docs/demo.gif)
+![Spock](docs/hero.png)
+
+![Spock in the terminal](docs/demo.gif)
+
+![Passing check](docs/previews/spock-mood-proud.png)
+![Failing check](docs/previews/spock-mood-angry.png)
+
+The starfield behind text, and three frames of it moving: [still](docs/previews/spock-shader.png), [strip](docs/previews/spock-shader-strip.png).
+
+```bash
+claude plugin marketplace add stavT/claude-themes
+claude plugin install theme@claude-themes
+```
+
+Then, in Claude Code, `/theme:set spock`.
+
+Terminal colors and the shader, if you want them too:
+
+```bash
+uv tool install git+https://github.com/stavT/claude-themes@feat/cli-themes
+```
 
 **[Quick start](#quick-start)** · **[Themes](#themes)** · **[Banner and moods](#banner-and-moods)** · **[Commands](#commands)**
 

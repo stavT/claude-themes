@@ -41,20 +41,32 @@ def _nerd(active) -> bool:
     return os.environ.get("THEMES_NERD") == "1" or bool(active.get("nerd")) or os.environ.get("THEMES_POWERLINE") == "1"
 
 
+PROUD_FG, PROUD_BG = "#042018", "#7DCEA0"
+ANGRY_FG, ANGRY_BG = "#2A1408", "#E6C36A"
+LEFT_CAP, RIGHT_CAP = "\ue0b6", "\ue0b4"
+
+
 def _mood_colors(active) -> tuple[str, str]:
     mark = active.get("moodMark")
     name = active.get("moodName")
     if name == "proud" or mark == "✓":
-        return "#042018", "#7DCEA0"
+        return PROUD_FG, PROUD_BG
     if name == "angry" or mark == "✗":
-        return "#2A1408", "#E6C36A"
+        return ANGRY_FG, ANGRY_BG
     return active.get("secondary", "#C4A574"), "#1C2A40"
+
+
+def _pill(text: str, foreground: str, background: str, nerd: bool) -> str:
+    inner = _paint(f" {text} ", foreground, background)
+    if not nerd:
+        return inner
+    return _paint(LEFT_CAP, background) + inner + _paint(RIGHT_CAP, background)
 
 
 def render_line(active, directory, branch, percent, columns):
     nerd = _nerd(active)
     secondary_sep = "  \ue0b1  " if nerd else SEPARATOR
-    parts = [("mark", f"{active['emoji']} {active['name']}")]
+    parts = [("emoji", active["emoji"]), ("mark", active["name"])]
     if active.get("glyph"):
         parts.append(("glyph", str(active["glyph"])))
     if active.get("session"):
@@ -88,15 +100,18 @@ def render_line(active, directory, branch, percent, columns):
             tail.pop()
     chunks = []
     for kind, text in parts:
-        if kind == "session":
-            chunks.append(_paint(f" {text} ", "#0B1020", active["accent"]))
+        if kind == "emoji":
+            chunks.append(_paint(text, active["accent"]))
+        elif kind == "mark":
+            chunks.append(_pill(text, "#0B1020", active["accent"], nerd))
+        elif kind == "session":
+            chunks.append(_pill(text, "#0B1020", active["accent"], nerd))
         elif kind == "phrase":
             foreground, background = _mood_colors(active)
-            chunks.append(_paint(f" {text} ", foreground, background))
-        elif kind == "glyph":
-            chunks.append(_paint(text, active["accent"]))
+            chunks.append(_pill(text, foreground, background, nerd))
         else:
             chunks.append(_paint(text, active["accent"]))
+        chunks.append(_paint(" ", active["muted"]))
     if tail:
         chunks.append(_paint(secondary_sep + secondary_sep.join(part[1] for part in tail), active["muted"]))
     return "".join(chunks)

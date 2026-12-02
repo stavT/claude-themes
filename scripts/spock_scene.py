@@ -115,7 +115,7 @@ def _window(canvas, frame):
 
 
 def _planet(canvas):
-    cx, cy, rx, ry = 30, 14, 8, 6
+    cx, cy, rx, ry = 18, 9, 7, 5
     for y in range(cy - ry - 1, cy + ry + 2):
         for x in range(cx - rx - 1, cx + rx + 2):
             nx = (x - cx) / rx
@@ -160,23 +160,40 @@ def _stars(canvas, frame):
 
 
 def _ship(canvas, frame):
-    """A small hull under the planet, so the two shapes stay separate."""
-    x = 8 + frame * 5
-    y = 21
-    canvas.put(x, y, "ink")
-    canvas.put(x + 1, y - 1, "ink")
-    canvas.put(x + 1, y, "shine")
-    canvas.put(x + 1, y + 1, "ink")
-    canvas.rect(x + 2, y - 2, 9, 5, "ink")
-    canvas.rect(x + 3, y - 1, 7, 3, "metal")
-    canvas.rect(x + 3, y + 1, 7, 1, "shade")
-    canvas.put(x + 5, y, "lamp")
-    canvas.put(x + 7, y, "lamp")
-    canvas.rect(x + 11, y - 1, 5, 3, "ink")
-    canvas.rect(x + 12, y, 3, 1, "shade")
-    canvas.rect(x + 16, y - 1, 3, 3, "engine")
-    if frame % 2 == 0:
-        canvas.put(x + 19, y, "amber")
+    """Saucer, neck, and two nacelles. Original silhouette, not a portrait."""
+    x = 6 + frame * 4
+    y = 14
+    # Saucer outline, then a three-tone fill and a row of windows.
+    canvas.rect(x + 6, y, 12, 1, "ink")
+    canvas.rect(x + 3, y + 1, 18, 1, "ink")
+    canvas.rect(x + 2, y + 2, 20, 2, "ink")
+    canvas.rect(x + 3, y + 4, 18, 1, "ink")
+    canvas.rect(x + 7, y, 10, 1, "shine")
+    canvas.rect(x + 4, y + 1, 16, 1, "metal")
+    canvas.rect(x + 3, y + 2, 18, 1, "metal")
+    canvas.rect(x + 3, y + 3, 18, 1, "shade")
+    canvas.rect(x + 4, y + 4, 16, 1, "shade")
+    for window in (x + 6, x + 9, x + 12, x + 15):
+        canvas.put(window, y + 2, "lamp")
+    # Neck.
+    canvas.rect(x + 10, y + 5, 4, 2, "ink")
+    canvas.rect(x + 11, y + 5, 2, 1, "shade")
+    # Nacelles, with a pulse that changes length.
+    canvas.rect(x, y + 6, 7, 2, "ink")
+    canvas.rect(x + 17, y + 6, 7, 2, "ink")
+    canvas.rect(x + 1, y + 6, 5, 1, "metal")
+    canvas.rect(x + 18, y + 6, 5, 1, "metal")
+    canvas.rect(x + 1, y + 7, 5, 1, "shade")
+    canvas.rect(x + 18, y + 7, 5, 1, "shade")
+    pulse = frame % 3
+    canvas.put(x + 6, y + 6, "engine")
+    canvas.put(x + 23, y + 6, "engine")
+    if pulse >= 1:
+        canvas.put(x + 7, y + 6, "amber")
+        canvas.put(x + 24, y + 6, "amber")
+    if pulse == 2:
+        canvas.put(x + 8, y + 7, "gold")
+        canvas.put(x + 25, y + 7, "gold")
 
 
 def _console(canvas, frame, error=False):
