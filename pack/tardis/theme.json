@@ -1,0 +1,184 @@
+{
+  "$schema": "https://raw.githubusercontent.com/system643/claude-code-themes/main/docs/theme.schema.json",
+  "id": "tardis",
+  "name": "TARDIS",
+  "tagline": "A blue box with the lamp on",
+  "emoji": "\ud83d\udc99",
+  "description": "A blue police box on a dark street. The roof lamp blinks amber, and red when a check fails.",
+  "universe": "Doctor Who",
+  "author": "themes",
+  "tags": [
+    "doctor-who",
+    "tardis"
+  ],
+  "colors": {
+    "accent": "#7EB6FF",
+    "secondary": "#E8A84A",
+    "muted": "#8AA0B5"
+  },
+  "banner": [
+    "  ______  ",
+    " |[][][]| ",
+    " |__||__| "
+  ],
+  "pixelArt": {
+    "palette": {
+      "b": "#3D6FBF",
+      "w": "#F4F7FB",
+      "y": "#E8A84A",
+      "k": "#0A1628",
+      "r": "#E06B6B"
+    },
+    "fps": 4,
+    "frames": [
+      [
+        "....................",
+        "........kkkk........",
+        ".......kkkk.........",
+        "......bbbbbbbb......",
+        "......bwwwwwwb......",
+        "......bwwwwwwb......",
+        "......bbbbbbbb......",
+        "......bwwwwwwb......",
+        "......bwbbbwwb......",
+        "......bbbbbbbb......",
+        "......bbbkkbbb......",
+        "...................."
+      ],
+      [
+        "....................",
+        "........yyyy........",
+        ".......yyyy.........",
+        "......bbbbbbbb......",
+        "......bwwwwwwb......",
+        "......bwwwwwwb......",
+        "......bbbbbbbb......",
+        "......bwwwwwwb......",
+        "......bwbbbwwb......",
+        "......bbbbbbbb......",
+        "......bbbkkbbb......",
+        "...................."
+      ],
+      [
+        "....................",
+        "........kkkk........",
+        ".......kkkk.........",
+        "......bbbbbbbb......",
+        "......bwwwwwwb......",
+        "......bwwwwwwb......",
+        "......bbbbbbbb......",
+        "......bwwwwwwb......",
+        "......bwbbbwwb......",
+        "......bbbbbbbb......",
+        "......bbbkkbbb......",
+        "...................."
+      ],
+      [
+        "....................",
+        "........yyyy........",
+        ".......yyyy.........",
+        "......bbbbbbbb......",
+        "......bwwwwwwb......",
+        "......bwwwwwwb......",
+        "......bbbbbbbb......",
+        "......bwwwwwwb......",
+        "......bwbbbwwb......",
+        "......bbbbbbbb......",
+        "......bbbkkbbb......",
+        "...................."
+      ]
+    ]
+  },
+  "quotes": [
+    "The lamp is on. The door is open.",
+    "Wrong corridor. Right century.",
+    "Hold on. The coordinates just shifted.",
+    "All of time, and we are in this file.",
+    "The blue box hums when the tests pass.",
+    "Step in. The room continues."
+  ],
+  "spinnerVerbs": [
+    "Spinning the lamp",
+    "Checking the coordinates",
+    "Opening the door",
+    "Humming in the dark",
+    "Landing softly"
+  ],
+  "durationLines": [
+    "Travelled for {d}",
+    "Landed in {d}"
+  ],
+  "status": {
+    "idle": "lamp lit",
+    "working": "materialising"
+  },
+  "welcome": "TARDIS: the door is open.",
+  "persona": [
+    "You sound like a warm guide in a blue box, curious, with at most one image of a lamp, a door, or a corridor per reply. You do not claim to be the Doctor, and you do not quote a show."
+  ],
+  "moods": {
+    "error": {
+      "status": "lamp red",
+      "quotes": [
+        "Wrong landing. Read the error."
+      ],
+      "frames": [
+        [
+          "....................",
+          "........rrrr........",
+          ".......rrrr.........",
+          "......bbbbbbbb......",
+          "......bwwwwwwb......",
+          "......bwwwwwwb......",
+          "......bbbbbbbb......",
+          "......bwwwwwwb......",
+          "......bwbbbwwb......",
+          "......bbbbbbbb......",
+          "......bbbkkbbb......",
+          "...................."
+        ]
+      ]
+    },
+    "success": {
+      "status": "landed",
+      "quotes": [
+        "Solid ground. Tests passed."
+      ]
+    }
+  },
+  "wallpapers": [
+    {
+      "name": "A blue box with the lamp on",
+      "file": "assets/wallpaper.jpg"
+    }
+  ],
+  "terminal": {
+    "name": "Claude \u00b7 TARDIS",
+    "background": "#071018",
+    "foreground": "#E8EEF2",
+    "cursorColor": "#7EB6FF",
+    "selectionBackground": "#21354B",
+    "black": "#192229",
+    "red": "#E07A7A",
+    "green": "#7DCEA0",
+    "yellow": "#E8A84A",
+    "blue": "#7EB6FF",
+    "purple": "#C4B0E8",
+    "cyan": "#8FD4E0",
+    "white": "#E8EEF2",
+    "brightBlack": "#6A6F74",
+    "brightRed": "#EBA9A9",
+    "brightGreen": "#AADFC1",
+    "brightYellow": "#F0C689",
+    "brightBlue": "#ABD0FF",
+    "brightPurple": "#D9CCF0",
+    "brightCyan": "#B6E3EB",
+    "brightWhite": "#FFFFFF",
+    "effects": {
+      "backgroundImage": "assets/wallpaper.jpg",
+      "backgroundImageOpacity": 0.85,
+      "backgroundImageStretchMode": "uniformToFill",
+      "shader": "glow"
+    }
+  }
+}

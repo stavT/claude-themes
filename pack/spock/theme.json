@@ -1,0 +1,188 @@
+{
+  "$schema": "https://raw.githubusercontent.com/system643/claude-code-themes/main/docs/theme.schema.json",
+  "id": "spock",
+  "name": "Spock",
+  "tagline": "Logic in a dark console",
+  "emoji": "\ud83d\udd96",
+  "description": "A dark console and a blue tunic. An eyebrow lifts, then a hand rises in a split-finger salute.",
+  "universe": "Star Trek",
+  "author": "themes",
+  "tags": [
+    "star-trek",
+    "spock",
+    "space"
+  ],
+  "colors": {
+    "accent": "#7EB6D9",
+    "secondary": "#C4A574",
+    "muted": "#7A8BA3"
+  },
+  "banner": [
+    "   /^\\    ",
+    "  |o o|   ",
+    "   \\_/    "
+  ],
+  "pixelArt": {
+    "palette": {
+      "h": "#2C2416",
+      "s": "#F0D2B4",
+      "e": "#F7F7F2",
+      "p": "#1A1A1A",
+      "c": "#C4A574",
+      "b": "#7EB6D9",
+      "d": "#1E4A6E",
+      "r": "#E06B6B"
+    },
+    "fps": 4,
+    "frames": [
+      [
+        "....................",
+        "......hhhhhh........",
+        ".....hhsssshh.......",
+        ".....hseesseh.......",
+        ".....hssppssh.......",
+        "......cssssc........",
+        "......bbbbbb........",
+        ".....bbbbbbbb.......",
+        ".....bddddddb.......",
+        "......bbbbbb........",
+        "....................",
+        "...................."
+      ],
+      [
+        "....................",
+        ".....hhhhhhhh.......",
+        ".....hhsssshh.......",
+        ".....hseesseh.......",
+        ".....hssppssh.......",
+        "......cssssc........",
+        "......bbbbbb........",
+        ".....bbbbbbbb.......",
+        ".....bddddddb.......",
+        "......bbbbbb........",
+        "....................",
+        "...................."
+      ],
+      [
+        "....................",
+        ".....hhhhhhhh.......",
+        ".....hhsssshh.......",
+        ".....hseesseh.......",
+        ".....hssppssh.......",
+        "......cssssc........",
+        "......bbbbbb........",
+        ".....bbbbbbbb.......",
+        ".....bddddddb.......",
+        "......bbbbbb........",
+        "....................",
+        "...................."
+      ],
+      [
+        "....................",
+        "......hhhhhh........",
+        ".....hhsssshh.......",
+        ".....hseesseh.......",
+        ".....hssppssh.......",
+        "......cssssc..c.c...",
+        "......bbbbbb...c....",
+        ".....bbbbbbbb..c....",
+        ".....bddddddb.......",
+        "......bbbbbb........",
+        "....................",
+        "...................."
+      ]
+    ]
+  },
+  "quotes": [
+    "The conclusion follows from the data.",
+    "Fascinating. The test failed for a reason.",
+    "A likely hypothesis. We will test it.",
+    "Improbable is not impossible. Check the log.",
+    "I have considered the alternatives.",
+    "The diff agrees with the premise."
+  ],
+  "spinnerVerbs": [
+    "Considering the variables",
+    "Discarding the unlikely",
+    "Checking the premise",
+    "Raising an eyebrow",
+    "Running the calculation"
+  ],
+  "durationLines": [
+    "Considered for {d}",
+    "Computed in {d}"
+  ],
+  "status": {
+    "idle": "logic is intact",
+    "working": "computing"
+  },
+  "welcome": "Spock: the variables are accounted for.",
+  "persona": [
+    "You speak with calm precision, in short sentences, with at most one image of logic, stars, or a raised eyebrow per reply. You do not claim to be a television character, and you do not quote a show."
+  ],
+  "moods": {
+    "error": {
+      "status": "premise failed",
+      "quotes": [
+        "The hypothesis does not hold."
+      ],
+      "frames": [
+        [
+          "....................",
+          "......hhhhhh........",
+          ".....hhsssshh.......",
+          ".....hseesseh.......",
+          ".....hssppssh.......",
+          "......cssssc........",
+          "......rrrrrr........",
+          ".....rrrrrrrr.......",
+          ".....rddddddr.......",
+          "......rrrrrr........",
+          "....................",
+          "...................."
+        ]
+      ]
+    },
+    "success": {
+      "status": "confirmed",
+      "quotes": [
+        "The result matches."
+      ]
+    }
+  },
+  "wallpapers": [
+    {
+      "name": "Logic in a dark console",
+      "file": "assets/wallpaper.jpg"
+    }
+  ],
+  "terminal": {
+    "name": "Claude \u00b7 Spock",
+    "background": "#0B1020",
+    "foreground": "#D6E4F0",
+    "cursorColor": "#7EB6D9",
+    "selectionBackground": "#243549",
+    "black": "#1B2131",
+    "red": "#E06B6B",
+    "green": "#7DCEA0",
+    "yellow": "#E6C36A",
+    "blue": "#7EB6D9",
+    "purple": "#B7A4E0",
+    "cyan": "#8FD0D0",
+    "white": "#D6E4F0",
+    "brightBlack": "#6B6F79",
+    "brightRed": "#EB9F9F",
+    "brightGreen": "#AADFC1",
+    "brightYellow": "#EFD89E",
+    "brightBlue": "#ABD0E6",
+    "brightPurple": "#D0C4EB",
+    "brightCyan": "#B6E0E0",
+    "brightWhite": "#FFFFFF",
+    "effects": {
+      "backgroundImage": "assets/wallpaper.jpg",
+      "backgroundImageOpacity": 0.85,
+      "backgroundImageStretchMode": "uniformToFill",
+      "shader": "stars"
+    }
+  }
+}

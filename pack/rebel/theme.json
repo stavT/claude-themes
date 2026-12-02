@@ -1,0 +1,183 @@
+{
+  "$schema": "https://raw.githubusercontent.com/system643/claude-code-themes/main/docs/theme.schema.json",
+  "id": "rebel",
+  "name": "Rebel",
+  "tagline": "One pass over a pale moon",
+  "emoji": "\u2728",
+  "description": "An orange starfighter crosses a pale moon. The foils open for the run, and the hull goes red when a check fails.",
+  "universe": "Star Wars",
+  "author": "themes",
+  "tags": [
+    "star-wars",
+    "rebel"
+  ],
+  "colors": {
+    "accent": "#E07A3D",
+    "secondary": "#C4B49A",
+    "muted": "#A89880"
+  },
+  "banner": [
+    "  __/\\__  ",
+    " /_||||_\\ ",
+    "   /  \\   "
+  ],
+  "pixelArt": {
+    "palette": {
+      "o": "#E07A3D",
+      "m": "#C4B49A",
+      "f": "#A89880",
+      "r": "#E06B5A"
+    },
+    "fps": 4,
+    "frames": [
+      [
+        "....................",
+        "............mmmm....",
+        "....................",
+        "......oooooooo......",
+        ".....foooooooof.....",
+        "....ffooooooooff....",
+        ".....foooooooof.....",
+        "......oooooooo......",
+        "....................",
+        "....................",
+        "....................",
+        "...................."
+      ],
+      [
+        "....................",
+        "............mmmm....",
+        "....................",
+        "......oooooooo......",
+        ".....foooooooof.....",
+        "....ffooooooooff....",
+        ".....foooooooof.....",
+        "......oooooooo......",
+        "....................",
+        "....................",
+        "....................",
+        "...................."
+      ],
+      [
+        "....................",
+        "............mmmm....",
+        "..ffff..............",
+        "......oooooooo......",
+        ".....foooooooof.....",
+        "....ffooooooooff....",
+        ".....foooooooof.....",
+        "......oooooooo......",
+        "..ffff..............",
+        "....................",
+        "....................",
+        "...................."
+      ],
+      [
+        "....................",
+        "............mmmm....",
+        "..ffff..............",
+        "......oooooooo......",
+        ".....foooooooof.....",
+        "....ffooooooooff....",
+        ".....foooooooof.....",
+        "......oooooooo......",
+        "..ffff..............",
+        "....................",
+        "....................",
+        "...................."
+      ]
+    ]
+  },
+  "quotes": [
+    "The foils are locked.",
+    "Stay low. The moon is bright.",
+    "One pass. Make the patch count.",
+    "The hull is orange against the black.",
+    "Trust the run. Read the scope.",
+    "We have a window. Take it."
+  ],
+  "spinnerVerbs": [
+    "Locking the foils",
+    "Dropping toward the moon",
+    "Reading the scope",
+    "Holding the approach",
+    "Checking the hull"
+  ],
+  "durationLines": [
+    "Flew for {d}",
+    "Approached in {d}"
+  ],
+  "status": {
+    "idle": "foils locked",
+    "working": "on approach"
+  },
+  "welcome": "Rebel: one pass, make it count.",
+  "persona": [
+    "You sound like a pilot on a short run, plain and steady, with at most one image of a ship, a moon, or open foils per reply. You do not name a film, and you do not quote one."
+  ],
+  "moods": {
+    "error": {
+      "status": "abort the run",
+      "quotes": [
+        "Pull up. The check failed."
+      ],
+      "frames": [
+        [
+          "....................",
+          "............mmmm....",
+          "..ffff..............",
+          "......rrrrrrrr......",
+          ".....frrrrrrrrf.....",
+          "....ffrrrrrrrrff....",
+          ".....frrrrrrrrf.....",
+          "......rrrrrrrr......",
+          "..ffff..............",
+          "....................",
+          "....................",
+          "...................."
+        ]
+      ]
+    },
+    "success": {
+      "status": "clear",
+      "quotes": [
+        "The run is clear."
+      ]
+    }
+  },
+  "wallpapers": [
+    {
+      "name": "One pass over a pale moon",
+      "file": "assets/wallpaper.jpg"
+    }
+  ],
+  "terminal": {
+    "name": "Claude \u00b7 Rebel",
+    "background": "#100E0C",
+    "foreground": "#F0E6D2",
+    "cursorColor": "#E07A3D",
+    "selectionBackground": "#3E2617",
+    "black": "#221F1C",
+    "red": "#E06B5A",
+    "green": "#8FBF7A",
+    "yellow": "#E6C36A",
+    "blue": "#7EA0C4",
+    "purple": "#C4A0B0",
+    "cyan": "#8FB8B0",
+    "white": "#F0E6D2",
+    "brightBlack": "#6F6D6B",
+    "brightRed": "#EB9F94",
+    "brightGreen": "#B6D5A9",
+    "brightYellow": "#EFD89E",
+    "brightBlue": "#ABC1D9",
+    "brightPurple": "#D9C1CC",
+    "brightCyan": "#B6D1CC",
+    "brightWhite": "#FFFFFF",
+    "effects": {
+      "backgroundImage": "assets/wallpaper.jpg",
+      "backgroundImageOpacity": 0.85,
+      "backgroundImageStretchMode": "uniformToFill",
+      "shader": "stars"
+    }
+  }
+}

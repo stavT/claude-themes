@@ -1,0 +1,52 @@
+from themes_cli.theme import failing_contrast, load_pack, pack_dir
+
+
+EXPECTED = {
+    "spock": ("Spock", "🖖", "logic is intact", "stars"),
+    "tardis": ("TARDIS", "💙", "lamp lit", "glow"),
+    "rebel": ("Rebel", "✨", "foils locked", "stars"),
+    "dune": ("Dune", "🏜️", "suit sealed", "glow"),
+    "monolith": ("Monolith", "🔴", "eye open", "crt"),
+}
+
+
+def test_pack_matches_spec_contract():
+    themes = {theme.id: theme for theme in load_pack(pack_dir())}
+    assert set(themes) == set(EXPECTED)
+    for theme_id, (name, emoji, idle, shader) in EXPECTED.items():
+        theme = themes[theme_id]
+        assert theme.name == name
+        assert theme.emoji == emoji
+        assert theme.raw["status"]["idle"] == idle
+        assert theme.raw["terminal"]["effects"]["shader"] == shader
+        assert theme.raw["quotes"][0] == {
+            "spock": "The conclusion follows from the data.",
+            "tardis": "The lamp is on. The door is open.",
+            "rebel": "The foils are locked.",
+            "dune": "Keep an uneven step.",
+            "monolith": "The slab does not explain itself.",
+        }[theme_id]
+        assert len(theme.raw["quotes"]) == 6
+        assert len(theme.raw["spinnerVerbs"]) == 5
+        assert len(theme.raw["banner"]) == 3
+        assert all(len(line) == 10 for line in theme.raw["banner"])
+        assert theme.raw["pixelArt"]["fps"] == 4
+        frames = theme.raw["pixelArt"]["frames"]
+        assert len(frames) == 4
+        assert all(len(frame) == 12 and all(len(row) == 20 for row in frame) for frame in frames)
+        assert "sounds" not in theme.raw
+        assert isinstance(theme.raw["persona"], list) and len(theme.raw["persona"]) == 1
+        assert failing_contrast(theme) == []
+
+
+def test_animation_beats():
+    themes = {theme.id: theme for theme in load_pack(pack_dir())}
+    assert "c.c" in themes["spock"].raw["pixelArt"]["frames"][3][5]
+    assert "c.c" not in themes["spock"].raw["pixelArt"]["frames"][0][5]
+    assert "yyyy" in themes["tardis"].raw["pixelArt"]["frames"][1][1]
+    assert "kkkk" in themes["tardis"].raw["pixelArt"]["frames"][0][1]
+    assert themes["rebel"].raw["pixelArt"]["frames"][2][2].startswith("..ffff")
+    assert themes["rebel"].raw["pixelArt"]["frames"][0][2] == "." * 20
+    assert "wwww" in themes["dune"].raw["pixelArt"]["frames"][3][7]
+    assert "R" in themes["monolith"].raw["pixelArt"]["frames"][1][3]
+    assert "R" not in themes["monolith"].raw["pixelArt"]["frames"][0][3]

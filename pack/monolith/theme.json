@@ -1,0 +1,183 @@
+{
+  "$schema": "https://raw.githubusercontent.com/system643/claude-code-themes/main/docs/theme.schema.json",
+  "id": "monolith",
+  "name": "Monolith",
+  "tagline": "A black slab and one red eye",
+  "emoji": "\ud83d\udd34",
+  "description": "A black slab stands in a white room on the right. One red eye pulses.",
+  "universe": "2001",
+  "author": "themes",
+  "tags": [
+    "2001",
+    "monolith"
+  ],
+  "colors": {
+    "accent": "#FF4D4D",
+    "secondary": "#9A9A9A",
+    "muted": "#8A8A8A"
+  },
+  "banner": [
+    "  ______  ",
+    " |  **  | ",
+    " |______| "
+  ],
+  "pixelArt": {
+    "palette": {
+      "w": "#E8E8E8",
+      "k": "#0A0A0A",
+      "r": "#FF4D4D",
+      "R": "#FFB4B4"
+    },
+    "fps": 4,
+    "frames": [
+      [
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwkkwwww",
+        "............wwrwwwww",
+        "............wwkkwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww"
+      ],
+      [
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwkkwwww",
+        "............wwRwwwww",
+        "............wwkkwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww"
+      ],
+      [
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwkkwwww",
+        "............wwrwwwww",
+        "............wwkkwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww"
+      ],
+      [
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwkkwwww",
+        "............wwRwwwww",
+        "............wwkkwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww",
+        "............wwwwwwww"
+      ]
+    ]
+  },
+  "quotes": [
+    "The slab does not explain itself.",
+    "One red eye. It sees the build.",
+    "The room is white. The left side is black.",
+    "Wait. Then look again.",
+    "The signal is a single point.",
+    "Silence is also data."
+  ],
+  "spinnerVerbs": [
+    "Watching the slab",
+    "Holding still",
+    "Reading the signal",
+    "Opening the eye",
+    "Waiting in the white room"
+  ],
+  "durationLines": [
+    "Watched for {d}",
+    "Held for {d}"
+  ],
+  "status": {
+    "idle": "eye open",
+    "working": "watching"
+  },
+  "welcome": "Monolith: the eye is open.",
+  "persona": [
+    "You speak in short, cold sentences, with at most one image of a black slab, a white room, or a red eye per reply. You do not name the film, and you do not quote it."
+  ],
+  "moods": {
+    "error": {
+      "status": "eye wide",
+      "quotes": [
+        "The signal broke."
+      ],
+      "frames": [
+        [
+          "............wwwwwwww",
+          "............wwwwwwww",
+          "............wwkkwwww",
+          "............wwRwwwww",
+          "............wwkkwwww",
+          "............wwwwwwww",
+          "............wwwwwwww",
+          "............wwwwwwww",
+          "............wwwwwwww",
+          "............wwwwwwww",
+          "............wwwwwwww",
+          "............wwwwwwww"
+        ]
+      ]
+    },
+    "success": {
+      "status": "steady",
+      "quotes": [
+        "The signal holds."
+      ]
+    }
+  },
+  "wallpapers": [
+    {
+      "name": "A black slab and one red eye",
+      "file": "assets/wallpaper.jpg"
+    }
+  ],
+  "terminal": {
+    "name": "Claude \u00b7 Monolith",
+    "background": "#0A0A0A",
+    "foreground": "#E8E8E8",
+    "cursorColor": "#FF4D4D",
+    "selectionBackground": "#401919",
+    "black": "#1C1C1C",
+    "red": "#FF4D4D",
+    "green": "#7DCEA0",
+    "yellow": "#E6C36A",
+    "blue": "#8AB4D4",
+    "purple": "#C0C0C0",
+    "cyan": "#A8D0D0",
+    "white": "#E8E8E8",
+    "brightBlack": "#6B6B6B",
+    "brightRed": "#FF8B8B",
+    "brightGreen": "#AADFC1",
+    "brightYellow": "#EFD89E",
+    "brightBlue": "#B3CEE3",
+    "brightPurple": "#D6D6D6",
+    "brightCyan": "#C6E0E0",
+    "brightWhite": "#FFFFFF",
+    "effects": {
+      "backgroundImage": "assets/wallpaper.jpg",
+      "backgroundImageOpacity": 0.85,
+      "backgroundImageStretchMode": "uniformToFill",
+      "shader": "crt"
+    }
+  }
+}
