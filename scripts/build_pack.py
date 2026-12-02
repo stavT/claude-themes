@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from spock_scene import scene as spock_scene
+from spock_scene import enterprise
 
 
 def rows(*lines: str) -> list[str]:
@@ -266,14 +266,14 @@ def monolith(eye: str) -> list[str]:
 
 def _pixel_art(spec: dict) -> dict:
     if spec["id"] == "spock":
-        palette, frames, _error = spock_scene()
-        return {"palette": palette, "fps": 8, "frames": frames}
+        palette, frames, _error = enterprise()
+        return {"palette": palette, "fps": 4, "frames": frames}
     return {"palette": spec["palette"], "fps": 4, "frames": spec["frames"]}
 
 
 def _error_frame(spec: dict):
     if spec["id"] == "spock":
-        _palette, _frames, error = spock_scene()
+        _palette, _frames, error = enterprise()
         return error
     return spec["err_frame"]
 
@@ -311,10 +311,15 @@ def document(spec: dict) -> dict:
         "quotes": spec["quotes"],
         "spinnerVerbs": spec["spinner"],
         "durationLines": spec["duration"],
-        "status": {"idle": spec["idle"], "working": spec["working"]},
+        "status": {
+            "idle": spec["idle"],
+            "working": spec["working"],
+            **({"activities": spec["activities"]} if spec.get("activities") else {}),
+        },
         "welcome": spec["welcome"],
         "persona": [spec["persona"]],
         **({"glyph": spec["glyph"]} if spec.get("glyph") else {}),
+        **({"presentation": spec["presentation"]} if spec.get("presentation") else {}),
         "moods": {
             "error": {
                 "status": spec["err_status"],
@@ -343,24 +348,26 @@ THEMES = [
         "name": "Spock",
         "emoji": "🖖",
         "glyph": "✦",
-        "tagline": "Logic in a dark console",
+        "tagline": "Science on the bridge",
         "universe": "Star Trek",
-        "description": "A bridge viewscreen on a nebula. A ship crosses the glass while the console lights blink.",
+        "description": "A dark nebula behind a small ship on the science station. The nacelles pulse while the calculation runs.",
+        "presentation": "window",
         "tags": ["star-trek", "spock", "space"],
         "shader": "stars",
         "banner": [" [======] ", " |*  *|   ", " [______] "],
         "colors": {"bg": "#0B1020", "fg": "#D6E4F0", "accent": "#7EB6D9", "sec": "#C4A574", "muted": "#7A8BA3", "red": "#E06B6B", "green": "#7DCEA0", "yellow": "#E6C36A", "blue": "#7EB6D9", "purple": "#B7A4E0", "cyan": "#8FD0D0"},
-        "quotes": ["The conclusion follows from the data.", "Fascinating. The test failed for a reason.", "A likely hypothesis. We will test it.", "Improbable is not impossible. Check the log.", "I have considered the alternatives.", "The diff agrees with the premise."],
+        "quotes": ["The conclusion follows from the data.", "Fascinating. The tests are logical.", "A likely hypothesis. We will test it.", "Improbable is not impossible. Check the log.", "I have considered the alternatives.", "The diff agrees with the premise."],
         "spinner": ["Considering the variables", "Discarding the unlikely", "Checking the premise", "Sweeping the scanner", "Running the calculation"],
         "duration": ["Considered for {d}", "Computed in {d}"],
-        "idle": "logic is intact",
+        "idle": "on the bridge",
+        "activities": ["on the bridge", "at the science station"],
         "working": "computing",
         "welcome": "Spock: the variables are accounted for.",
         "persona": "You speak with calm precision, in short sentences, with at most one image of a star, a console light, or a raised hand per reply. You do not claim to be a television character, and you do not quote a show.",
-        "err_status": "premise failed",
-        "err_quote": "The hypothesis does not hold.",
-        "ok_status": "confirmed",
-        "ok_quote": "The result matches.",
+        "err_status": "the hypothesis failed",
+        "err_quote": "the hypothesis failed",
+        "ok_status": "logic prevails",
+        "ok_quote": "logic prevails",
         "palette": {"h": "#2C2416", "s": "#F0D2B4", "e": "#F7F7F2", "p": "#1A1A1A", "c": "#C4A574", "b": "#7EB6D9", "d": "#1E4A6E", "r": "#E06B6B"},
         "frames": [SPOCK_1, SPOCK_2, SPOCK_2, SPOCK_4],
         "err_frame": SPOCK_ERR,

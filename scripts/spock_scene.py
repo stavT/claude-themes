@@ -229,6 +229,69 @@ def paint(frame, error=False):
     return canvas
 
 
+def enterprise():
+    """Hand-drawn mascot. Saucer, secondary hull, two nacelles. Not a trace."""
+    base = (
+        "................",
+        ".....aaaaaaaa...",
+        "...aaaaaaaaaaa..",
+        "..aaawwaawwaaa..",
+        "...aaaaaaaaaaa..",
+        "......ssss......",
+        "....ssssssss....",
+        "..nn......nn....",
+        ".nnnn....nnnn...",
+        "................",
+    )
+    glow = (
+        "................",
+        ".....aaaaaaaa...",
+        "...aaaaaaaaaaa..",
+        "..aaawwaawwaaa..",
+        "...aaaaaaaaaaa..",
+        "......ssss......",
+        "....ssssssss....",
+        "..nn......nn....",
+        ".nnnn....nnnn...",
+        ".r..........b...",
+    )
+    shimmer = (
+        "................",
+        ".....aaaaaaaa...",
+        "...aaaaaaaaaaa..",
+        "..aawwaawwaaaa..",
+        "...aaaaaaaaaaa..",
+        "......ssss......",
+        "....ssssssss....",
+        "..nn......nn....",
+        ".nnnn....nnnn...",
+        "..r........b....",
+    )
+    pulse = (
+        "................",
+        ".....aaaaaaaa...",
+        "...aaaaaaaaaaa..",
+        "..aaawwaawwaaa..",
+        "...aaaaaaaaaaa..",
+        "......ssss......",
+        "....ssssssss....",
+        "..nn......nn....",
+        ".nnnn....nnnn...",
+        "r............b..",
+    )
+    failed = [row for row in glow]
+    failed[-1] = ".r..........r..."
+    palette = {
+        "a": "#E7EEF6",
+        "s": "#8FB4D4",
+        "w": "#F7FBFF",
+        "n": "#24344E",
+        "r": "#E06B6B",
+        "b": "#7EB6FF",
+    }
+    return palette, [base, glow, shimmer, pulse], failed
+
+
 def scene():
     frames = [paint(frame).rows() for frame in range(FRAMES)]
     error = paint(0, error=True).rows()

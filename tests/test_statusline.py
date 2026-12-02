@@ -61,6 +61,20 @@ def test_rich_line_paints_a_mood_pill_and_a_nerd_fallback(monkeypatch):
     assert "\ue0b6" in nerd and "\ue0b4" in nerd
 
 
+def test_window_footer_is_a_plain_activity_line():
+    shown = {**ACTIVE, "chrome": "window", "activities": ["on the bridge", "at the science station"], "idle": "on the bridge"}
+    line = render_line(shown, "/work/themes", "main", 12, 80)
+    assert "on the bridge" in line or "at the science station" in line
+    assert "themes" not in line
+    assert "48;2;" not in line
+    failed = render_line({**shown, "moodName": "angry", "idle": "the hypothesis failed"}, None, None, None, 80)
+    assert "the hypothesis failed" in failed
+    assert "38;2;230;195;106" in failed
+    passed = render_line({**shown, "moodName": "proud", "idle": "logic prevails"}, None, None, None, 80)
+    assert "logic prevails" in passed
+    assert "38;2;125;206;160" in passed
+
+
 def test_session_bits_cursor_and_claude_shapes():
     directory, percent = session_bits({"workspace": {"current_dir": "/work/themes"}, "context_window": {"used_percentage": 12.2}})
     assert directory == "/work/themes"

@@ -111,6 +111,7 @@ def osc_payload(theme: Theme) -> str:
         f"\033]10;{terminal['foreground']}\033\\",
         f"\033]11;{terminal['background']}\033\\",
         f"\033]12;{terminal['cursorColor']}\033\\",
+        f"\033]0;Claude · {theme.name}\033\\",
     ]
     for index, key in enumerate(_ANSI):
         chunks.append(f"\033]4;{index};{terminal[key]}\033\\")

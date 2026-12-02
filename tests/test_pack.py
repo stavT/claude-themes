@@ -2,7 +2,7 @@ from themes_cli.theme import failing_contrast, load_pack, pack_dir
 
 
 EXPECTED = {
-    "spock": ("Spock", "🖖", "logic is intact", "stars"),
+    "spock": ("Spock", "🖖", "on the bridge", "stars"),
     "tardis": ("TARDIS", "💙", "lamp lit", "glow"),
     "rebel": ("Rebel", "✨", "foils locked", "stars"),
     "dune": ("Dune", "🏜️", "suit sealed", "glow"),
@@ -34,9 +34,11 @@ def test_pack_matches_spec_contract():
         assert all(len(line) == 10 for line in theme.raw["banner"])
         frames = theme.raw["pixelArt"]["frames"]
         if theme_id == "spock":
-            assert theme.raw["pixelArt"]["fps"] == 8
-            assert len(frames) == 12
-            assert all(len(frame) == 36 and all(len(row) == 80 for row in frame) for frame in frames)
+            assert theme.raw["pixelArt"]["fps"] == 4
+            assert len(frames) == 4
+            assert all(len(frame) == 10 and all(len(row) == 16 for row in frame) for frame in frames)
+            assert theme.raw["presentation"] == "window"
+            assert theme.raw["status"]["activities"] == ["on the bridge", "at the science station"]
         else:
             assert theme.raw["pixelArt"]["fps"] == 4
             assert len(frames) == 4
@@ -49,13 +51,10 @@ def test_pack_matches_spec_contract():
 def test_animation_beats():
     themes = {theme.id: theme for theme in load_pack(pack_dir())}
     spock_frames = themes["spock"].raw["pixelArt"]["frames"]
-    engine = "z"
-
-    def engine_column(frame):
-        return min(index for row in frame for index, char in enumerate(row) if char == engine)
-
-    assert engine_column(spock_frames[6]) > engine_column(spock_frames[0])
-    assert spock_frames[0] != spock_frames[4]
+    assert "r" not in spock_frames[0][-1]
+    assert "b" in spock_frames[1][-1]
+    assert spock_frames[1][-1] != spock_frames[2][-1]
+    assert spock_frames[0] != spock_frames[3]
     assert "yyyy" in themes["tardis"].raw["pixelArt"]["frames"][1][1]
     assert "kkkk" in themes["tardis"].raw["pixelArt"]["frames"][0][1]
     assert themes["rebel"].raw["pixelArt"]["frames"][2][2].startswith("..ffff")

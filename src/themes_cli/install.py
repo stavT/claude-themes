@@ -163,7 +163,7 @@ def _strip_ghostty(path: Path) -> None:
     for line in path.read_text().splitlines():
         key, _, value = line.partition("=")
         name = key.strip()
-        if name in {"custom-shader", "background-image", "background-image-opacity"}:
+        if name in {"custom-shader", "background-image", "background-image-opacity", "background-image-fit"}:
             continue
         if name == "theme" and value.strip() in SHADER_FOR:
             continue

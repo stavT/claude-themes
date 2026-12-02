@@ -57,6 +57,11 @@ def use_theme(home: Path, pack: Path, theme_id: str, stdout, is_tty: bool) -> in
     }
     if theme.raw.get("glyph"):
         active["glyph"] = theme.raw["glyph"]
+    if theme.raw.get("presentation") == "window":
+        active["chrome"] = "window"
+        activities = (theme.raw.get("status") or {}).get("activities")
+        if activities:
+            active["activities"] = activities
     snapshot_config(ambiance_config)
     snapshot_config(claude_settings)
     snapshot_config(home / ".config" / "ghostty" / "config")
@@ -111,7 +116,8 @@ def use_theme(home: Path, pack: Path, theme_id: str, stdout, is_tty: bool) -> in
         wallpaper = home / ".themes" / "wallpapers" / f"{theme.id}.jpg"
         if wallpaper.is_file():
             updated = set_assignment(updated, "background-image", str(wallpaper))
-            updated = set_assignment(updated, "background-image-opacity", "0.85")
+            updated = set_assignment(updated, "background-image-opacity", "1")
+            updated = set_assignment(updated, "background-image-fit", "cover")
         atomic_write(config, updated)
     else:
         print("Ghostty config directory is absent; skipped the live Ghostty file", file=sys.stderr)

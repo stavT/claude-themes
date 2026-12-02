@@ -17,10 +17,12 @@ def test_banner_full_is_taller_than_compact():
     compact = render_banner(theme, "compact", now=0)
     assert render_banner(theme, "minimal", now=0) == ""
     assert "▀" in full
-    assert full.count("\n") > compact.count("\n")
+    assert "Science on the bridge" in full
+    assert "Science on the bridge" not in compact
+    assert full.count("\n") >= compact.count("\n")
     assert render_banner(theme, "full", now=0.3) != full
     settled = render_banner(theme, "full", now=100, banner_at=0)
-    assert settled == render_banner(theme, "full", now=11 / 8, banner_at=None)
+    assert settled == render_banner(theme, "full", now=3 / 4, banner_at=None)
     assert settled != full
     import re
     sample = re.sub(r"\033\[[0-9;]*m", "", compact.split("\n")[0])

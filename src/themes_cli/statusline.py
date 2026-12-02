@@ -63,7 +63,32 @@ def _pill(text: str, foreground: str, background: str, nerd: bool) -> str:
     return _paint(LEFT_CAP, background) + inner + _paint(RIGHT_CAP, background)
 
 
+def _window_line(active, columns):
+    emoji = active.get("emoji") or ""
+    name = active.get("name") or ""
+    phrase = active.get("idle") or ""
+    activities = active.get("activities") or []
+    mood = active.get("moodName")
+    if mood == "angry":
+        color = "#E6C36A"
+    elif mood == "proud":
+        color = "#7DCEA0"
+    else:
+        color = active.get("accent") or "#7EB6D9"
+        if activities:
+            phrase = activities[int(time.time()) % len(activities)]
+    left = f"{emoji} {name} · {phrase}".strip()
+    right = f"{emoji} {name}".strip()
+    gap = 3
+    if columns:
+        gap = max(1, columns - visible_width(left) - visible_width(right))
+    accent = active.get("accent") or color
+    return _paint(left, color) + (" " * gap) + _paint(right, accent)
+
+
 def render_line(active, directory, branch, percent, columns):
+    if active.get("chrome") == "window":
+        return _window_line(active, columns)
     nerd = _nerd(active)
     secondary_sep = "  \ue0b1  " if nerd else SEPARATOR
     parts = [("emoji", active["emoji"]), ("mark", active["name"])]
@@ -156,10 +181,29 @@ def _half_block(upper: tuple[int, int, int], lower: tuple[int, int, int]) -> str
     )
 
 
+def _intro_card(theme: dict, frame_index: int) -> list[str]:
+    colors = theme.get("colors") or {}
+    terminal = theme.get("terminal") or {}
+    accent = colors.get("accent", "#7EB6D9")
+    secondary = colors.get("secondary", "#C4A574")
+    foreground = terminal.get("foreground", "#D6E4F0")
+    muted = colors.get("muted", "#7A8BA3")
+    quotes = theme.get("quotes") or [""]
+    quote = quotes[frame_index % len(quotes)]
+    return [
+        _paint(theme.get("name", "").upper(), accent) + _paint(" · ", muted) + _paint(theme.get("tagline", ""), secondary),
+        _paint(f"“{quote}”", foreground),
+        _paint("/theme:set to switch · hide", muted),
+    ]
+
+
 def render_banner(theme: dict, style: str, now: float | None = None, banner_at: float | None = None) -> str:
     if style == "minimal":
         return ""
-    art = theme.get("pixelArt") or {}
+    if style == "scene":
+        art = theme.get("sceneArt") or theme.get("pixelArt") or {}
+    else:
+        art = theme.get("pixelArt") or {}
     frames = art.get("frames") or []
     palette = art.get("palette") or {}
     if not frames:
@@ -167,9 +211,10 @@ def render_banner(theme: dict, style: str, now: float | None = None, banner_at: 
     moment = time.time() if now is None else now
     fps = art.get("fps") or 4
     if banner_at is not None and moment - banner_at >= 3 * len(frames) / fps:
-        frame = frames[-1]
+        frame_index = len(frames) - 1
     else:
-        frame = frames[int(moment * fps) % len(frames)]
+        frame_index = int(moment * fps) % len(frames)
+    frame = frames[frame_index]
     rows = list(frame)
     if style == "compact" and rows and len(rows[0]) > 48:
         start = max(0, (len(rows[0]) - 48) // 2)
@@ -178,7 +223,7 @@ def render_banner(theme: dict, style: str, now: float | None = None, banner_at: 
         if len(rows) >= 24:
             start = len(rows) // 4
             rows = rows[start : start + len(rows) // 2]
-        elif len(rows) >= 10:
+        elif len(rows) > 12:
             rows = rows[4:10]
     background = _rgb((theme.get("terminal") or {}).get("background", "#000000"))
     lines = []
@@ -192,6 +237,14 @@ def render_banner(theme: dict, style: str, now: float | None = None, banner_at: 
             lower = _pixel(lower_row, column, palette, background)
             chunks.append(_half_block(upper, lower))
         lines.append("".join(chunks))
+    if style == "full" and theme.get("presentation") == "window":
+        card = _intro_card(theme, frame_index)
+        merged = []
+        for index, line in enumerate(lines):
+            extra = card[index] if index < len(card) else ""
+            merged.append(f"{line}  {extra}" if extra else line)
+        merged.extend(card[len(lines) :])
+        return "\n".join(merged)
     return "\n".join(lines)
 
 
