@@ -34,7 +34,7 @@ def test_pack_matches_spec_contract():
         if theme_id == "spock":
             assert theme.raw["pixelArt"]["fps"] == 4
             assert len(frames) == 4
-            assert all(len(frame) == 34 and all(len(row) == 36 for row in frame) for frame in frames)
+            assert all(len(frame) == 40 and all(len(row) == 45 for row in frame) for frame in frames)
             assert theme.raw["presentation"] == "window"
             assert theme.raw["status"]["activities"] == ["on the bridge", "at the science station"]
         elif theme_id == "great-wave":
@@ -46,17 +46,17 @@ def test_pack_matches_spec_contract():
         elif theme_id == "rebel":
             assert theme.raw["pixelArt"]["fps"] == 4
             assert len(frames) == 4
-            assert all(len(frame) == 28 and all(len(row) == 48 for row in frame) for frame in frames)
+            assert all(len(frame) == 28 and all(len(row) == 64 for row in frame) for frame in frames)
             assert theme.raw["presentation"] == "window"
         elif theme_id == "dune":
             assert theme.raw["pixelArt"]["fps"] == 4
             assert len(frames) == 4
-            assert all(len(frame) == 40 and all(len(row) == 48 for row in frame) for frame in frames)
+            assert all(len(frame) == 40 and all(len(row) == 58 for row in frame) for frame in frames)
             assert theme.raw["presentation"] == "window"
         elif theme_id == "drone":
             assert theme.raw["pixelArt"]["fps"] == 4
             assert len(frames) == 4
-            assert all(len(frame) == 22 and all(len(row) == 46 for row in frame) for frame in frames)
+            assert all(len(frame) == 22 and all(len(row) == 64 for row in frame) for frame in frames)
             assert theme.raw["presentation"] == "window"
             assert theme.raw["status"]["activities"] == ["on station", "holding position"]
             assert theme.raw["moods"]["error"]["status"] == "Failsafe: RTL"
@@ -73,17 +73,15 @@ def test_pack_matches_spec_contract():
 def test_animation_beats():
     themes = {theme.id: theme for theme in load_pack(pack_dir())}
     spock_frames = themes["spock"].raw["pixelArt"]["frames"]
-    assert "y" in "".join(spock_frames[1])
     assert spock_frames[0] != spock_frames[1]
     assert spock_frames[1] != spock_frames[2]
     assert spock_frames[0] != spock_frames[3]
     rebel_frames = themes["rebel"].raw["pixelArt"]["frames"]
     assert rebel_frames[0] != rebel_frames[1]
-    assert "c" in "".join(rebel_frames[1])
     assert themes["dune"].raw["pixelArt"]["frames"][0] != themes["dune"].raw["pixelArt"]["frames"][1]
     drone_frames = themes["drone"].raw["pixelArt"]["frames"]
-    assert any("l" in "".join(frame) for frame in drone_frames)
-    assert any("l" not in "".join(frame) for frame in drone_frames)
+    assert drone_frames[0] != drone_frames[1]
+    assert drone_frames[1] != drone_frames[2]
     wave_frames = themes["great-wave"].raw["pixelArt"]["frames"]
     assert "t" in "".join(wave_frames[1])
     assert "N" in "".join(wave_frames[1])

@@ -89,9 +89,9 @@ def test_window_themes_clear_text_on_their_worst_pixel():
 
     # Card origins follow render_window: scale from a 112px mascot, bottom at y=368.
     specs = {
-        "rebel": (48, 28, "#E07A3D", "#A89880", "#F0E6D2"),
-        "dune": (48, 40, "#D4A054", "#B7A48A", "#F3E6C8"),
-        "drone": (46, 22, "#5ED0D8", "#8AA8B0", "#E6F4F6"),
+        "rebel": (64, 28, "#E07A3D", "#A89880", "#F0E6D2"),
+        "dune": (58, 40, "#D4A054", "#B7A48A", "#F3E6C8"),
+        "drone": (64, 22, "#5ED0D8", "#8AA8B0", "#E6F4F6"),
     }
     scale = 2560 / 960
     for theme_id, (width, height, accent, muted, fg) in specs.items():

@@ -451,11 +451,11 @@ def render() -> None:
         "drone": Image.open(ROOT / "pack/drone/assets/wallpaper.jpg").convert("RGB"),
     }
     cards = (
-        ("spock", (1680, 200, 2280, 1240), _mascot(ship_f[1], ship_p, 5), "#7EB6D9", 96, 0.62),
+        ("spock", (1680, 200, 2280, 1240), _mascot(ship_f[1], ship_p, 4), "#7EB6D9", 96, 0.62),
         ("great-wave", (400, 180, 1400, 1380), _mascot(wave_f[1], wave_p, 4), "#7EB4D6", 36, 2.7),
-        ("rebel", (1560, 160, 2160, 1200), _mascot(wing_f[1], wing_p, 4), "#E07A3D", 64, 0.62),
-        ("dune", (1400, 60, 2200, 1260), _mascot(worm_f[1], worm_p, 4), "#D4A054", 24, 1.75),
-        ("drone", (1680, 160, 2280, 1200), _mascot(quad_f[1], quad_p, 4), "#5ED0D8", 88, 0.62),
+        ("rebel", (1560, 160, 2160, 1200), _mascot(wing_f[1], wing_p, 3), "#E07A3D", 64, 0.62),
+        ("dune", (1400, 60, 2200, 1260), _mascot(worm_f[1], worm_p, 3), "#D4A054", 24, 1.75),
+        ("drone", (1680, 160, 2280, 1200), _mascot(quad_f[1], quad_p, 3), "#5ED0D8", 88, 0.62),
     )
     card_w, gap = 224, 22
     x = W - 48 - (card_w * 5 + gap * 4)
