@@ -1,0 +1,59 @@
+import json
+import subprocess
+from pathlib import Path
+
+from themes_cli.statusline import git_branch, render_line, session_bits, visible_width
+
+
+ACTIVE = {
+    "emoji": "🖖",
+    "name": "Spock",
+    "idle": "logic is intact",
+    "accent": "#7EB6D9",
+    "secondary": "#C4A574",
+    "muted": "#7A8BA3",
+    "foreground": "#D6E4F0",
+}
+
+
+def test_visible_width_counts_spock_emoji_as_two():
+    assert visible_width("🖖") == 2
+
+
+def test_render_includes_segments_and_drops_tail():
+    line = render_line(ACTIVE, "/work/themes", "main", 12, None)
+    assert "Spock" in line
+    assert "logic is intact" in line
+    assert "themes" in line
+    assert "main" in line
+    assert "12%" in line
+    narrow = render_line(ACTIVE, "/work/supercalifragilistic", "main", 12, 20)
+    assert "Spock" in narrow
+    assert "supercalifragilistic" not in narrow
+    assert "12%" not in narrow
+
+
+def test_session_bits_cursor_and_claude_shapes():
+    directory, percent = session_bits({"workspace": {"current_dir": "/work/themes"}, "context_window": {"used_percentage": 12.2}})
+    assert directory == "/work/themes"
+    assert percent == 12
+    directory, percent = session_bits({"cwd": "/work/themes", "context_window": {"used_percentage": None}})
+    assert directory == "/work/themes"
+    assert percent is None
+
+
+def test_git_branch_of_a_repo(tmp_path: Path):
+    subprocess.run(["git", "init"], cwd=tmp_path, check=True, capture_output=True)
+    subprocess.run(["git", "checkout", "-b", "bridge"], cwd=tmp_path, check=True, capture_output=True)
+    assert git_branch(str(tmp_path)) == "bridge"
+
+
+def test_main_non_json_stdin_prints_idle(tmp_path: Path, monkeypatch, capsys):
+    state = tmp_path / "active.json"
+    state.write_text(json.dumps(ACTIVE))
+    monkeypatch.setenv("THEMES_STATE", str(state))
+    monkeypatch.setattr("sys.stdin", __import__("io").StringIO("nope"))
+    from themes_cli.statusline import main
+
+    assert main() == 0
+    assert "logic is intact" in capsys.readouterr().out
