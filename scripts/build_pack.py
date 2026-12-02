@@ -313,7 +313,7 @@ THEMES = [
         "glyph": "✦",
         "tagline": "Science on the bridge",
         "universe": "Star Trek",
-        "description": "A desert world from orbit on the science-station window. A small ship idles beside the card while the nacelles pulse.",
+        "description": "A desert world from orbit on the science-station window. Spock holds a tricorder beside the card.",
         "presentation": "window",
         "tags": ["star-trek", "spock", "space"],
         "shader": "stars",

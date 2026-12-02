@@ -123,8 +123,8 @@ def window(state: dict) -> Image.Image:
     if body:
         text(draw, (28, 140), body, body_color, 16)
     frame = FRAMES[state.get("frame", 1)]
-    scale = 4
-    mascot_y = 328
+    scale = max(2, round(104 / len(frame[0])))
+    mascot_y = 368 - len(frame) * scale
     blit_mascot(image, frame, (28, mascot_y), scale)
     card_x = 28 + len(frame[0]) * scale + 18
     text(draw, (card_x, mascot_y + 2), "SPOCK", ACCENT, 16)
@@ -150,9 +150,11 @@ def window(state: dict) -> Image.Image:
 
 def _mascot_plate(frame: list[str], solid: tuple[int, int, int] | None = None) -> Image.Image:
     image = Image.new("RGB", (480, 270), (11, 16, 32))
-    scale = 8
-    width = len(frame[0]) * scale
-    height = len(frame) * scale
+    width_cells = len(frame[0])
+    height_cells = len(frame)
+    scale = max(2, min((480 - 16) // width_cells, (270 - 16) // height_cells))
+    width = width_cells * scale
+    height = height_cells * scale
     blit_mascot(image, frame, ((480 - width) // 2, (270 - height) // 2), scale, solid=solid)
     return image
 
@@ -386,6 +388,57 @@ def main() -> None:
     print(f"frames {len(frames)} seconds {len(frames) / 4:.1f} bytes {raw.stat().st_size}")
 
 
+def render_spock_previews() -> None:
+    """Window, mascot, silhouette, and demo for Spock. Leaves docs/demo.gif alone."""
+    preview_dir = ROOT / "docs" / "previews"
+    preview_dir.mkdir(parents=True, exist_ok=True)
+    still = window(
+        {
+            "prompt": "fix the login bug",
+            "body": f"{ASTERISK} Computing the odds…",
+            "body_color": ACCENT,
+            "frame": 1,
+            "phrase": "on the bridge",
+        }
+    )
+    still.save(preview_dir / "spock-window.png")
+    thumbnail().save(preview_dir / "spock-mascot.png")
+    silhouette().save(preview_dir / "spock-silhouette.png")
+    beats = [
+        (16, {"frame": 0, "phrase": "on the bridge"}),
+        (12, {"prompt": "fix the login bug", "frame": 1, "phrase": "at the science station"}),
+        (8, {"prompt": "fix the login bug", "body": f"{ASTERISK} Considering the variables…", "body_color": ACCENT, "frame": 2, "phrase": "on the bridge"}),
+        (8, {"prompt": "fix the login bug", "body": f"{ASTERISK} Discarding the unlikely…", "body_color": ACCENT, "frame": 3, "phrase": "at the science station"}),
+        (8, {"prompt": "fix the login bug", "body": f"{ASTERISK} Checking the premise…", "body_color": ACCENT, "frame": 1, "phrase": "on the bridge"}),
+        (8, {"prompt": "fix the login bug", "body": f"{ASTERISK} Sweeping the scanner…", "body_color": ACCENT, "frame": 2, "phrase": "at the science station"}),
+        (16, {"prompt": "fix the login bug", "body": "The test failed.", "body_color": RED, "frame": 0, "phrase": "the hypothesis failed", "phrase_color": AMBER, "quote": THEME["quotes"][1]}),
+        (16, {"prompt": "fix the login bug", "body": "The trace was one pixel off. Fixed.", "body_color": GREEN, "frame": 1, "phrase": "logic prevails", "phrase_color": GREEN, "quote": THEME["quotes"][0]}),
+        (12, {"prompt": "fix the login bug", "body": "The trace was one pixel off. Fixed.", "body_color": GREEN, "input": "/theme:set", "frame": 2, "phrase": "logic prevails", "phrase_color": GREEN}),
+        (12, {"prompt": "fix the login bug", "body": "The trace was one pixel off. Fixed.", "body_color": GREEN, "input": "/theme:set spock", "frame": 3, "phrase": "on the bridge"}),
+    ]
+    frames = []
+    for count, state in beats:
+        for step in range(count):
+            shown = dict(state)
+            shown["frame"] = (state.get("frame", 0) + step) % 4
+            frames.append(window(shown).quantize(colors=48, method=Image.Quantize.MEDIANCUT))
+    raw = preview_dir / "spock-demo.gif"
+    frames[0].save(raw, save_all=True, append_images=frames[1:], duration=250, loop=0, optimize=False, disposal=2)
+    import subprocess
+    import tempfile
+
+    palette_path = Path(tempfile.gettempdir()) / "spock-preview-palette.png"
+    packed = Path(tempfile.gettempdir()) / "spock-preview-demo.gif"
+    subprocess.run(["ffmpeg", "-y", "-i", str(raw), "-vf", "fps=4,palettegen=stats_mode=diff:max_colors=192", "-update", "1", str(palette_path)], check=True, capture_output=True)
+    subprocess.run(
+        ["ffmpeg", "-y", "-i", str(raw), "-i", str(palette_path), "-lavfi", "fps=4[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle", str(packed)],
+        check=True,
+        capture_output=True,
+    )
+    packed.replace(raw)
+    print(f"spock frames {len(frames)} seconds {len(frames) / 4:.1f} bytes {raw.stat().st_size}")
+
+
 def render_theme(theme_id: str) -> None:
     """Window, mascot, silhouette, and a composite demo GIF for one pack theme."""
     theme = json.loads((ROOT / "pack" / theme_id / "theme.json").read_text())
@@ -450,7 +503,9 @@ if __name__ == "__main__":
         render_great_wave()
     elif len(sys.argv) > 2 and sys.argv[1] == "--theme" and sys.argv[2] in {"rebel", "dune", "drone"}:
         render_theme(sys.argv[2])
+    elif len(sys.argv) > 2 and sys.argv[1] == "--theme" and sys.argv[2] == "spock":
+        render_spock_previews()
     elif len(sys.argv) == 1:
         main()
     else:
-        raise SystemExit("usage: render_window.py [--theme great-wave|rebel|dune|drone]")
+        raise SystemExit("usage: render_window.py [--theme spock|great-wave|rebel|dune|drone]")

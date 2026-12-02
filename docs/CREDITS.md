@@ -10,7 +10,7 @@ Spock’s wallpaper is a public-domain NASA photograph, placed so the planet sit
 
 An alternate still, not the default wallpaper, is the Lagoon Nebula (`GSFC_20171208_Archive_e001955`, NASA and ESA, Hubble). It is `pack/spock/assets/wallpaper-lagoon.jpg`.
 
-The pixel mascot is an original drawing of a saucer, a neck, a secondary hull, and two nacelles. It is not traced from a still, a logo, or a screenshot.
+The pixel mascot is pixel art provided by the project author: Spock holding a tricorder. It is not a film still.
 
 This is an unofficial fan tribute. It is not affiliated with or endorsed by Paramount or CBS. Star Trek and USS Enterprise are trademarks of Paramount and CBS.
 
@@ -22,7 +22,7 @@ Great Wave’s wallpaper is a public-domain impression of Hokusai’s print, kep
 - Credit: The Metropolitan Museum of Art, Open Access. H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929. Object 45434. `isPublicDomain` is true.
 - File: `pack/great-wave/assets/wallpaper.jpg`
 
-The pixel mascot is an original drawing of that crest: a tall forward curl in navy and three blues, cream streaks, short foam claws on the lip, and a tiny white-capped Fuji on the water. No existing sprite was licensed for reuse, so this one was drawn for the pack.
+The pixel mascot is pixel art provided by the project author. The cream foam inside the wave is part of the sprite.
 
 Rebel’s wallpaper is a public-domain NASA photograph of Saturn’s moon Mimas, graded dark so the text sits in the black sky and the crater stays on the right.
 
@@ -33,7 +33,7 @@ Rebel’s wallpaper is a public-domain NASA photograph of Saturn’s moon Mimas,
 - Use: NASA images are generally not copyrighted.
 - File: `pack/rebel/assets/wallpaper.jpg`
 
-The pixel starfighter is an original X-wing drawn for this pack: S-foils open, four engine nacelles, a long nose, an astromech dome, and red stripes. It is not traced from a film still or a game sprite. No CC0 X-wing sprite was available to adapt. This is an unofficial fan tribute. It is not affiliated with or endorsed by Lucasfilm or Disney. Star Wars is a trademark of Lucasfilm and Disney.
+The pixel starfighter is pixel art provided by the project author: S-foils open, red stripes, a canopy, and engine flames. This is an unofficial fan tribute. It is not affiliated with or endorsed by Lucasfilm or Disney. Star Wars is a trademark of Lucasfilm and Disney.
 
 Dune’s wallpaper is a public-domain NASA photograph of linear dunes in the Namib Desert.
 
@@ -44,7 +44,7 @@ Dune’s wallpaper is a public-domain NASA photograph of linear dunes in the Nam
 - Use: NASA images are generally not copyrighted.
 - File: `pack/dune/assets/wallpaper.jpg`
 
-The pixel sandworm is an original drawing: a ringed body in an arc, and a head of three peeled lip petals around a dark throat of fine needle teeth, with sand at the base. It is not a still from a film. This is an unofficial fan tribute. It is not affiliated with or endorsed by the rights holders of Dune.
+The pixel sandworm is pixel art provided by the project author: a ringed body, a mouth of radial teeth, and sand at the base. It is not a still from a film. This is an unofficial fan tribute. It is not affiliated with or endorsed by the rights holders of Dune.
 
 Drone’s wallpaper is a public-domain NASA EarthKAM photograph looking straight down at open desert and center-pivot fields, graded dark with a faint cyan reticle.
 
@@ -55,4 +55,4 @@ Drone’s wallpaper is a public-domain NASA EarthKAM photograph looking straight
 - Use: NASA images are generally not copyrighted.
 - File: `pack/drone/assets/wallpaper.jpg`
 
-The pixel quadcopter is an original top-down drawing: an X frame, four rotors, and a blinking nav light. It is not traced from a photograph.
+The pixel quadcopter is pixel art provided by the project author: an olive hull, four rotors, orange lights, and a star insignia.

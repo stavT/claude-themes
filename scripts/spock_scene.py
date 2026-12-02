@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Spock banner: a bridge viewscreen, a nebula, and a ship crossing it.
+"""Spock art.
 
-Original pixel scene. No face, and no salute. A hand at this size kept
-reading as ears, so the motion is a hull passing the window.
+The mascot is pixel art provided by the project author: Spock holding a
+tricorder. The viewscreen scene below is a separate bridge plate and is
+not the mascot.
 """
 
 import math
@@ -230,74 +231,92 @@ def paint(frame, error=False):
 
 
 def enterprise():
-    """Side profile. One nacelle, level with the saucer. Original pixels."""
-    # Bottom saucer row is the darker rim. The glow strip pulses.
-    base = (
-        "....DDD.....................",
-        ".SSSSSSSSS.......RNNNNNNNNNN",
-        "SSSSSSSSSSS......NNNNNNNNNNN",
-        ".sssssssss..........PP......",
-        "......KK............PP......",
-        ".......KK..........PP.......",
-        "........KK........PP........",
-        "........EHHHHHHHHHHHHH......",
-        ".......EHHHHHHHHHHHHHHH.....",
-        "........EHHHHHHHHHHHH.......",
-    )
-    glow = (
-        "....DDD.....................",
-        ".SSSSSSSSS.......RNNNNNNNNNN",
-        "SSSSSSSSSSS......RGGGGGGGGGN",
-        ".sssssssss..........PP......",
-        "......KK............PP......",
-        ".......KK..........PP.......",
-        "........KK........PP........",
-        "........EHHHHHHHHHHHHH......",
-        ".......EHHHHHHHHHHHHHHH.....",
-        "........EHHHHHHHHHHHH.......",
-    )
-    shimmer = (
-        "....DDD.....................",
-        ".SSSSSSSSS.......RNNNNNNNNNN",
-        "SSSSSSSSSSS......RNGGGGGGGGN",
-        ".sssssssss..........PP......",
-        "......KK............PP......",
-        ".......KK..........PP.......",
-        "........KK........PP........",
-        "........EHHHHHHHHHHHHH......",
-        ".......EHHHHHHHHHHHHHHH.....",
-        "........EHHHHHHHHHHHH.......",
-    )
-    pulse = (
-        "....DDD.....................",
-        ".SSSSSSSSS.......RRNNNNNNNNN",
-        "SSSSSSSSSSS......RGGGGGGGNNN",
-        ".sssssssss..........PP......",
-        "......KK............PP......",
-        ".......KK..........PP.......",
-        "........KK........PP........",
-        "........EHHHHHHHHHHHHH......",
-        ".......EHHHHHHHHHHHHHHH.....",
-        "........EHHHHHHHHHHHH.......",
-    )
-    failed = [row.replace("G", "R") for row in glow]
+    """Spock with a tricorder. Pixel art provided by the project author."""
+    width, height = 36, 34
+
+    def portrait(trace: str) -> list[str]:
+        grid = [["."] * width for _ in range(height)]
+
+        def put(x, y, color, force=False):
+            x, y = int(round(x)), int(round(y))
+            if 0 <= x < width and 0 <= y < height and (force or grid[y][x] == "."):
+                grid[y][x] = color
+
+        for y in range(2, 16):
+            for x in range(6, 22):
+                dx = (x - 13) / 8
+                dy = (y - 8) / 7
+                if dx * dx + dy * dy < 1.15:
+                    put(x, y, "k")
+        for x, y in ((5, 8), (5, 9), (4, 9), (22, 7), (23, 8), (23, 9)):
+            put(x, y, "s", force=True)
+        put(4, 8, "k")
+        put(24, 8, "k")
+        for y in range(6, 16):
+            for x in range(8, 18):
+                dx = (x - 13) / 5.2
+                dy = (y - 11) / 5.5
+                if dx * dx + dy * dy < 1:
+                    put(x, y, "s", force=True)
+        for y in range(8, 15):
+            put(15, y, "d", force=True)
+            put(16, y, "d", force=True)
+        put(11, 10, "e", force=True)
+        put(12, 10, "e", force=True)
+        put(14, 11, "e", force=True)
+        put(15, 11, "e", force=True)
+        put(11, 9, "k", force=True)
+        put(14, 10, "k", force=True)
+        for y in range(16, 19):
+            for x in range(12, 16):
+                put(x, y, "d", force=True)
+        for y in range(19, 32):
+            for x in range(6, 24):
+                if y > 28 and (x < 8 or x > 20):
+                    continue
+                put(x, y, "b", force=True)
+        for x, y in ((13, 23), (14, 23), (15, 23), (14, 22), (14, 24), (13, 24), (15, 24)):
+            put(x, y, "g", force=True)
+        for y in range(22, 28):
+            for x in range(20, 28):
+                put(x, y, "s" if y > 24 else "b", force=True)
+        for x in range(24, 28):
+            put(x, 25, "g", force=True)
+        for y in range(16, 30):
+            for x in range(27, 35):
+                put(x, y, "m", force=True)
+        for y in range(18, 26):
+            for x in range(29, 33):
+                put(x, y, "o", force=True)
+        for index, color in enumerate(trace):
+            if color != ".":
+                put(29 + index, 21, color, force=True)
+        put(28, 17, "k", force=True)
+        put(33, 17, "k", force=True)
+        return ["".join(row) for row in grid]
+
     palette = {
-        "D": "#F7FBFF",
-        "S": "#E6EDF3",
-        "s": "#8EA0B0",
-        "K": "#7D90A2",
-        "H": "#9BB0C2",
-        "E": "#C4844A",
-        "P": "#6E8194",
-        "R": "#E86830",
-        "N": "#C5D0DA",
-        "G": "#5EB6FF",
+        "k": "#16121C",
+        "s": "#E8B082",
+        "d": "#B07048",
+        "e": "#1E1614",
+        "b": "#3A6A9E",
+        "g": "#E6B44A",
+        "m": "#6E7480",
+        "o": "#E87820",
+        "y": "#F8D050",
+        "R": "#E06B6B",
     }
-    frames = [base, glow, shimmer, pulse]
+    frames = (
+        portrait("yyyy"),
+        portrait("yy.y"),
+        portrait("y.yy"),
+        portrait(".yyy"),
+    )
     for frame in frames:
-        if len(frame) != 10 or any(len(row) != 28 for row in frame):
-            raise SystemExit("enterprise frame is not 28 by 10")
-    return palette, frames, failed
+        if len(frame) != height or any(len(row) != width for row in frame):
+            raise SystemExit("spock frame is not 36 by 34")
+    return palette, [list(frame) for frame in frames], portrait("RRRR")
 
 
 def scene():
