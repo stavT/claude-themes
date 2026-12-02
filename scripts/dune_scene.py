@@ -1,8 +1,8 @@
 """Original sandworm for the Dune theme.
 
-A thick ringed body, as wide as the mouth, curves up out of a dune. The
-mouth is a tilted opening: a dark lip, pink flesh, and two rings of pale
-teeth around an uneven throat. Not a still from a film.
+A thick ringed body rises out of a dune. The head is three peeled-back lip
+petals around a dark throat of fine needle teeth, seen in three-quarter view.
+Not a still from a film.
 
 This is an unofficial fan tribute. It is not affiliated with or endorsed by
 the rights holders of Dune.
@@ -17,40 +17,39 @@ def _worm(lift: int, gust: int) -> list[str]:
     grid = [["."] * WIDTH for _ in range(HEIGHT)]
 
     def put(x: int, y: int, color: str, force: bool = False) -> None:
-        if 0 <= x < WIDTH and 0 <= y < HEIGHT and (force or grid[y][x] == "."):
-            grid[y][x] = color
+        ix, iy = int(x), int(y)
+        if 0 <= ix < WIDTH and 0 <= iy < HEIGHT and (force or grid[iy][ix] == "."):
+            grid[iy][ix] = color
 
-    mouth_x, mouth_y = 30.0, 14.0 - min(lift, 1)
-    # The opening is an ellipse, tilted so it reads as the end of the body.
-    tilt = -0.42
-    rx, ry = 11.0, 8.4
-    cosine, sine = math.cos(tilt), math.sin(tilt)
+    def draw_ribbon(points: list[tuple[float, float]], half: int, throat: tuple[float, float]) -> None:
+        for index in range(len(points) - 1):
+            x0, y0 = points[index]
+            x1, y1 = points[index + 1]
+            steps = int(max(abs(x1 - x0), abs(y1 - y0)) * 2) + 1
+            for step in range(steps + 1):
+                blend = step / steps
+                x = x0 + (x1 - x0) * blend
+                y = y0 + (y1 - y0) * blend
+                dx, dy = x1 - x0, y1 - y0
+                length = math.hypot(dx, dy) or 1.0
+                nx, ny = -dy / length, dx / length
+                # Positive offset faces away from the throat: the sunlit outer skin.
+                if nx * (throat[0] - x) + ny * (throat[1] - y) > 0:
+                    nx, ny = -nx, -ny
+                ring = "s" if (index + step // 2) % 4 < 2 else "d"
+                for offset in range(-half, half + 1):
+                    if offset >= half - 1:
+                        color = "h"
+                    elif offset >= 1:
+                        color = "m" if ring == "s" else "s"
+                    elif offset >= -1:
+                        color = ring
+                    else:
+                        color = "k"
+                    put(round(x + nx * offset), round(y + ny * offset), color, force=True)
 
-    def mouth_norm(x: int, y: int) -> tuple[float, float, float]:
-        dx, dy = x + 0.5 - mouth_x, y + 0.5 - mouth_y
-        # Inverse of the tilt, then compare with the ellipse radii.
-        lx = dx * cosine + dy * sine
-        ly = -dx * sine + dy * cosine
-        return math.hypot(lx / rx, ly / ry), math.atan2(ly, lx), lx
-
-    def point_on(angle: float, scale: float) -> tuple[float, float]:
-        ex = math.cos(angle) * rx * scale
-        ey = math.sin(angle) * ry * scale
-        return mouth_x + ex * cosine - ey * sine, mouth_y + ex * sine + ey * cosine
-
-    def stamp_tooth(angle: float, scale: float, color: str) -> None:
-        """Base is two pixels, the point is one pixel, three pixels inward."""
-        bx, by = point_on(angle, scale)
-        cx, cy = point_on(angle, 0.0)
-        span = math.hypot(cx - bx, cy - by) or 1.0
-        ux, uy = (cx - bx) / span, (cy - by) / span
-        px, py = -uy, ux
-        put(int(round(bx)), int(round(by)), color, force=True)
-        put(int(round(bx + px)), int(round(by + py)), color, force=True)
-        put(int(round(bx + ux * 1.5)), int(round(by + uy * 1.5)), color, force=True)
-        put(int(round(bx + ux * 2.8)), int(round(by + uy * 2.8)), color, force=True)
-
-    # Mouth diameter is about 22. The body stays about two thirds of that.
+    # The body is unchanged: a thick ringed curve up out of the dune.
+    mouth_x, mouth_y = 33.0, 13.0 - min(lift, 1)
     points = []
     for index in range(18):
         progress = index / 17
@@ -64,7 +63,8 @@ def _worm(lift: int, gust: int) -> list[str]:
             for x in range(int(px - radius) - 1, int(px + radius) + 2):
                 if (x - px) ** 2 + (y - py) ** 2 > radius * radius:
                     continue
-                if mouth_norm(x, y)[0] < 1.2:
+                # Leave the throat clear. The petals cover the end of this same curve.
+                if (x - mouth_x) ** 2 / 36 + (y - mouth_y) ** 2 / 30 < 1:
                     continue
                 side = (x - px) * 0.65 + (y - py)
                 if side < -2.4:
@@ -76,31 +76,52 @@ def _worm(lift: int, gust: int) -> list[str]:
                 else:
                     color = band
                 put(x, y, color, force=True)
+
+    throat = (mouth_x, mouth_y)
+    # Three petals, far ones first. The near petal is the large lower lip.
+    draw_ribbon([(26, mouth_y - 1), (30, mouth_y - 7), (37, mouth_y - 8), (42, mouth_y - 4)], 3, throat)
+    draw_ribbon([(24, mouth_y + 3), (20, mouth_y), (21, mouth_y - 5), (26, mouth_y - 6)], 3, throat)
+    draw_ribbon([(28, mouth_y + 4), (34, mouth_y + 8), (41, mouth_y + 8), (46, mouth_y + 3)], 4, throat)
+
+    # A triangular throat, not a round disc. Vertices sit between the petals.
+    verts = ((mouth_x - 1, mouth_y - 5), (mouth_x - 5, mouth_y + 4), (mouth_x + 6, mouth_y + 3))
+
+    def inside(x: float, y: float) -> bool:
+        def side(ax, ay, bx, by) -> float:
+            return (x - ax) * (by - ay) - (y - ay) * (bx - ax)
+
+        signs = (
+            side(*verts[0], *verts[1]),
+            side(*verts[1], *verts[2]),
+            side(*verts[2], *verts[0]),
+        )
+        return all(value <= 0.8 for value in signs) or all(value >= -0.8 for value in signs)
+
     for y in range(HEIGHT):
         for x in range(WIDTH):
-            scale, angle, across = mouth_norm(x, y)
-            if scale > 1.02:
-                continue
-            dx, dy = x + 0.5 - mouth_x, y + 0.5 - mouth_y
-            lx = dx * cosine + dy * sine
-            ly = -dx * sine + dy * cosine
-            # Offset blobs, so the opening is a lumpy hole rather than a pupil.
-            blobs = ((1.8, -0.6, 2.7), (-2.1, 0.5, 2.5), (0.4, 1.9, 2.1), (-0.3, -1.7, 1.6))
-            in_throat = any((lx - bx) ** 2 + (ly - by) ** 2 < radius * radius for bx, by, radius in blobs)
-            if scale > 0.78:
-                color = "p"
-            elif in_throat:
-                color = "o"
-            elif across < 0.2:
-                color = "F"
-            else:
-                color = "f"
-            put(x, y, color, force=True)
-    # Teeth go on last. Sixteen around the flesh, ten shorter ones in the hole.
-    for tooth in range(16):
-        stamp_tooth((tooth + 0.5) / 16 * math.tau - math.pi, 0.62, "T")
-    for tooth in range(10):
-        stamp_tooth((tooth + 0.5) / 10 * math.tau - math.pi + 0.2, 0.34, "t")
+            if inside(x + 0.5, y + 0.5):
+                put(x, y, "o", force=True)
+    centroid = (
+        (verts[0][0] + verts[1][0] + verts[2][0]) / 3,
+        (verts[0][1] + verts[1][1] + verts[2][1]) / 3,
+    )
+    for start, end in ((verts[0], verts[1]), (verts[1], verts[2]), (verts[2], verts[0])):
+        for tooth in range(1, 8):
+            blend = tooth / 8
+            x = start[0] + (end[0] - start[0]) * blend
+            y = start[1] + (end[1] - start[1]) * blend
+            dx, dy = centroid[0] - x, centroid[1] - y
+            length = math.hypot(dx, dy) or 1.0
+            ux, uy = dx / length, dy / length
+            put(round(x), round(y), "T", force=True)
+            put(round(x + ux * 1.7), round(y + uy * 1.7), "T", force=True)
+
+    # Sand pouring off the near petal, plus spray at the dune.
+    falls = ((36, mouth_y + 10), (40, mouth_y + 11), (44, mouth_y + 9), (33, mouth_y + 9), (22, mouth_y + 2))
+    for index, (x, y) in enumerate(falls):
+        shift = gust if index % 2 == 0 else 0
+        put(x + shift, y + shift, "n")
+        put(x + shift, y + 2, "h")
     spray = ((9, 32), (12, 33), (6, 34), (15, 31), (18, 33), (11, 30), (16, 35), (8, 36))
     for index, (x, y) in enumerate(spray):
         put(x + (gust if index % 2 == 0 else 0), y - (gust if index % 3 == 0 else 0), "n")
@@ -119,12 +140,8 @@ def worm():
         "s": "#C4843C",
         "m": "#E0A85C",
         "h": "#F2D09A",
-        "p": "#3A1014",
-        "f": "#C04858",
-        "F": "#F09088",
-        "t": "#FFE0C8",
-        "T": "#FFF8F2",
-        "o": "#14080C",
+        "T": "#FFF6E4",
+        "o": "#120C08",
         "n": "#E0B56A",
     }
     frames = (_worm(0, 0), _worm(1, 1), _worm(0, 2), _worm(1, 0))

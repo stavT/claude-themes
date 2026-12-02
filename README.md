@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/hero.gif" alt="Pixel panorama of the five themes: a starship in a starfield, the Great Wave, an X-wing over a moon, a sandworm in the dunes, and a quadcopter over fields. The title is claude-themes." width="800">
+  <img src="docs/banner.png" alt="claude-themes banner. A chunky orange pixel title sits beside five staggered cards: Spock, Great Wave, Rebel, Dune, and Drone." width="1280">
 </p>
 
 ### Give every Claude Code session its own world, so you always know which one you're in.

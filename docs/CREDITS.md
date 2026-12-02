@@ -22,7 +22,7 @@ Great Wave’s wallpaper is a public-domain impression of Hokusai’s print, kep
 - Credit: The Metropolitan Museum of Art, Open Access. H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929. Object 45434. `isPublicDomain` is true.
 - File: `pack/great-wave/assets/wallpaper.jpg`
 
-The pixel mascot is an original drawing of that crest: a hooked curl in several indigos, cream claws along the lip, a little spray, and a tiny Fuji. No existing sprite was licensed for reuse, so this one was drawn for the pack.
+The pixel mascot is an original drawing of that crest: a tall forward curl in navy and three blues, cream streaks, short foam claws on the lip, and a tiny white-capped Fuji on the water. No existing sprite was licensed for reuse, so this one was drawn for the pack.
 
 Rebel’s wallpaper is a public-domain NASA photograph of Saturn’s moon Mimas, graded dark so the text sits in the black sky and the crater stays on the right.
 
@@ -44,7 +44,7 @@ Dune’s wallpaper is a public-domain NASA photograph of linear dunes in the Nam
 - Use: NASA images are generally not copyrighted.
 - File: `pack/dune/assets/wallpaper.jpg`
 
-The pixel sandworm is an original drawing: a ringed body in an arc, a round mouth facing the viewer, crystal teeth, and sand at the base. It is not a still from a film. This is an unofficial fan tribute. It is not affiliated with or endorsed by the rights holders of Dune.
+The pixel sandworm is an original drawing: a ringed body in an arc, and a head of three peeled lip petals around a dark throat of fine needle teeth, with sand at the base. It is not a still from a film. This is an unofficial fan tribute. It is not affiliated with or endorsed by the rights holders of Dune.
 
 Drone’s wallpaper is a public-domain NASA EarthKAM photograph looking straight down at open desert and center-pivot fields, graded dark with a faint cyan reticle.
 
