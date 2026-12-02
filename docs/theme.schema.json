@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/stavT/claude-themes/blob/feat/cli-themes/docs/theme.schema.json",
+  "$id": "https://github.com/stavT/claude-themes/blob/main/docs/theme.schema.json",
   "title": "CLI theme",
   "description": "One subject across the whole theme. Before adding a theme, follow the checklist in docs/subject-checklist.md: wallpaper photo, mascot, palette, tagline, quotes, spinner verbs, footer activity phrases, and moods all come from the same world.",
   "type": "object",

@@ -16,13 +16,13 @@ if [ "${THEMES_SKIP_TOOL_INSTALL:-}" = "1" ]; then
   echo "Skipping tool install because THEMES_SKIP_TOOL_INSTALL=1"
 else
   if command -v uv >/dev/null 2>&1; then
-    uv tool install "git+https://github.com/stavT/claude-themes@feat/cli-themes"
+    uv tool install "git+https://github.com/stavT/claude-themes@main"
   elif command -v pipx >/dev/null 2>&1; then
-    pipx install "git+https://github.com/stavT/claude-themes@feat/cli-themes"
+    pipx install "git+https://github.com/stavT/claude-themes@main"
   else
     echo "Install uv or pipx, then re-run this script." >&2
     echo "  curl -LsSf https://astral.sh/uv/install.sh | sh" >&2
-    echo "  uv tool install git+https://github.com/stavT/claude-themes@feat/cli-themes" >&2
+    echo "  uv tool install git+https://github.com/stavT/claude-themes@main" >&2
     exit 1
   fi
 fi

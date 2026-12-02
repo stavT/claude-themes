@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/system643/claude-code-themes/main/docs/theme.schema.json",
+  "$schema": "https://github.com/stavT/claude-themes/blob/main/docs/theme.schema.json",
   "id": "rebel",
   "name": "Rebel",
   "tagline": "One pass over a pale moon",

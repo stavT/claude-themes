@@ -292,7 +292,7 @@ def document(spec: dict) -> dict:
         colors["cyan"],
     )
     return {
-        "$schema": "https://raw.githubusercontent.com/system643/claude-code-themes/main/docs/theme.schema.json",
+        "$schema": "https://github.com/stavT/claude-themes/blob/main/docs/theme.schema.json",
         "id": spec["id"],
         "name": spec["name"],
         "tagline": spec["tagline"],

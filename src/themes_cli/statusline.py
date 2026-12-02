@@ -329,7 +329,26 @@ def apply_project(active: dict, project: dict | None, home: Path) -> dict:
     ):
         if source:
             shown[key] = source
+    if theme.get("glyph"):
+        shown["glyph"] = theme["glyph"]
+    else:
+        shown.pop("glyph", None)
+    if theme.get("presentation") == "window":
+        shown["chrome"] = "window"
+        activities = status.get("activities")
+        if activities:
+            shown["activities"] = activities
+    else:
+        shown.pop("chrome", None)
+        shown.pop("activities", None)
     return shown
+
+
+def apply_launch(active: dict, home: Path) -> dict:
+    theme_id = os.environ.get("CLAUDE_THEME", "").strip()
+    if not theme_id:
+        return active
+    return apply_project(active, {"id": theme_id}, home)
 
 
 def apply_mood(active: dict, data: Path, now: float) -> dict:
@@ -368,7 +387,8 @@ def main() -> int:
                 branch = git_branch(directory)
     data = _data_dir(state)
     home = data.parent if data.name == ".themes" else data
-    shown = apply_project(active, project_theme(directory), home)
+    shown = apply_launch(active, home)
+    shown = apply_project(shown, project_theme(directory), home)
     if isinstance(payload, dict) and payload.get("session_id") and not shown.get("session"):
         shown["session"] = str(payload["session_id"])[-4:]
     if isinstance(payload, dict):

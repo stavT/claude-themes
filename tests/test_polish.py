@@ -5,7 +5,7 @@ from pathlib import Path
 from themes_cli.assets import SHADER_FOR, shader_source
 from themes_cli.install import install, uninstall
 from themes_cli.mood import apply_mood, is_check_command
-from themes_cli.statusline import apply_project, main, render_banner
+from themes_cli.statusline import apply_launch, apply_project, main, render_banner
 from themes_cli.switch import use_theme
 from themes_cli.theme import pack_dir
 from themes_cli.turn import message_for
@@ -56,6 +56,25 @@ def test_project_file_overrides_the_status_theme(tmp_path: Path):
     assert shown["session"] == "north-trail"
     assert shown["banner"] == "compact"
     assert shown["idle"] == "canopy quiet"
+    assert "chrome" not in shown
+
+
+def test_claude_theme_fills_in_when_the_project_file_is_absent(tmp_path: Path, monkeypatch):
+    home = tmp_path / "home"
+    theme = json.loads((pack_dir() / "spock" / "theme.json").read_text())
+    dest = home / ".ambiance" / "themes" / "spock"
+    dest.mkdir(parents=True)
+    (dest / "theme.json").write_text(json.dumps(theme))
+    monkeypatch.setenv("CLAUDE_THEME", "spock")
+    shown = apply_launch({"emoji": "🌿", "name": "Jungle", "idle": "canopy quiet"}, home)
+    assert shown["name"] == "Spock"
+    assert shown["chrome"] == "window"
+    jungle = json.loads((pack_dir() / "jungle" / "theme.json").read_text())
+    (home / ".ambiance" / "themes" / "jungle").mkdir(parents=True)
+    (home / ".ambiance" / "themes" / "jungle" / "theme.json").write_text(json.dumps(jungle))
+    kept = apply_project(shown, {"id": "jungle"}, home)
+    assert kept["name"] == "Jungle"
+    assert "chrome" not in kept
 
 
 def test_stop_hook_prints_a_line_and_does_not_loop(tmp_path: Path):

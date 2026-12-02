@@ -1,206 +1,157 @@
-# CLI themes
+<p align="center">
+  <img src="docs/banner.png" alt="CLI themes banner: the name, a one-line pitch, and the Spock window, which includes a Mars photograph, a small original ship, a three-line card, and a one-line footer." width="800">
+</p>
 
-### A nebula, a small ship, a science station.
+### Give every Claude Code session its own world, so you always know which one you're in.
 
-Spock is the theme in progress: a NASA photograph of Mars as the window, a small original ship beside a three-line card, and a one-line footer. The other five themes are the earlier set. They still install, and their art is unchanged.
+<p align="center">
+  <img src="docs/demo.gif" alt="A 29 second composite of the Spock window. The ship pulses, the card settles, and the footer line changes. It is not a recording of a live terminal." width="720">
+</p>
 
-## Spock
+## Why
 
-![Spock](docs/previews/spock-window.png)
+A terminal full of Claude sessions looks the same. The prompt, the footer, and the wallpaper do not say which project you opened.
 
-![Spock in a session](docs/demo.gif)
+A theme is one place. Spock is a science station: a NASA photograph of Mars, a small original ship, and short lines that stay on that bridge. The palette comes from that photograph. Text stays readable on the dark sky.
 
-![Mascot](docs/previews/spock-mascot.png)
+The picture above is drawn by the preview script. It is a composite, not a screen recording of Ghostty or Claude Code.
 
-The starfield behind text, and three frames of it moving: [still](docs/previews/spock-shader.png), [strip](docs/previews/spock-shader-strip.png).
+## Install
 
-```bash
-claude plugin marketplace add stavT/claude-themes
-claude plugin install theme@claude-themes
-```
-
-Then, in Claude Code, `/theme:set spock`.
-
-Terminal colors and the shader, if you want them too:
-
-```bash
-uv tool install git+https://github.com/stavT/claude-themes@feat/cli-themes
-```
-
-**[Quick start](#quick-start)** · **[Themes](#themes)** · **[Banner and moods](#banner-and-moods)** · **[Commands](#commands)**
-
-## Quick start
-
-Claude Code plugin, then the terminal CLI.
+In Claude Code:
 
 ```bash
 claude plugin marketplace add stavT/claude-themes
 claude plugin install theme@claude-themes
 ```
 
-In a Claude Code session the command is `/theme:set spock`. Claude Code namespaces plugin commands, and `/theme` is already the built-in theme picker, so this pack uses the plugin name `theme` and the command `set`. `themes install` also writes `~/.claude/commands/theme-set.md`, which runs as `/theme-set`.
+Then `/theme:set spock`.
 
-Terminal colors, the status line, and the shaders come from the Python CLI:
+In the terminal:
 
 ```bash
-uv tool install git+https://github.com/stavT/claude-themes@feat/cli-themes
+uv tool install git+https://github.com/stavT/claude-themes@main
 themes install
 themes use spock
 ```
 
-`pipx` is the same install:
-
-```bash
-pipx install git+https://github.com/stavT/claude-themes@feat/cli-themes
-```
-
-Or one readable script. It installs this repo with `uv` or `pipx`, then runs `themes install`. It does not register the marketplace. Read it first if you like: [scripts/install.sh](scripts/install.sh).
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/stavT/claude-themes/feat/cli-themes/scripts/install.sh | sh
-```
-
-Try a spare home before your own:
-
-```bash
-themes --home /tmp/themes-try install
-themes --home /tmp/themes-try use tardis
-themes --home /tmp/themes-try banner
-```
-
-`themes install` may print a third-party `claude plugin install` line when that other plugin is missing. Do not run it. This pack does not install it.
-
-## Themes
-
-The small picture is the first banner frame. The picture under it is the right side of the wallpaper. The full file is a 2560×1440 JPEG. The left side stays dark so terminal text can sit on it. The id under the name is what you pass to `themes use`.
-
-<table>
-<tr>
-<td align="center" width="16%">
-<img src="docs/previews/spock-banner.png" width="140" alt="Spock pixel banner"><br>
-<img src="docs/previews/spock-scene.jpg" width="140" alt="Spock wallpaper"><br>
-<b>🖖 Spock</b><br>
-<code>spock</code><br>
-Logic in a dark console<br>
-starfield
-</td>
-<td align="center" width="16%">
-<img src="docs/previews/tardis-banner.png" width="140" alt="TARDIS pixel banner"><br>
-<img src="docs/previews/tardis-scene.jpg" width="140" alt="TARDIS wallpaper"><br>
-<b>💙 TARDIS</b><br>
-<code>tardis</code><br>
-A blue box with the lamp on<br>
-glow
-</td>
-<td align="center" width="16%">
-<img src="docs/previews/rebel-banner.png" width="140" alt="Rebel pixel banner"><br>
-<img src="docs/previews/rebel-scene.jpg" width="140" alt="Rebel wallpaper"><br>
-<b>✨ Rebel</b><br>
-<code>rebel</code><br>
-One pass over a pale moon<br>
-rain
-</td>
-<td align="center" width="16%">
-<img src="docs/previews/dune-banner.png" width="140" alt="Dune pixel banner"><br>
-<img src="docs/previews/dune-scene.jpg" width="140" alt="Dune wallpaper"><br>
-<b>🏜️ Dune</b><br>
-<code>dune</code><br>
-A sealed suit on the ridge<br>
-sand
-</td>
-<td align="center" width="16%">
-<img src="docs/previews/monolith-banner.png" width="140" alt="Monolith pixel banner"><br>
-<img src="docs/previews/monolith-scene.jpg" width="140" alt="Monolith wallpaper"><br>
-<b>🔴 Monolith</b><br>
-<code>monolith</code><br>
-A black slab and one red eye<br>
-CRT
-</td>
-<td align="center" width="16%">
-<img src="docs/previews/jungle-banner.png" width="140" alt="Jungle pixel banner"><br>
-<img src="docs/previews/jungle-scene.jpg" width="140" alt="Jungle wallpaper"><br>
-<b>🌿 Jungle</b><br>
-<code>jungle</code><br>
-Fireflies under a dark canopy<br>
-fireflies
-</td>
-</tr>
-</table>
-
-A mock terminal for Spock, and a still of its starfield shader:
-
-<img src="docs/previews/terminal-spock.png" width="640" alt="Spock banner, status line, and spinner verb">
-
-<img src="docs/previews/spock-shader.png" width="640" alt="Spock starfield shader">
-
-## Banner and moods
-
-The status line prints the banner above its text row. Frames advance with the clock. `themes banner` switches the size:
-
-| Style | What you see |
-| --- | --- |
-| `full` | The whole picture, drawn with half-block rows |
-| `compact` | The middle of the picture |
-| `minimal` | No picture. The status row stays |
-
-`themes use` starts on `full` and, in a terminal, plays the banner for three loops, then holds the last frame. The status line does the same when it knows when the theme was selected. Claude Code reruns that line about once a second.
-
-A committed `.claude-theme.json` picks the theme for that project. Copy [docs/claude-theme.example.json](docs/claude-theme.example.json). `themes use jungle --project` writes one in the current directory. The status line prefers that file over the machine default. The label field is the session name in the footer.
-
-The footer row is the name, an optional mark, a session pill, a mood pill, then dimmer model, folder, branch, and context percent. Narrow windows drop that tail from the right. The mood pill is green for a passing check and amber for a failing one. Set `THEMES_NERD=1` for Nerd Font icons and a powerline separator. The plain line uses a middle dot for the dimmer fields. After a Bash test or build, a plugin hook sets the phrase for two minutes. The Stop hook adds one end-of-turn line such as `Considered for this turn`.
-
-`themes use` writes Claude Code `spinnerVerbs` in replace mode from the theme. Persona text stays in the JSON. `themes persona enable` is the only switch that turns it on, and `themes persona disable` turns it off.
-
-## Terminal
-
-Ghostty is the primary terminal. When `~/.config/ghostty/` already exists, `themes use` sets `theme`, `custom-shader`, and `background-image`, and leaves every other line alone. Shaders live in [shaders/](shaders/): starfield, glow, rain, sand, crt, fireflies.
-
-iTerm2 gets a dynamic profile when its support directory exists. The default profile is not changed. Terminal.app gets a `.terminal` palette under `~/.themes/terminals/terminal/`. On a Mac, open that file and import the settings.
-
-The first time a settings file or Ghostty config is edited, a copy is saved beside it as `<file>.themes-bak`. Every edit also writes `<file>.themes-bak.<timestamp>`. `themes uninstall` puts the first backup back and deletes the files this tool added.
-
-## Commands
-
-```text
-themes list                     emoji, id, name, tagline
-themes preview <id>             pixel frames and swatches, writes nothing
-themes install                  copy themes, shaders, status line, and /theme
-themes use <id>                 point Claude Code and the terminal at <id>
-themes use <id> --project       also write .claude-theme.json here
-themes banner [full|compact|minimal]
-themes persona status|enable|disable
-themes uninstall
-themes --home <dir> …           use <dir> instead of your home
-```
-
-From a checkout: `python3 -m themes_cli list`.
-
-Unknown id exits 1. Settings JSON that must be merged, and is not valid JSON, exits 2 before any write. A text color under 4.5:1 exits 1 before any write.
+`themes install` writes the status line and the theme files. It does not install any other plugin.
 
 ## What a theme changes
 
-| Claude Code | Cursor CLI | Terminal |
+| In Claude Code (plugin) | In the terminal (CLI) |
+| --- | --- |
+| Footer label: emoji, name, and where you are | 16-color palette, plus foreground, background, and cursor |
+| Status-line mood after a check passes or fails | Wallpaper on the terminal background |
+| Mascot and a three-line intro card | Ghostty shader, when Ghostty is installed |
+| Spinner verbs | Terminal profiles for Ghostty, iTerm2, and Terminal.app |
+| Moods on test pass and fail | A one-time backup, and `themes uninstall` to put it back |
+
+<p align="center">
+  <img src="docs/showcase.png" alt="Showcase of window previews. Spock is the window that meets the standard: Mars on the right, the ship and card above the input, and a one-line footer." width="720">
+</p>
+
+## Themes
+
+Spock is the theme that meets the standard. The other themes still install. They stay out of this table until their window, mascot, and silhouette match it.
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="docs/previews/spock-mascot.png" width="200" alt="Spock mascot, a small ship on a dark plate."><br>
+      <b>🖖 Spock</b><br>
+      <code>spock</code>
+    </td>
+  </tr>
+</table>
+
+## One theme per session, per project
+
+`/theme:set spock` and `themes use spock` save the theme. Later sessions use that saved theme.
+
+`themes use spock --project` also writes `.claude-theme.json` in the current directory. The status line walks up to twelve directories and uses the first file it finds.
+
+```json
+{
+  "id": "spock",
+  "banner": "full",
+  "label": "bridge"
+}
+```
+
+`id` picks the theme. `banner` is `full`, `compact`, or `minimal`. `label` is the short name in the footer. Without a label, the footer uses the last four characters of the Claude session id.
+
+`CLAUDE_THEME=spock` applies for one launch when the project file does not name a theme.
+
+The status line picks in this order:
+
+1. `.claude-theme.json` in the project, then its parents
+2. `CLAUDE_THEME`
+3. The theme saved by `themes use`
+
+## Styles
+
+| Style | What you see |
+| --- | --- |
+| `full` | The mascot and the three-line card, then the card leaves and the mascot stays |
+| `compact` | The mascot only |
+| `minimal` | No mascot |
+
+`themes banner full` saves the style on the active theme. A project file can set its own.
+
+## Settings
+
+| Option | Default | What it does |
 | --- | --- | --- |
-| `custom:<id>`, spinner verbs, `/theme` | The status line in `~/.cursor/cli-config.json` | Ghostty palette, shader, and wallpaper |
-| Pixel banner and mood phrase on the status line | Heading colors stay on Cursor's side | iTerm2 dynamic profile and a Terminal.app palette |
-| Optional persona, off until you enable it | | OSC colors when `themes use` runs in a terminal |
+| `themes use <id>` | | Saves the theme, the palette, and the spinner verbs |
+| `themes use <id> --project` | off | Also writes `.claude-theme.json` here |
+| `themes banner <style>` | `full` | `full`, `compact`, or `minimal` |
+| `CLAUDE_THEME` | unset | Theme for this launch, after the project file |
+| `themes persona enable` | off | Writes an output style. Leave it off unless you ask for it |
+| `themes --home <dir>` | your home | Installs into a spare directory |
+
+## Terminals
+
+| System | Colors and wallpaper | Animated effects |
+| --- | --- | --- |
+| Ghostty | Palette, wallpaper, and cover fit, when `~/.config/ghostty` exists | Custom shader |
+| iTerm2 | Dynamic profile and wallpaper, when iTerm2's support folder exists | |
+| Terminal.app | A `.terminal` file under `~/.themes/terminals/terminal` | |
+
+Ghostty is the one that runs on Linux as well as macOS. iTerm2 and Terminal.app are macOS.
+
+## Make your own
+
+A theme is one world. The photograph, the mascot, the palette, the tagline, the quotes, the spinner verbs, the footer, and the moods all come from that world. The list is [docs/subject-checklist.md](docs/subject-checklist.md). The fields are [docs/theme.schema.json](docs/theme.schema.json).
+
+`scripts/make_wallpaper.py` grades the photograph. It does not draw the mascot into the photo.
+
+The mascot is a small original pixel grid. Spock's ship is `scripts/spock_scene.py`. `scripts/build_pack.py` writes `theme.json`. `scripts/render_window.py` draws the 960×540 window, the 480×270 mascot plate, the one-color silhouette, and the demo GIF.
 
 ## FAQ
 
-**Does this install another project?**
+**Is it safe to uninstall?**
 
-No. The marketplace command above adds this repository. If `themes install` prints a different plugin command, leave it unrun.
+Yes. The first time a config file is changed, a `.themes-bak` copy is kept. `themes uninstall` puts those copies back and removes the files this pack wrote.
 
-**Does the persona reach the model?**
+**Does it change Claude's behavior?**
 
-Only after `themes persona enable`. The installer does not set it.
+It changes the theme name, the spinner verbs, and the status line. It does not change the model. Persona stays off until you run `themes persona enable`.
 
-**Where is the art?**
+**Why `/theme:set` and not `/theme`?**
 
-`pack/<id>/theme.json` is the theme. `pack/<id>/assets/wallpaper.jpg` is the wallpaper. `shaders/*.glsl` is the Ghostty background. The schema is [docs/theme.schema.json](docs/theme.schema.json).
+`/theme` is Claude Code's own picker. This plugin is named `theme` and the command is `set`, so the name is `/theme:set`. The user command file is `/theme-set`.
 
-## Credits
+**What about Windows and Linux?**
 
-Pictures, shaders, and lines in this pack are original, except the Spock wallpaper, which is a graded NASA photograph. See [docs/CREDITS.md](docs/CREDITS.md). No logos, film stills, or copied dialogue. New themes follow [docs/subject-checklist.md](docs/subject-checklist.md): the photograph, mascot, palette, tagline, quotes, spinner verbs, footer phrases, and moods come from one world.
+The plugin and the status line are Python. Ghostty profiles apply where Ghostty is installed. iTerm2 and Terminal.app are macOS. The pack is not tested on Windows.
 
-This is an unofficial fan tribute. It is not affiliated with or endorsed by Paramount or CBS. Star Trek and USS Enterprise are trademarks of Paramount and CBS. It is also not affiliated with the BBC, Lucasfilm, the Dune rights holders, or Anthropic. Claude and Claude Code are trademarks of Anthropic.
+## Contributing
+
+Match the subject checklist before a theme goes in the table above. Keep the photograph public domain, keep the mascot original, and keep text at 4.5:1 against the terminal background. Tests run with `pytest`.
+
+## Credits and license
+
+MIT. Photograph credits are in [docs/CREDITS.md](docs/CREDITS.md).
+
+This pack is unofficial. It is not affiliated with or endorsed by Paramount, CBS, the BBC, Lucasfilm, the Dune rights holders, or Anthropic. Star Trek and the USS Enterprise are trademarks of Paramount and CBS. Claude and Claude Code are trademarks of Anthropic.
