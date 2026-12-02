@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Spock's banner is a viewscreen, a nebula, and a ship crossing the glass.
+- The plugin command is `/theme:set`. The plugin name is `theme` and the command file is `set`, because `/theme` is Claude Code's built-in picker.
+
 ## 0.2.0
 
 - Claude Code marketplace `claude-themes` and plugin `themes`, with `/themes:theme` and a user-level `/theme` command installed by `themes install`.

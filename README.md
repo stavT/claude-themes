@@ -1,8 +1,8 @@
 # CLI themes
 
-### A bridge, a starfield, a salute.
+### A bridge window, a nebula, a ship.
 
-Spock is the finished theme in this pack: original pixel art of a bridge window, a starfield, and a raised two-finger salute, plus a palette, a wallpaper, a Ghostty shader, and a status line. The other five themes are the earlier set. They still install, and their art is unchanged.
+Spock is the theme in progress: a bridge viewscreen, a nebula, and a ship crossing the glass, plus a palette, a wallpaper, a Ghostty shader, and a status line. The other five themes are the earlier set. They still install, and their art is unchanged.
 
 ![Six themes](docs/hero.png)
 
@@ -16,10 +16,10 @@ Claude Code plugin, then the terminal CLI.
 
 ```bash
 claude plugin marketplace add stavT/claude-themes
-claude plugin install themes@claude-themes
+claude plugin install theme@claude-themes
 ```
 
-In a Claude Code session the plugin command is `/themes:theme jungle`. With no argument it lists the themes. `themes install` also writes `~/.claude/commands/theme.md`, which Claude Code runs as `/theme`.
+In a Claude Code session the command is `/theme:set spock`. Claude Code namespaces plugin commands, and `/theme` is already the built-in theme picker, so this pack uses the plugin name `theme` and the command `set`. `themes install` also writes `~/.claude/commands/theme-set.md`, which runs as `/theme-set`.
 
 Terminal colors, the status line, and the shaders come from the Python CLI:
 
@@ -128,7 +128,7 @@ The status line prints the banner above its text row. Frames advance with the cl
 
 A committed `.claude-theme.json` picks the theme for that project. Copy [docs/claude-theme.example.json](docs/claude-theme.example.json). `themes use jungle --project` writes one in the current directory. The status line prefers that file over the machine default. The label field is the session name in the footer.
 
-The footer row is emoji, name, an optional mark, session label, a mood mark, the idle phrase, model name, folder, branch, and context percent. Narrow windows drop the tail from the right. The pieces stay separated by a middle dot. Set `THEMES_POWERLINE=1` for a powerline separator. After a Bash test or build, a plugin hook sets the phrase to the theme's success or error line for two minutes. The color follows the theme green or red. The Stop hook adds one end-of-turn line such as `Considered for this turn`.
+The footer row is the name, an optional mark, a session pill, a mood pill, then dimmer model, folder, branch, and context percent. Narrow windows drop that tail from the right. The mood pill is green for a passing check and amber for a failing one. Set `THEMES_NERD=1` for Nerd Font icons and a powerline separator. The plain line uses a middle dot for the dimmer fields. After a Bash test or build, a plugin hook sets the phrase for two minutes. The Stop hook adds one end-of-turn line such as `Considered for this turn`.
 
 `themes use` writes Claude Code `spinnerVerbs` in replace mode from the theme. Persona text stays in the JSON. `themes persona enable` is the only switch that turns it on, and `themes persona disable` turns it off.
 

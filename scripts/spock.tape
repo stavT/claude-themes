@@ -1,9 +1,9 @@
 Output docs/demo.gif
 Set Shell "bash"
 Set FontFamily "DejaVu Sans Mono"
-Set FontSize 16
-Set Width 1100
-Set Height 780
+Set FontSize 14
+Set Width 1400
+Set Height 900
 Set Padding 16
 Set TypingSpeed 12ms
 Env HOME "/tmp/spock-vhs"
