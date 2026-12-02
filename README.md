@@ -1,8 +1,8 @@
 # CLI themes
 
-### Six rooms for a coding CLI. Same tool. Different light.
+### A bridge, a starfield, a salute.
 
-Spock, a blue box, a starfighter, a stillsuit, a black slab, and a night canopy. Each theme is a palette, a pixel banner, a wallpaper, a Ghostty shader, and a status line for Claude Code and Cursor CLI.
+Spock is the finished theme in this pack: original pixel art of a bridge window, a starfield, and a raised two-finger salute, plus a palette, a wallpaper, a Ghostty shader, and a status line. The other five themes are the earlier set. They still install, and their art is unchanged.
 
 ![Six themes](docs/hero.png)
 
@@ -108,9 +108,11 @@ fireflies
 </tr>
 </table>
 
-A status row with the Spock banner above it:
+A mock terminal for Spock, and a still of its starfield shader:
 
-<img src="docs/previews/terminal-spock.png" width="480" alt="Spock banner and status line">
+<img src="docs/previews/terminal-spock.png" width="640" alt="Spock banner, status line, and spinner verb">
+
+<img src="docs/previews/spock-shader.png" width="640" alt="Spock starfield shader">
 
 ## Banner and moods
 
@@ -118,15 +120,15 @@ The status line prints the banner above its text row. Frames advance with the cl
 
 | Style | What you see |
 | --- | --- |
-| `full` | All 12 pixel rows, drawn as six half-block lines |
+| `full` | The whole picture, drawn with half-block rows |
 | `compact` | The middle of the picture |
 | `minimal` | No picture. The status row stays |
 
-`themes use` starts on `full`. Claude Code reruns the status line about once a second, which is what moves the frames.
+`themes use` starts on `full` and, in a terminal, plays the banner for three loops, then holds the last frame. The status line does the same when it knows when the theme was selected. Claude Code reruns that line about once a second.
 
 A committed `.claude-theme.json` picks the theme for that project. Copy [docs/claude-theme.example.json](docs/claude-theme.example.json). `themes use jungle --project` writes one in the current directory. The status line prefers that file over the machine default. The label field is the session name in the footer.
 
-The footer row is emoji, name, session label, idle phrase, folder, branch, and context percent. After a Bash test or build, a plugin hook sets the phrase to the theme's success or error line for two minutes. The color follows the theme green or red. The Stop hook adds one end-of-turn line such as `Wandered for this turn`.
+The footer row is emoji, name, an optional mark, session label, a mood mark, the idle phrase, model name, folder, branch, and context percent. Narrow windows drop the tail from the right. The pieces stay separated by a middle dot. Set `THEMES_POWERLINE=1` for a powerline separator. After a Bash test or build, a plugin hook sets the phrase to the theme's success or error line for two minutes. The color follows the theme green or red. The Stop hook adds one end-of-turn line such as `Considered for this turn`.
 
 `themes use` writes Claude Code `spinnerVerbs` in replace mode from the theme. Persona text stays in the JSON. `themes persona enable` is the only switch that turns it on, and `themes persona disable` turns it off.
 
