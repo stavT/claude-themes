@@ -63,6 +63,15 @@ def _pill(text: str, foreground: str, background: str, nerd: bool) -> str:
     return _paint(LEFT_CAP, background) + inner + _paint(RIGHT_CAP, background)
 
 
+def _trim(text: str, width: int) -> str:
+    if visible_width(text) <= width:
+        return text
+    trimmed = text
+    while trimmed and visible_width(trimmed) + 1 > width:
+        trimmed = trimmed[:-1]
+    return trimmed.rstrip() + "…"
+
+
 def _window_line(active, columns):
     # The mark is the theme emoji (🖖 for Spock). Ghostty on macOS falls back to
     # Apple Color Emoji for it, and to a symbol face for ✻. No private-use icons.
@@ -81,11 +90,12 @@ def _window_line(active, columns):
             phrase = activities[int(time.time()) % len(activities)]
     left = f"{emoji} {name} · {phrase}".strip()
     right = f"{emoji} {name}".strip()
-    gap = 3
-    if columns:
-        gap = max(1, columns - visible_width(left) - visible_width(right))
+    width = 80 if not columns or columns > 80 else columns
     accent = active.get("accent") or color
-    return _paint(left, color) + (" " * gap) + _paint(right, accent)
+    if visible_width(left) + 1 + visible_width(right) <= width:
+        gap = width - visible_width(left) - visible_width(right)
+        return _paint(left, color) + (" " * gap) + _paint(right, accent)
+    return _paint(_trim(left, width), color)
 
 
 def render_line(active, directory, branch, percent, columns):
@@ -183,17 +193,13 @@ def _half_block(upper: tuple[int, int, int], lower: tuple[int, int, int]) -> str
     )
 
 
-def _cell(upper: tuple[int, int, int] | None, lower: tuple[int, int, int] | None) -> str:
-    """Half-block cell. A transparent half gets no background escape."""
-    if upper is None and lower is None:
-        return " "
-    if upper is not None and lower is not None:
-        return _half_block(upper, lower)
-    if upper is not None:
-        red, green, blue = upper
-        return f"\033[38;2;{red};{green};{blue}m▀\033[0m"
-    red, green, blue = lower
-    return f"\033[38;2;{red};{green};{blue}m▄\033[0m"
+def _cell(
+    upper: tuple[int, int, int] | None,
+    lower: tuple[int, int, int] | None,
+    background: tuple[int, int, int],
+) -> str:
+    """Half-block on the profile background, so another theme cannot show through."""
+    return _half_block(upper or background, lower or background)
 
 
 def _shrink_frames(frames: list, max_h: int = 12) -> list:
@@ -273,6 +279,7 @@ def render_banner(theme: dict, style: str, now: float | None = None, banner_at: 
             rows = rows[start : start + len(rows) // 2]
         elif len(rows) > 20:
             rows = rows[4:10]
+    background = _rgb((theme.get("terminal") or {}).get("background", "#0B1020"))
     lines = []
     for index in range(0, len(rows), 2):
         upper_row = rows[index]
@@ -282,7 +289,7 @@ def render_banner(theme: dict, style: str, now: float | None = None, banner_at: 
         for column in range(width):
             upper = _pixel(upper_row, column, palette)
             lower = _pixel(lower_row, column, palette)
-            chunks.append(_cell(upper, lower))
+            chunks.append(_cell(upper, lower, background))
         lines.append("".join(chunks))
     if style == "full" and theme.get("presentation") == "window":
         card = _intro_card(theme, frame_index)

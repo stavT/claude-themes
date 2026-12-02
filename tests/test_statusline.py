@@ -61,6 +61,18 @@ def test_rich_line_paints_a_mood_pill_and_a_nerd_fallback(monkeypatch):
     assert "\ue0b6" in nerd and "\ue0b4" in nerd
 
 
+def test_window_footer_fits_eighty_columns():
+    import re
+
+    shown = {**ACTIVE, "chrome": "window", "activities": ["at the science station"], "idle": "on the bridge"}
+    for columns in (40, 80, 200, None):
+        line = render_line(shown, "/work/themes", "main", 12, columns)
+        plain = re.sub(r"\033\[[0-9;]*m", "", line)
+        assert visible_width(plain) <= 80
+        assert "Spock" in plain
+        assert "\n" not in line
+
+
 def test_window_footer_is_a_plain_activity_line():
     shown = {**ACTIVE, "chrome": "window", "activities": ["on the bridge", "at the science station"], "idle": "on the bridge"}
     line = render_line(shown, "/work/themes", "main", 12, 80)

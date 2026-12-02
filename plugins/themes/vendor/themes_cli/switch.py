@@ -200,6 +200,10 @@ def use_theme(home: Path, pack: Path, theme_id: str, stdout, is_tty: bool) -> in
         print("iTerm2 support directory is absent; skipped the live iTerm2 file", file=sys.stderr)
     if is_tty:
         stdout.write(osc_payload(theme))
-    terminal_file = home / ".themes" / "terminals" / "terminal" / f"{theme.id}.terminal"
-    applied = apply_terminal_app(home, theme.name, terminal_file)
+    terminal_wallpaper = home / ".themes" / "wallpapers" / f"{theme.id}-terminal.jpg"
+    try:
+        applied = apply_terminal_app(home, theme, terminal_wallpaper)
+    except RuntimeError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
     return _report(stdout, home, theme.id, theme.name, applied)

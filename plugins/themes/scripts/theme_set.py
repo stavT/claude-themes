@@ -17,6 +17,8 @@ def main(argv: list[str] | None = None) -> int:
     if not args:
         return themes_main(prefix + ["list"])
     word = args[0]
+    if word == "restore":
+        return themes_main(prefix + ["restore"])
     if word in {"full", "compact", "minimal"}:
         return themes_main(prefix + ["banner", word])
     return themes_main(prefix + ["use", word])

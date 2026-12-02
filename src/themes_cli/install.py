@@ -21,7 +21,7 @@ from themes_cli.theme import failing_contrast, load_pack
 COMMAND_MARKER = "themes-cli-command"
 THEME_COMMAND = """---
 description: List themes or switch the active one
-argument-hint: "[id|full|compact|minimal]"
+argument-hint: "[id|full|compact|minimal|restore]"
 allowed-tools: Bash(python3 *)
 ---
 
@@ -33,6 +33,7 @@ Run exactly one command and show its output. Do not call a `themes` binary.
 
 - No arguments: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/theme_set.py"`
 - `full`, `compact`, or `minimal`: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/theme_set.py"` with that word
+- `restore`: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/theme_set.py" restore`
 - Any other argument: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/theme_set.py"` with that theme id
 
 The script installs the theme files if they are missing. Show the restart line it prints. Leave persona off unless the user asks for it. Do not add any marketplace other than stavT/claude-themes.
@@ -115,7 +116,11 @@ def _write_status(path: Path, doc, block: dict) -> None:
 
 
 def uninstall(home: Path) -> int:
-    restore_terminal_app(home)
+    try:
+        restore_terminal_app(home)
+    except (RuntimeError, OSError) as exc:
+        if "No saved" not in str(exc):
+            print(str(exc), file=sys.stderr)
     restored = []
     for path in (
         home / ".claude" / "settings.json",

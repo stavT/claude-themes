@@ -12,6 +12,7 @@ from themes_cli.persona import persona_disable, persona_enable, persona_status
 from themes_cli.preview import preview_text
 from themes_cli.statusline import installed_theme, render_banner
 from themes_cli.switch import use_theme
+from themes_cli.terminal_app import restore_terminal_app
 from themes_cli.theme import load_pack, pack_dir
 
 
@@ -87,6 +88,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("list")
     sub.add_parser("install")
     sub.add_parser("uninstall")
+    sub.add_parser("restore")
     use = sub.add_parser("use")
     use.add_argument("id")
     use.add_argument("--project", action="store_true")
@@ -109,6 +111,14 @@ def main(argv: list[str] | None = None) -> int:
         return install(args.home, pack)
     if args.command == "uninstall":
         return uninstall(args.home)
+    if args.command == "restore":
+        try:
+            name = restore_terminal_app(args.home)
+        except RuntimeError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        print(f"Restored Terminal.app default to {name}.")
+        return 0
     if args.command == "use":
         code = use_theme(args.home, pack, args.id, sys.stdout, sys.stdout.isatty())
         if code == 0 and sys.stdout.isatty():

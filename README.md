@@ -21,7 +21,7 @@ claude plugin install theme@claude-themes
 
 Quit and reopen Claude Code, then `/theme:set spock`. Restart once more to see colors and the status line. In Terminal.app, open a new window for the profile. Claude Code's built-in welcome mascot can't be replaced; the theme mascot shows in the status line. `custom:spock` is a real Claude Code theme: `~/.claude/themes/spock.json`.
 
-Already installed: `claude plugin marketplace update claude-themes`, then `claude plugin update theme@claude-themes`, then restart.
+Already installed: `claude plugin marketplace update claude-themes`, then `claude plugin update theme@claude-themes`, then restart. `/theme:set restore` puts Terminal.app back on the saved profile.
 
 ## Themes
 

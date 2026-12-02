@@ -6,6 +6,7 @@
 - Plugin 0.2.1 vendors the theme package so a cached plugin install can switch themes. Update with `claude plugin marketplace update claude-themes` and `claude plugin update theme@claude-themes`.
 - Plugin 0.2.2 draws a six-row status mascot with transparent pixels, and applies the Terminal.app profile on `themes use`.
 - Plugin 0.2.3 rewrites a stale `~/.themes/statusline` and the Claude theme files on `themes use`.
+- Plugin 0.2.4 writes the Terminal.app profile into Window Settings, paints the mascot on the profile background, and adds `themes restore`.
 - Removed TARDIS, Monolith, and Jungle. The pack is Spock, Great Wave, Rebel, Dune, and Drone.
 - Great Wave keeps the dim full-bleed print. The crest, the Rebel X-wing, and the Dune sandworm are larger original pixel drawings.
 - Rebel, Dune, and Drone use the same window: a full-bleed public-domain photograph, a feathered scrim, and a small mascot. Rebel crosses Mimas in an original X-wing, Dune crosses the Namib dunes on a sandworm, and Drone holds over NASA desert fields.

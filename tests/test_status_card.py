@@ -84,12 +84,15 @@ def test_statusline_card_is_short_and_skips_transparent_backgrounds(tmp_path: Pa
         for column in range(width):
             up = upper[column] if column < len(upper) else "."
             down = lower[column] if column < len(lower) else "."
-            char, _fg, bg = parsed[column]
+            char, fg, bg = parsed[column]
+            navy = (11, 16, 32)
             if down == ".":
-                assert bg is None
+                assert bg == navy
+            if up == ".":
+                assert fg == navy
             if up == "." and down == ".":
-                assert char == " "
-                assert bg is None
+                assert char == "▀"
+                assert fg == navy and bg == navy
 
 
 def test_use_rewrites_a_stale_statusline_and_theme_file(tmp_path: Path):
