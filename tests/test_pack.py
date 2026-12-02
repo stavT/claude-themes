@@ -3,11 +3,8 @@ from themes_cli.theme import failing_contrast, load_pack, pack_dir
 
 EXPECTED = {
     "spock": ("Spock", "🖖", "on the bridge", "stars"),
-    "tardis": ("TARDIS", "💙", "lamp lit", "glow"),
     "rebel": ("Rebel", "✨", "foils locked", "stars"),
     "dune": ("Dune", "🏜️", "suit sealed", "glow"),
-    "monolith": ("Monolith", "🔴", "eye open", "crt"),
-    "jungle": ("Jungle", "🌿", "canopy quiet", "fireflies"),
     "great-wave": ("Great Wave", "🌊", "on the water", "glow"),
 }
 
@@ -23,11 +20,8 @@ def test_pack_matches_spec_contract():
         assert theme.raw["terminal"]["effects"]["shader"] == shader
         assert theme.raw["quotes"][0] == {
             "spock": "The conclusion follows from the data.",
-            "tardis": "The lamp is on. The door is open.",
             "rebel": "The foils are locked.",
             "dune": "Keep an uneven step.",
-            "monolith": "The slab does not explain itself.",
-            "jungle": "The canopy keeps its own hours.",
             "great-wave": "The curl holds the boats.",
         }[theme_id]
         assert len(theme.raw["quotes"]) == 6
@@ -64,15 +58,9 @@ def test_animation_beats():
     assert spock_frames[1][2] != spock_frames[2][2]
     assert "R" in spock_frames[1][1]
     assert spock_frames[0] != spock_frames[3]
-    assert "yyyy" in themes["tardis"].raw["pixelArt"]["frames"][1][1]
-    assert "kkkk" in themes["tardis"].raw["pixelArt"]["frames"][0][1]
     assert themes["rebel"].raw["pixelArt"]["frames"][2][2].startswith("..ffff")
     assert themes["rebel"].raw["pixelArt"]["frames"][0][2] == "." * 20
     assert "wwww" in themes["dune"].raw["pixelArt"]["frames"][3][7]
-    assert "R" in themes["monolith"].raw["pixelArt"]["frames"][1][3]
-    assert "R" not in themes["monolith"].raw["pixelArt"]["frames"][0][3]
-    assert themes["jungle"].raw["pixelArt"]["frames"][0][6] != themes["jungle"].raw["pixelArt"]["frames"][1][6]
-    assert "f" in themes["jungle"].raw["pixelArt"]["frames"][1][6]
     wave_frames = themes["great-wave"].raw["pixelArt"]["frames"]
     assert wave_frames[0][13] == "B" * 24
     assert "c" in "".join(wave_frames[1])

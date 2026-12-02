@@ -43,19 +43,19 @@ def test_check_commands_and_mood_file(tmp_path: Path):
 
 def test_project_file_overrides_the_status_theme(tmp_path: Path):
     home = tmp_path / "home"
-    theme = json.loads((pack_dir() / "jungle" / "theme.json").read_text())
-    dest = home / ".ambiance" / "themes" / "jungle"
+    theme = json.loads((pack_dir() / "dune" / "theme.json").read_text())
+    dest = home / ".ambiance" / "themes" / "dune"
     dest.mkdir(parents=True)
     (dest / "theme.json").write_text(json.dumps(theme))
     shown = apply_project(
         {"emoji": "🖖", "name": "Spock", "idle": "logic is intact", "accent": "#111111", "secondary": "#222222"},
-        {"id": "jungle", "label": "north-trail", "banner": "compact"},
+        {"id": "dune", "label": "north-trail", "banner": "compact"},
         home,
     )
-    assert shown["name"] == "Jungle"
+    assert shown["name"] == "Dune"
     assert shown["session"] == "north-trail"
     assert shown["banner"] == "compact"
-    assert shown["idle"] == "canopy quiet"
+    assert shown["idle"] == "suit sealed"
     assert "chrome" not in shown
 
 
@@ -66,14 +66,14 @@ def test_claude_theme_fills_in_when_the_project_file_is_absent(tmp_path: Path, m
     dest.mkdir(parents=True)
     (dest / "theme.json").write_text(json.dumps(theme))
     monkeypatch.setenv("CLAUDE_THEME", "spock")
-    shown = apply_launch({"emoji": "🌿", "name": "Jungle", "idle": "canopy quiet"}, home)
+    shown = apply_launch({"emoji": "🏜️", "name": "Dune", "idle": "suit sealed"}, home)
     assert shown["name"] == "Spock"
     assert shown["chrome"] == "window"
-    jungle = json.loads((pack_dir() / "jungle" / "theme.json").read_text())
-    (home / ".ambiance" / "themes" / "jungle").mkdir(parents=True)
-    (home / ".ambiance" / "themes" / "jungle" / "theme.json").write_text(json.dumps(jungle))
-    kept = apply_project(shown, {"id": "jungle"}, home)
-    assert kept["name"] == "Jungle"
+    dune = json.loads((pack_dir() / "dune" / "theme.json").read_text())
+    (home / ".ambiance" / "themes" / "dune").mkdir(parents=True)
+    (home / ".ambiance" / "themes" / "dune" / "theme.json").write_text(json.dumps(dune))
+    kept = apply_project(shown, {"id": "dune"}, home)
+    assert kept["name"] == "Dune"
     assert "chrome" not in kept
 
 
@@ -81,8 +81,8 @@ def test_stop_hook_prints_a_line_and_does_not_loop(tmp_path: Path):
     home = tmp_path / "home"
     state = home / ".themes"
     state.mkdir(parents=True)
-    (state / "active.json").write_text(json.dumps({"emoji": "🌿", "name": "Jungle", "id": "jungle"}))
-    assert message_for({}, home).startswith("🌿")
+    (state / "active.json").write_text(json.dumps({"emoji": "🏜️", "name": "Dune", "id": "dune"}))
+    assert message_for({}, home).startswith("🏜️")
     assert message_for({"stop_hook_active": True}, home) is None
 
 
@@ -94,18 +94,18 @@ def test_use_installs_shader_backup_and_leaves_persona_off(tmp_path: Path):
     settings = home / ".claude" / "settings.json"
     settings.parent.mkdir(parents=True)
     settings.write_text(json.dumps({"keep": True}))
-    assert use_theme(home, pack_dir(), "jungle", io.StringIO(), False) == 0
+    assert use_theme(home, pack_dir(), "dune", io.StringIO(), False) == 0
     config = (ghostty / "config").read_text()
-    assert "theme = jungle" in config
+    assert "theme = dune" in config
     assert "custom-shader" in config
-    assert (home / ".themes" / "shaders" / "jungle.glsl").read_text().startswith("void mainImage")
+    assert (home / ".themes" / "shaders" / "dune.glsl").read_text().startswith("void mainImage")
     assert "background-image" in config
     saved = json.loads(settings.read_text())
     assert saved["keep"] is True
-    assert saved["spinnerVerbs"]["verbs"][0] == "Foraging"
+    assert saved["spinnerVerbs"]["verbs"][0] == "Sealing the suit"
     assert "outputStyle" not in saved
     assert list(settings.parent.glob("settings.json.themes-bak.*"))
-    assert (home / ".themes" / "terminals" / "terminal" / "jungle.terminal").is_file()
+    assert (home / ".themes" / "terminals" / "terminal" / "dune.terminal").is_file()
     active = json.loads((home / ".themes" / "active.json").read_text())
     assert active["banner"] == "full"
 

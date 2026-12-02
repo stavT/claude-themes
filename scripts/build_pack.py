@@ -111,22 +111,6 @@ SPOCK_ERR = rows(
 )
 
 
-def tardis(lamp: str) -> list[str]:
-    return rows(
-        "....................",
-        "........" + lamp * 4 + "........",
-        "......." + lamp * 4 + ".........",
-        "......bbbbbbbb......",
-        "......bwwwwwwb......",
-        "......bwwwwwwb......",
-        "......bbbbbbbb......",
-        "......bwwwwwwb......",
-        "......bwbbbwwb......",
-        "......bbbbbbbb......",
-        "......bbbkkbbb......",
-        "....................",
-    )
-
 
 REBEL_CLOSED = rows(
     "....................",
@@ -214,55 +198,6 @@ DUNE_ERR = rows(
 )
 
 
-def jungle(fly: str) -> list[str]:
-    return rows(
-        "..............lll...",
-        ".............lllll..",
-        "............lllllll.",
-        "...........llltlll..",
-        "..........llttttll..",
-        ".........llttttttl..",
-        "............tt" + fly + "tt..",
-        "............tttt....",
-        "...........tttttt...",
-        "..........mmmmmmm...",
-        "........mmmmmmmmmm..",
-        "......mmmmmmmmmmmm..",
-    )
-
-
-def jungle_error() -> list[str]:
-    return rows(
-        "..............rrr...",
-        ".............rrrrr..",
-        "............rrrrrrr.",
-        "...........rrrtlll..",
-        "..........llttttll..",
-        ".........llttttttl..",
-        "............tt..tt..",
-        "............tttt....",
-        "...........tttttt...",
-        "..........mmmmmmm...",
-        "........mmmmmmmmmm..",
-        "......mmmmmmmmmmmm..",
-    )
-
-
-def monolith(eye: str) -> list[str]:
-    return rows(
-        "............wwwwwwww",
-        "............wwwwwwww",
-        "............wwkkwwww",
-        "............ww" + eye + "wwwww",
-        "............wwkkwwww",
-        "............wwwwwwww",
-        "............wwwwwwww",
-        "............wwwwwwww",
-        "............wwwwwwww",
-        "............wwwwwwww",
-        "............wwwwwwww",
-        "............wwwwwwww",
-    )
 
 
 def _pixel_art(spec: dict) -> dict:
@@ -380,32 +315,6 @@ THEMES = [
         "err_frame": SPOCK_ERR,
     },
     {
-        "id": "tardis",
-        "name": "TARDIS",
-        "emoji": "💙",
-        "tagline": "A blue box with the lamp on",
-        "universe": "Doctor Who",
-        "description": "A blue police box on a dark street. The roof lamp blinks amber, and red when a check fails.",
-        "tags": ["doctor-who", "tardis"],
-        "shader": "glow",
-        "banner": ["  ______  ", " |[][][]| ", " |__||__| "],
-        "colors": {"bg": "#071018", "fg": "#E8EEF2", "accent": "#7EB6FF", "sec": "#E8A84A", "muted": "#8AA0B5", "red": "#E07A7A", "green": "#7DCEA0", "yellow": "#E8A84A", "blue": "#7EB6FF", "purple": "#C4B0E8", "cyan": "#8FD4E0"},
-        "quotes": ["The lamp is on. The door is open.", "Wrong corridor. Right century.", "Hold on. The coordinates just shifted.", "All of time, and we are in this file.", "The blue box hums when the tests pass.", "Step in. The room continues."],
-        "spinner": ["Spinning the lamp", "Checking the coordinates", "Opening the door", "Humming in the dark", "Landing softly"],
-        "duration": ["Travelled for {d}", "Landed in {d}"],
-        "idle": "lamp lit",
-        "working": "materialising",
-        "welcome": "TARDIS: the door is open.",
-        "persona": "You sound like a warm guide in a blue box, curious, with at most one image of a lamp, a door, or a corridor per reply. You do not claim to be the Doctor, and you do not quote a show.",
-        "err_status": "lamp red",
-        "err_quote": "Wrong landing. Read the error.",
-        "ok_status": "landed",
-        "ok_quote": "Solid ground. Tests passed.",
-        "palette": {"b": "#3D6FBF", "w": "#F4F7FB", "y": "#E8A84A", "k": "#0A1628", "r": "#E06B6B"},
-        "frames": [tardis("k"), tardis("y"), tardis("k"), tardis("y")],
-        "err_frame": tardis("r"),
-    },
-    {
         "id": "rebel",
         "name": "Rebel",
         "emoji": "✨",
@@ -456,58 +365,6 @@ THEMES = [
         "palette": {"s": "#D4A054", "d": "#8A5A2A", "u": "#8C9A7B", "v": "#1A1208", "w": "#F3E6C8"},
         "frames": [DUNE_1, DUNE_1, DUNE_1, DUNE_4],
         "err_frame": DUNE_ERR,
-    },
-    {
-        "id": "monolith",
-        "name": "Monolith",
-        "emoji": "🔴",
-        "tagline": "A black slab and one red eye",
-        "universe": "2001",
-        "description": "A black slab stands in a white room on the right. One red eye pulses.",
-        "tags": ["2001", "monolith"],
-        "shader": "crt",
-        "banner": ["  ______  ", " |  **  | ", " |______| "],
-        "colors": {"bg": "#0A0A0A", "fg": "#E8E8E8", "accent": "#FF4D4D", "sec": "#9A9A9A", "muted": "#8A8A8A", "red": "#FF4D4D", "green": "#7DCEA0", "yellow": "#E6C36A", "blue": "#8AB4D4", "purple": "#C0C0C0", "cyan": "#A8D0D0"},
-        "quotes": ["The slab does not explain itself.", "One red eye. It sees the build.", "The room is white. The left side is black.", "Wait. Then look again.", "The signal is a single point.", "Silence is also data."],
-        "spinner": ["Watching the slab", "Holding still", "Reading the signal", "Opening the eye", "Waiting in the white room"],
-        "duration": ["Watched for {d}", "Held for {d}"],
-        "idle": "eye open",
-        "working": "watching",
-        "welcome": "Monolith: the eye is open.",
-        "persona": "You speak in short, cold sentences, with at most one image of a black slab, a white room, or a red eye per reply. You do not name the film, and you do not quote it.",
-        "err_status": "eye wide",
-        "err_quote": "The signal broke.",
-        "ok_status": "steady",
-        "ok_quote": "The signal holds.",
-        "palette": {"w": "#E8E8E8", "k": "#0A0A0A", "r": "#FF4D4D", "R": "#FFB4B4"},
-        "frames": [monolith("r"), monolith("R"), monolith("r"), monolith("R")],
-        "err_frame": monolith("R"),
-    },
-    {
-        "id": "jungle",
-        "name": "Jungle",
-        "emoji": "🌿",
-        "tagline": "Fireflies under a dark canopy",
-        "universe": "Night jungle",
-        "description": "A dark canopy on the right, moss underfoot, and amber fireflies that change places.",
-        "tags": ["jungle", "forest", "night"],
-        "shader": "fireflies",
-        "banner": ["  /\\/\\    ", " |||||    ", "  \\__/    "],
-        "colors": {"bg": "#0C1410", "fg": "#E7F2E4", "accent": "#E6B15A", "sec": "#A3C48A", "muted": "#9BB0A0", "red": "#E07A6A", "green": "#8FCB8A", "yellow": "#E6C36A", "blue": "#7EAEA8", "purple": "#C4B0D4", "cyan": "#8FD0C0"},
-        "quotes": ["The canopy keeps its own hours.", "A firefly is a small lamp.", "Moss takes the long path.", "Step over the root.", "The amber light moves.", "Leave the trail where you found it."],
-        "spinner": ["Foraging", "Prowling", "Swinging", "Listening to the leaves", "Following the amber light"],
-        "duration": ["Wandered for {d}", "Settled in {d}"],
-        "idle": "canopy quiet",
-        "working": "moving through leaves",
-        "welcome": "Jungle: the fireflies are out.",
-        "persona": "You speak quietly, with at most one image of leaves, moss, or a firefly per reply. You do not claim to be an animal or a guide from a film, and you do not quote one.",
-        "err_status": "path lost",
-        "err_quote": "Stop. The marker failed.",
-        "ok_status": "trail clear",
-        "ok_quote": "The path holds.",
-        "palette": {"l": "#1E4A32", "t": "#6B4423", "m": "#3E5A40", "a": "#E6B15A", "f": "#F6E27A", "r": "#E07A6A"},
-        "frames": [jungle("a."), jungle(".f"), jungle("f."), jungle("a.")],
-        "err_frame": jungle_error(),
     },
     {
         "id": "great-wave",

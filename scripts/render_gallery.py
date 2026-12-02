@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "pack"
 OUT = ROOT / "docs" / "previews"
-IDS = ("spock", "tardis", "rebel", "dune", "monolith", "jungle")
+IDS = ("spock", "great-wave", "rebel", "dune")
 
 
 def load(theme_id: str) -> dict:

@@ -1,6 +1,6 @@
 # Subject checklist
 
-A theme is one world. The wallpaper photo, the mascot, the palette, the tagline, the quotes, the spinner verbs, the footer activity phrases, and the moods all come from that world. A jungle theme does not borrow a starship. A bridge theme does not borrow a forest.
+A theme is one world. The wallpaper photo, the mascot, the palette, the tagline, the quotes, the spinner verbs, the footer activity phrases, and the moods all come from that world. A sea theme does not borrow a starship. A bridge theme does not borrow a desert.
 
 Check every new theme against this list before it ships:
 

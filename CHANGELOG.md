@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Removed TARDIS, Monolith, and Jungle. The pack is Spock, Great Wave, Rebel, and Dune.
 - Spock's banner is a viewscreen, a nebula, and a ship crossing the glass.
 - The plugin command is `/theme:set`. The plugin name is `theme` and the command file is `set`, because `/theme` is Claude Code's built-in picker.
 

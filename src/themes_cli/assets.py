@@ -5,11 +5,8 @@ from themes_cli.theme import pack_dir
 
 SHADER_FOR = {
     "spock": "starfield",
-    "tardis": "glow",
     "rebel": "rain",
     "dune": "sand",
-    "monolith": "crt",
-    "jungle": "fireflies",
     "great-wave": "glow",
 }
 
