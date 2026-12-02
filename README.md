@@ -6,12 +6,11 @@ Spock is the theme in progress: a NASA nebula photograph as the window, a small 
 
 ## Spock
 
-![Spock](docs/hero.png)
+![Spock](docs/previews/spock-window.png)
 
-![Spock in the terminal](docs/demo.gif)
+![Spock in a session](docs/demo.gif)
 
-![Passing check](docs/previews/spock-mood-proud.png)
-![Failing check](docs/previews/spock-mood-angry.png)
+![Mascot](docs/previews/spock-mascot.png)
 
 The starfield behind text, and three frames of it moving: [still](docs/previews/spock-shader.png), [strip](docs/previews/spock-shader-strip.png).
 
