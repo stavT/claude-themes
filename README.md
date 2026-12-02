@@ -1,8 +1,8 @@
 # CLI themes
 
-### A bridge window, a nebula, a ship.
+### A nebula, a small ship, a science station.
 
-Spock is the theme in progress: a bridge viewscreen, a nebula, and a ship crossing the glass, plus a palette, a wallpaper, a Ghostty shader, and a status line. The other five themes are the earlier set. They still install, and their art is unchanged.
+Spock is the theme in progress: a NASA nebula photograph as the window, a small original ship beside a three-line card, and a one-line footer. The other five themes are the earlier set. They still install, and their art is unchanged.
 
 ## Spock
 
@@ -202,6 +202,6 @@ Only after `themes persona enable`. The installer does not set it.
 
 ## Credits
 
-Pictures, shaders, and lines in this pack are original. No logos, film stills, or copied dialogue.
+Pictures, shaders, and lines in this pack are original, except the Spock wallpaper, which is a graded NASA photograph. See [docs/CREDITS.md](docs/CREDITS.md). No logos, film stills, or copied dialogue. New themes follow [docs/subject-checklist.md](docs/subject-checklist.md): the photograph, mascot, palette, tagline, quotes, spinner verbs, footer phrases, and moods come from one world.
 
-This is an unofficial pack. It is not affiliated with Paramount, the BBC, Lucasfilm, the Dune rights holders, or Anthropic. Claude and Claude Code are trademarks of Anthropic.
+This is an unofficial fan tribute. It is not affiliated with or endorsed by Paramount or CBS. Star Trek and USS Enterprise are trademarks of Paramount and CBS. It is also not affiliated with the BBC, Lucasfilm, the Dune rights holders, or Anthropic. Claude and Claude Code are trademarks of Anthropic.
