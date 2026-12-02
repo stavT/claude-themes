@@ -19,6 +19,8 @@ SYMBOL_PATH = ROOT / "docs" / "fonts" / "NotoSansSymbols2-Asterisk.ttf"
 EMOJI_PATH = ROOT / "docs" / "fonts" / "NotoEmoji-Salute.ttf"
 ASTERISK = "\u273b"
 SALUTE = "\U0001f596"
+WAVE = "\U0001f30a"
+WAVE_PATH = ROOT / "docs" / "fonts" / "WaveMark.ttf"
 WALLPAPER = ROOT / "pack" / "spock" / "assets" / "wallpaper.jpg"
 THEME = json.loads((ROOT / "pack" / "spock" / "theme.json").read_text())
 WIDTH, HEIGHT = 960, 540
@@ -38,6 +40,8 @@ def font_path(char: str) -> Path:
         return SYMBOL_PATH
     if char == SALUTE:
         return EMOJI_PATH
+    if char == WAVE:
+        return WAVE_PATH
     return FONT_PATH
 
 
@@ -199,8 +203,9 @@ def theme_window(theme: dict, frames: list[list[str]], palette: dict[str, str], 
     if body:
         text(draw, (28, 140), body, state.get("body_color", fg), 16)
     frame = frames[state.get("frame", 1)]
-    scale = 4
-    mascot_y = 328
+    # Match the Enterprise's on-screen width (28 cells at scale 4).
+    scale = max(4, round(112 / len(frame[0])))
+    mascot_y = 368 - len(frame) * scale
     px = image.load()
     for y, row in enumerate(frame):
         for x, letter in enumerate(row):
@@ -228,7 +233,9 @@ def theme_window(theme: dict, frames: list[list[str]], palette: dict[str, str], 
     image.paste(mark, (28, 490), mark)
     text(draw, (50, 492), f"{theme['name']} · {phrase}", phrase_color, 15)
     right = theme["name"]
-    text(draw, (WIDTH - 28 - line_width(draw, right, 15), 492), right, accent, 15)
+    right_x = WIDTH - 28 - line_width(draw, right, 15)
+    image.paste(mark, (int(right_x - 22), 490), mark)
+    text(draw, (right_x, 492), right, accent, 15)
     hint = "? for shortcuts"
     text(draw, (WIDTH - 28 - line_width(draw, hint, 13), 516), hint, muted, 13)
     return image
@@ -236,7 +243,7 @@ def theme_window(theme: dict, frames: list[list[str]], palette: dict[str, str], 
 
 def _plate(frame: list[str], palette: dict[str, str], solid: tuple[int, int, int] | None = None) -> Image.Image:
     image = Image.new("RGB", (480, 270), (7, 20, 28))
-    scale = 8
+    scale = max(8, round(224 / len(frame[0])))
     width = len(frame[0]) * scale
     height = len(frame) * scale
     px = image.load()

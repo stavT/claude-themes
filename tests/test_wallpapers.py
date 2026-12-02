@@ -22,7 +22,7 @@ def _mean_channel(image: Image.Image) -> float:
 
 def test_wallpapers_are_dark_on_the_left():
     root = Path("pack")
-    for theme_id in ("tardis", "rebel", "dune", "monolith", "jungle", "great-wave"):
+    for theme_id in ("tardis", "rebel", "dune", "monolith", "jungle"):
         path = root / theme_id / "assets" / "wallpaper.jpg"
         assert path.is_file()
         assert path.stat().st_size < 1_000_000
@@ -50,3 +50,18 @@ def test_spock_wallpaper_is_a_graded_photo():
     average = tuple(int(sum(pixel[channel] for pixel in sky_pixels) / count) for channel in range(3))
     sky_hex = "#{:02X}{:02X}{:02X}".format(*average)
     assert contrast("#D6E4F0", sky_hex) >= 4.5
+
+
+def test_great_wave_wallpaper_is_a_full_bleed_print():
+    from themes_cli.color import contrast
+
+    path = Path("pack/great-wave/assets/wallpaper.jpg")
+    assert path.stat().st_size < 1_000_000
+    image = Image.open(path).convert("RGB")
+    assert image.size == (2560, 1440)
+    sky = image.crop((40, 80, 700, 360))
+    pixels = list(sky.getdata())
+    average = tuple(int(sum(pixel[channel] for pixel in pixels) / len(pixels)) for channel in range(3))
+    sky_hex = "#{:02X}{:02X}{:02X}".format(*average)
+    assert contrast("#F3E6D0", sky_hex) >= 4.5
+    assert len(set(pixels[::20])) > 40
