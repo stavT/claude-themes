@@ -4,6 +4,7 @@ import time
 from pathlib import Path
 
 from themes_cli.assets import install_shader, install_wallpaper
+from themes_cli.install import install
 from themes_cli.files import (
     ConfigError,
     atomic_write,
@@ -15,6 +16,34 @@ from themes_cli.files import (
 )
 from themes_cli.terminal_theme import ghostty_body, iterm_profile, osc_payload, terminal_app_plist, with_wallpaper
 from themes_cli.theme import failing_contrast, load_pack
+
+
+def _artifacts_ready(home: Path, theme_id: str) -> bool:
+    return (
+        (home / ".claude" / "themes" / f"{theme_id}.json").is_file()
+        and (home / ".themes" / "statusline").is_file()
+        and (home / ".claude" / "commands" / "theme-set.md").is_file()
+    )
+
+
+def _report(stdout, home: Path, theme_id: str) -> int:
+    theme_path = home / ".claude" / "themes" / f"{theme_id}.json"
+    if not theme_path.is_file():
+        print(f"theme file is missing: {theme_path}", file=sys.stderr)
+        return 1
+    settings = home / ".claude" / "settings.json"
+    status = home / ".themes" / "statusline"
+    terminal = home / ".themes" / "terminals" / "terminal" / f"{theme_id}.terminal"
+    stdout.write(f"Theme switched to {theme_id}.\n")
+    stdout.write(f"Wrote {theme_path} and set \"theme\" to custom:{theme_id} in {settings}.\n")
+    if status.is_file():
+        stdout.write(f"Status line: {status}.\n")
+    stdout.write("Restart Claude Code to see colors/status line.\n")
+    stdout.write(
+        "terminal wallpaper: run `open "
+        f"{terminal}` for Terminal.app, or Ghostty config was updated.\n"
+    )
+    return 0
 
 
 def use_theme(home: Path, pack: Path, theme_id: str, stdout, is_tty: bool) -> int:
@@ -29,6 +58,10 @@ def use_theme(home: Path, pack: Path, theme_id: str, stdout, is_tty: bool) -> in
         for name, color, background, ratio in failures:
             print(f"{theme.id} {name} {color} on {background} contrast {ratio:.2f}", file=sys.stderr)
         return 1
+    if not _artifacts_ready(home, theme.id):
+        code = install(home, pack)
+        if code != 0:
+            return code
     ambiance_config = home / ".ambiance" / "config.json"
     claude_settings = home / ".claude" / "settings.json"
     try:
@@ -138,4 +171,4 @@ def use_theme(home: Path, pack: Path, theme_id: str, stdout, is_tty: bool) -> in
         print("iTerm2 support directory is absent; skipped the live iTerm2 file", file=sys.stderr)
     if is_tty:
         stdout.write(osc_payload(theme))
-    return 0
+    return _report(stdout, home, theme.id)

@@ -21,20 +21,20 @@ COMMAND_MARKER = "themes-cli-command"
 THEME_COMMAND = """---
 description: List themes or switch the active one
 argument-hint: "[id|full|compact|minimal]"
-allowed-tools: Bash(themes *)
+allowed-tools: Bash(python3 *)
 ---
 
 <!-- themes-cli-command -->
 
-The user wants the active CLI theme changed. Arguments: $ARGUMENTS
+The user wants the active theme changed. Arguments: $ARGUMENTS
 
-Run exactly one command and show its output:
+Run exactly one command and show its output. Do not call a `themes` binary.
 
-- No arguments: `themes list`
-- `full`, `compact`, or `minimal`: `themes banner` with that word
-- Any other argument: `themes use` with that id
+- No arguments: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/theme_set.py"`
+- `full`, `compact`, or `minimal`: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/theme_set.py"` with that word
+- Any other argument: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/theme_set.py"` with that theme id
 
-Leave persona off unless the user asks for it. Do not add any marketplace other than stavT/claude-themes.
+The script installs the theme files if they are missing. Show the restart line it prints. Leave persona off unless the user asks for it. Do not add any marketplace other than stavT/claude-themes.
 """
 
 

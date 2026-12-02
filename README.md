@@ -12,24 +12,12 @@
 
 ## Install
 
-In Claude Code:
-
 ```bash
 claude plugin marketplace add stavT/claude-themes
 claude plugin install theme@claude-themes
 ```
 
-Then `/theme:set spock`.
-
-In the terminal:
-
-```bash
-uv tool install git+https://github.com/stavT/claude-themes@main
-themes install
-themes use spock
-```
-
-`themes install` writes the status line and the theme files. It does not install any other plugin.
+Quit and reopen Claude Code, then `/theme:set spock`. Restart once more to see colors and the status line. Claude Code's built-in welcome mascot can't be replaced; the theme mascot shows in the status line and banner.
 
 ## Themes
 
