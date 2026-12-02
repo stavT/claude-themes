@@ -14,7 +14,7 @@ The pixel mascot is an original drawing of a saucer, a neck, a secondary hull, a
 
 This is an unofficial fan tribute. It is not affiliated with or endorsed by Paramount or CBS. Star Trek and USS Enterprise are trademarks of Paramount and CBS.
 
-Great Wave’s wallpaper is a public-domain impression of Hokusai’s print, kept in its original orientation: the curl sits on the left under the text scrim, and the right of the frame keeps the Prussian indigo and the cream foam. Fuji stays in the frame. The curl mascot is not in the photograph.
+Great Wave’s wallpaper is a public-domain impression of Hokusai’s print, kept in its original orientation: the curl sits on the left under the text scrim, and Fuji stays in the frame. The paper is graded toward a dim warm grey-navy and the foam toward muted cream. The curl mascot is not in the photograph.
 
 - Title: Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave
 - Artist: Katsushika Hokusai, ca. 1830–32
@@ -22,7 +22,7 @@ Great Wave’s wallpaper is a public-domain impression of Hokusai’s print, kep
 - Credit: The Metropolitan Museum of Art, Open Access. H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929. Object 45434. `isPublicDomain` is true.
 - File: `pack/great-wave/assets/wallpaper.jpg`
 
-The pixel mascot is the crest of that print, cleaned to three flat colors: navy, Prussian blue, and cream. The interior of the curl is empty. It is not a separate drawing.
+The pixel mascot is an original drawing of that crest: a hooked curl in several indigos, cream claws along the lip, a little spray, and a tiny Fuji. No existing sprite was licensed for reuse, so this one was drawn for the pack.
 
 Rebel’s wallpaper is a public-domain NASA photograph of Saturn’s moon Mimas, graded dark so the text sits in the black sky and the crater stays on the right.
 
@@ -33,7 +33,7 @@ Rebel’s wallpaper is a public-domain NASA photograph of Saturn’s moon Mimas,
 - Use: NASA images are generally not copyrighted.
 - File: `pack/rebel/assets/wallpaper.jpg`
 
-The pixel starfighter is an original drawing. It is not a still from a film. This is an unofficial fan tribute. It is not affiliated with or endorsed by Lucasfilm or Disney. Star Wars is a trademark of Lucasfilm and Disney.
+The pixel starfighter is an original X-wing drawn for this pack: S-foils open, four engine nacelles, a long nose, an astromech dome, and red stripes. It is not traced from a film still or a game sprite. No CC0 X-wing sprite was available to adapt. This is an unofficial fan tribute. It is not affiliated with or endorsed by Lucasfilm or Disney. Star Wars is a trademark of Lucasfilm and Disney.
 
 Dune’s wallpaper is a public-domain NASA photograph of linear dunes in the Namib Desert.
 
@@ -44,7 +44,7 @@ Dune’s wallpaper is a public-domain NASA photograph of linear dunes in the Nam
 - Use: NASA images are generally not copyrighted.
 - File: `pack/dune/assets/wallpaper.jpg`
 
-The pixel sandworm is an original drawing. It is not a still from a film. This is an unofficial fan tribute. It is not affiliated with or endorsed by the rights holders of Dune.
+The pixel sandworm is an original drawing: a ringed body in an arc, a round mouth facing the viewer, crystal teeth, and sand at the base. It is not a still from a film. This is an unofficial fan tribute. It is not affiliated with or endorsed by the rights holders of Dune.
 
 Drone’s wallpaper is a public-domain NASA EarthKAM photograph looking straight down at open desert and center-pivot fields, graded dark with a faint cyan reticle.
 

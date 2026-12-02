@@ -66,9 +66,9 @@ def test_great_wave_wallpaper_is_a_full_bleed_print():
         (28, 74, 154, 16, "#8AA0AE"),
         (28, 104, 164, 18, "#F3E6D0"),
         (28, 140, 195, 18, "#7EB4D6"),
-        (158, 306, 280, 18, "#7EB4D6"),
-        (158, 324, 260, 16, "#F3E6D0"),
-        (158, 342, 240, 16, "#8AA0AE"),
+        (142, 298, 280, 18, "#7EB4D6"),
+        (142, 316, 260, 16, "#F3E6D0"),
+        (142, 334, 240, 16, "#8AA0AE"),
         (28, 408, 164, 18, "#F3E6D0"),
         (50, 488, 226, 18, "#7EB4D6"),
         (842, 488, 90, 18, "#7EB4D6"),
@@ -89,15 +89,15 @@ def test_window_themes_clear_text_on_their_worst_pixel():
 
     # Card origins follow render_window: scale from a 112px mascot, bottom at y=368.
     specs = {
-        "rebel": (28, 16, "#E07A3D", "#A89880", "#F0E6D2"),
-        "dune": (28, 16, "#D4A054", "#B7A48A", "#F3E6C8"),
+        "rebel": (48, 40, "#E07A3D", "#A89880", "#F0E6D2"),
+        "dune": (48, 40, "#D4A054", "#B7A48A", "#F3E6C8"),
         "drone": (22, 22, "#5ED0D8", "#8AA8B0", "#E6F4F6"),
     }
     scale = 2560 / 960
     for theme_id, (width, height, accent, muted, fg) in specs.items():
         image = Image.open(Path("pack") / theme_id / "assets" / "wallpaper.jpg").convert("RGB")
         pixels = image.load()
-        cell = max(4, round(112 / width))
+        cell = max(2, round(104 / width))
         card_x = 28 + width * cell
         card_y = 368 - height * cell
         bands = (

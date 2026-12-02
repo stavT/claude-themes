@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.png" alt="CLI themes banner: the name, a one-line pitch, and the Spock window, which includes a Mars photograph, a small original ship, a three-line card, and a one-line footer." width="800">
+  <img src="docs/hero.gif" alt="Pixel panorama of the five themes: a starship in a starfield, the Great Wave, an X-wing over a moon, a sandworm in the dunes, and a quadcopter over fields. The title is claude-themes." width="800">
 </p>
 
 ### Give every Claude Code session its own world, so you always know which one you're in.

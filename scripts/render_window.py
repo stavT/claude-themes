@@ -208,8 +208,8 @@ def theme_window(theme: dict, frames: list[list[str]], palette: dict[str, str], 
     if body:
         text(draw, (28, 140), body, state.get("body_color", fg), 16)
     frame = frames[state.get("frame", 1)]
-    # Match the Enterprise's on-screen width (28 cells at scale 4).
-    scale = max(4, round(112 / len(frame[0])))
+    # About 100px on screen. A 48px grid lands on scale 2; the 22px drone stays at 5.
+    scale = max(2, round(104 / len(frame[0])))
     mascot_y = 368 - len(frame) * scale
     px = image.load()
     for y, row in enumerate(frame):
@@ -248,9 +248,11 @@ def theme_window(theme: dict, frames: list[list[str]], palette: dict[str, str], 
 
 def _plate(frame: list[str], palette: dict[str, str], solid: tuple[int, int, int] | None = None) -> Image.Image:
     image = Image.new("RGB", (480, 270), (7, 20, 28))
-    scale = max(8, round(224 / len(frame[0])))
-    width = len(frame[0]) * scale
-    height = len(frame) * scale
+    width_cells = len(frame[0])
+    height_cells = len(frame)
+    scale = max(2, min((480 - 16) // width_cells, (270 - 16) // height_cells))
+    width = width_cells * scale
+    height = height_cells * scale
     px = image.load()
     origin = ((480 - width) // 2, (270 - height) // 2)
     for y, row in enumerate(frame):
