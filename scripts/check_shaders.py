@@ -8,6 +8,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from themes_cli.assets import SHADER_FOR
 HARNESS = """#version 330 core
 uniform vec3 iResolution;
 uniform float iTime;
@@ -23,8 +25,10 @@ def main() -> int:
     compile_requested = "--compile" in sys.argv
     compiler = shutil.which("glslangValidator")
     shaders = sorted((ROOT / "shaders").glob("*.glsl"))
-    if len(shaders) < 6:
-        print("expected at least six shaders", file=sys.stderr)
+    expected = {f"{name}.glsl" for name in SHADER_FOR.values()}
+    found = {path.name for path in shaders}
+    if found != expected:
+        print(f"shaders {sorted(found)} do not match {sorted(expected)}", file=sys.stderr)
         return 1
     for path in shaders:
         text = path.read_text()
