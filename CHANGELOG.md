@@ -6,6 +6,7 @@
 - Great Wave keeps the dim full-bleed print. The crest, the Rebel X-wing, and the Dune sandworm are larger original pixel drawings.
 - Rebel, Dune, and Drone use the same window: a full-bleed public-domain photograph, a feathered scrim, and a small mascot. Rebel crosses Mimas in an original X-wing, Dune crosses the Namib dunes on a sandworm, and Drone holds over NASA desert fields.
 - The README header is `docs/banner.png` (with `docs/banner-1280.png`): a night banner, a chunky orange pixel title, and five staggered theme cards.
+- The Themes section shows the full window for Spock, Great Wave, Rebel, Dune, and Drone. `docs/showcase.png` is the five windows in one grid.
 - The Great Wave crest is a tall forward curl with short foam claws and a tiny Fuji on the water. The sandworm keeps its thick body; the head is three peeled lip petals around a throat of needle teeth.
 - Spock's banner is a viewscreen, a nebula, and a ship crossing the glass.
 - The plugin command is `/theme:set`. The plugin name is `theme` and the command file is `set`, because `/theme` is Claude Code's built-in picker.

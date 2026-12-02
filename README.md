@@ -5,6 +5,10 @@
 ### Give every Claude Code session its own world, so you always know which one you're in.
 
 <p align="center">
+  <img src="docs/showcase.png" alt="Five theme windows. Top row: Spock, Great Wave, and Rebel. Bottom row: Dune and Drone. Each window is a full-bleed photograph, a mascot, and a footer." width="1280">
+</p>
+
+<p align="center">
   <img src="docs/demo.gif" alt="A 29 second composite of the Spock window. The ship pulses, the card settles, and the footer line changes. It is not a recording of a live terminal." width="720">
 </p>
 
@@ -47,45 +51,79 @@ themes use spock
 | Spinner verbs | Terminal profiles for Ghostty, iTerm2, and Terminal.app |
 | Moods on test pass and fail | A one-time backup, and `themes uninstall` to put it back |
 
-<p align="center">
-  <img src="docs/showcase.png" alt="Showcase of window previews. Spock is the window that meets the standard: Mars on the right, the ship and card above the input, and a one-line footer." width="720">
-</p>
-
 ## Themes
 
-Spock set the standard: a full-bleed photograph, a small mascot, and text that clears 4.5:1. A theme joins this table when its window matches that.
+Each theme is the same window: a full-bleed photograph, a mascot, and text that clears 4.5:1. The pictures are composites from the preview script, not recordings of a live terminal.
 
-<table>
-  <tr>
-    <td align="center">
-      <img src="docs/previews/spock-mascot.png" width="200" alt="Spock mascot, a small ship on a dark plate."><br>
-      <b>🖖 Spock</b><br>
-      <code>spock</code>
-    </td>
-    <td align="center">
-      <img src="docs/previews/great-wave-mascot.png" width="200" alt="Great Wave mascot, a pixel crest from the print."><br>
-      <b>🌊 Great Wave</b><br>
-      <code>great-wave</code>
-    </td>
-    <td align="center">
-      <img src="docs/previews/rebel-mascot.png" width="200" alt="Rebel mascot, a small starfighter."><br>
-      <b>✨ Rebel</b><br>
-      <code>rebel</code>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="docs/previews/dune-mascot.png" width="200" alt="Dune mascot, a sandworm."><br>
-      <b>🏜️ Dune</b><br>
-      <code>dune</code>
-    </td>
-    <td align="center">
-      <img src="docs/previews/drone-mascot.png" width="200" alt="Drone mascot, a quadcopter seen from above."><br>
-      <b>🚁 Drone</b><br>
-      <code>drone</code>
-    </td>
-  </tr>
-</table>
+### 🖖 Spock
+
+A science station over Mars, with a small ship beside the card.
+
+<img src="docs/previews/spock-window.png" alt="Spock window. Mars fills the right side, the ship and card sit above the input, and the footer reads Spock." width="960">
+
+<img src="docs/previews/spock-mascot.png" alt="Spock mascot, a small ship." width="180">
+
+`Considering the variables` · `Discarding the unlikely` · `Checking the premise` · `Sweeping the scanner` · `Running the calculation`
+
+```
+/theme:set spock
+```
+
+### 🌊 Great Wave
+
+Under the curl of the print, with a crest beside the card.
+
+<img src="docs/previews/great-wave-window.png" alt="Great Wave window. The print fills the frame, the crest sits beside the card, and the footer reads Great Wave." width="960">
+
+<img src="docs/previews/great-wave-mascot.png" alt="Great Wave mascot, a pixel crest." width="180">
+
+`Reading the swell` · `Holding the oar` · `Watching the curl` · `Counting the boats` · `Waiting on the tide`
+
+```
+/theme:set great-wave
+```
+
+### ✨ Rebel
+
+One pass over a pale moon in an original starfighter.
+
+<img src="docs/previews/rebel-window.png" alt="Rebel window. Mimas fills the right side, an X-wing sits beside the card, and the footer reads Rebel." width="960">
+
+<img src="docs/previews/rebel-mascot.png" alt="Rebel mascot, an X-wing." width="180">
+
+`Locking the foils` · `Dropping toward the moon` · `Reading the scope` · `Holding the approach` · `Checking the hull`
+
+```
+/theme:set rebel
+```
+
+### 🏜️ Dune
+
+A sandworm crossing the Namib dunes.
+
+<img src="docs/previews/dune-window.png" alt="Dune window. The Namib dunes fill the frame, a sandworm sits beside the card, and the footer reads Dune." width="960">
+
+<img src="docs/previews/dune-mascot.png" alt="Dune mascot, a sandworm." width="180">
+
+`Sealing the suit` · `Crossing the ridge` · `Watching the sand` · `Saving the moisture` · `Reading the wind`
+
+```
+/theme:set dune
+```
+
+### 🚁 Drone
+
+A quadcopter holding over desert fields.
+
+<img src="docs/previews/drone-window.png" alt="Drone window. Desert fields fill the frame, a quadcopter sits beside the card, and the footer reads Drone." width="960">
+
+<img src="docs/previews/drone-mascot.png" alt="Drone mascot, a quadcopter." width="180">
+
+`Arming motors` · `Acquiring GPS lock` · `Holding position` · `Planning waypoints` · `Fusing IMU data`
+
+```
+/theme:set drone
+```
 
 ## One theme per session, per project
 

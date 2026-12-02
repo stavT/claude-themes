@@ -169,6 +169,11 @@ def _lerp(a, b, t: float):
     return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
+def _smooth(amount: float) -> float:
+    amount = max(0.0, min(1.0, amount))
+    return amount * amount * (3 - 2 * amount)
+
+
 def _glyph(rows: tuple[str, ...], scale: int) -> Image.Image:
     height, width = len(rows), len(rows[0])
     mask = Image.new("L", (width * scale, height * scale), 0)
@@ -240,9 +245,10 @@ def _background() -> Image.Image:
             dy = (y - cy) / (H * 0.85)
             vignette = min(1.0, (dx * dx + dy * dy) ** 0.5)
             color = _lerp((8, 10, 22), (28, 16, 48), vignette ** 1.4)
-            if x < 1240:
-                color = _lerp(color, (5, 4, 10), 0.72)
-            pixels[x, y] = color
+            # Ease the darker wordmark field into the card field. A hard edge reads as a seam.
+            dark = _lerp(color, (5, 4, 10), 0.72)
+            blend = _smooth((x - 1100) / 520)
+            pixels[x, y] = _lerp(dark, color, blend)
     # Faint stars, kept off the wordmark so they cannot lighten the text.
     seed = 41
     for _ in range(220):
@@ -310,27 +316,22 @@ def _mascot(frame: list[str], palette: dict[str, str], scale: int) -> Image.Imag
     return image
 
 
-def _card(wallpaper: Image.Image, crop: tuple[int, int, int, int], mascot: Image.Image, accent: str) -> Image.Image:
+def _card(wallpaper: Image.Image, crop: tuple[int, int, int, int], mascot: Image.Image, accent: str, gain: float) -> Image.Image:
     card_w, card_h = 224, 520
-    photo_h = 388
-    photo = wallpaper.crop(crop).resize((card_w, photo_h), Image.Resampling.LANCZOS)
-    photo = ImageEnhance.Brightness(photo).enhance(0.62)
-    photo = ImageEnhance.Color(photo).enhance(0.85)
+    photo = wallpaper.crop(crop).resize((card_w, card_h), Image.Resampling.LANCZOS)
+    photo = ImageEnhance.Brightness(photo).enhance(gain)
+    photo = ImageEnhance.Color(photo).enhance(0.92)
     photo = photo.convert("RGBA")
     shade = Image.new("RGBA", photo.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(shade)
-    for y in range(photo_h):
-        if y < photo_h * 0.42:
-            continue
-        alpha = int(200 * (y - photo_h * 0.42) / (photo_h * 0.58))
-        draw.line([(0, y), (card_w, y)], fill=(6, 8, 12, alpha))
+    for y in range(card_h):
+        fade = _smooth((y - card_h * 0.48) / (card_h * 0.52))
+        alpha = int(215 * fade)
+        draw.line([(0, y), (card_w, y)], fill=(8, 10, 16, alpha))
     photo.alpha_composite(shade)
-    card = Image.new("RGBA", (card_w, card_h), (8, 10, 16, 255))
-    card.paste(photo, (0, 0))
-    base = ImageDraw.Draw(card)
-    base.rectangle((0, photo_h, card_w, card_h), fill=(8, 10, 16, 255))
+    card = photo
     mx = (card_w - mascot.width) // 2
-    my = card_h - 32 - mascot.height
+    my = max(8, card_h - 32 - mascot.height)
     card.alpha_composite(mascot, (mx, my))
     red, green, blue = (int(accent[i : i + 2], 16) for i in (1, 3, 5))
     base = ImageDraw.Draw(card)
@@ -351,6 +352,51 @@ def _worst(image: Image.Image, box: tuple[int, int, int, int], color: str) -> fl
             red, green, blue = pixels[x, y][:3]
             worst = min(worst, contrast(color, f"#{red:02X}{green:02X}{blue:02X}"))
     return worst
+
+
+def _showcase() -> None:
+    """Five window previews, three over two, on the same night field as the banner."""
+    names = (
+        ("Spock", "docs/previews/spock-window.png", "#7EB6D9"),
+        ("Great Wave", "docs/previews/great-wave-window.png", "#7EB4D6"),
+        ("Rebel", "docs/previews/rebel-window.png", "#E07A3D"),
+        ("Dune", "docs/previews/dune-window.png", "#D4A054"),
+        ("Drone", "docs/previews/drone-window.png", "#5ED0D8"),
+    )
+    cell_w, cell_h = 520, 292
+    gap_x, gap_y = 28, 36
+    margin = 40
+    caption_h = 44
+    width = margin * 2 + cell_w * 3 + gap_x * 2
+    height = margin * 2 + (cell_h + caption_h) * 2 + gap_y
+    canvas = Image.new("RGB", (width, height))
+    pixels = canvas.load()
+    for y in range(height):
+        for x in range(width):
+            dx = (x - width / 2) / (width * 0.7)
+            dy = (y - height / 2) / (height * 0.85)
+            vignette = min(1.0, (dx * dx + dy * dy) ** 0.5)
+            pixels[x, y] = _lerp((8, 10, 22), (28, 16, 48), vignette ** 1.35)
+    font = ImageFont.truetype("/usr/share/fonts/truetype/macos/Inter-Regular.ttf", 26)
+    positions = []
+    for index in range(3):
+        positions.append((margin + index * (cell_w + gap_x), margin))
+    row2 = margin + (width - margin * 2 - (cell_w * 2 + gap_x)) // 2
+    top2 = margin + cell_h + caption_h + gap_y
+    positions.append((row2, top2))
+    positions.append((row2 + cell_w + gap_x, top2))
+    for (name, path, accent), (x, y) in zip(names, positions):
+        window = Image.open(ROOT / path).convert("RGB").resize((cell_w, cell_h), Image.Resampling.LANCZOS)
+        mask = Image.new("L", (cell_w, cell_h), 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, cell_w - 1, cell_h - 1), radius=18, fill=255)
+        canvas.paste(window, (x, y), mask)
+        draw = ImageDraw.Draw(canvas)
+        red, green, blue = (int(accent[i : i + 2], 16) for i in (1, 3, 5))
+        draw.rectangle((x, y + cell_h + 10, x + 36, y + cell_h + 14), fill=(red, green, blue))
+        draw.text((x + 46, y + cell_h + 4), name, font=font, fill=(236, 232, 224))
+    out = ROOT / "docs" / "showcase.png"
+    canvas.save(out, quality=92)
+    print(f"showcase {canvas.size[0]}x{canvas.size[1]} {out.stat().st_size} bytes")
 
 
 def render() -> None:
@@ -405,16 +451,16 @@ def render() -> None:
         "drone": Image.open(ROOT / "pack/drone/assets/wallpaper.jpg").convert("RGB"),
     }
     cards = (
-        ("spock", (1680, 200, 2280, 1240), _mascot(ship_f[1], ship_p, 4), "#7EB6D9", 96),
-        ("great-wave", (280, 80, 880, 1120), _mascot(wave_f[1], wave_p, 2), "#7EB4D6", 36),
-        ("rebel", (1560, 160, 2160, 1200), _mascot(wing_f[1], wing_p, 2), "#E07A3D", 64),
-        ("dune", (640, 120, 1240, 1160), _mascot(worm_f[1], worm_p, 2), "#D4A054", 24),
-        ("drone", (1680, 160, 2280, 1200), _mascot(quad_f[1], quad_p, 4), "#5ED0D8", 88),
+        ("spock", (1680, 200, 2280, 1240), _mascot(ship_f[1], ship_p, 7), "#7EB6D9", 96, 0.62),
+        ("great-wave", (400, 180, 1400, 1380), _mascot(wave_f[1], wave_p, 4), "#7EB4D6", 36, 2.7),
+        ("rebel", (1560, 160, 2160, 1200), _mascot(wing_f[1], wing_p, 4), "#E07A3D", 64, 0.62),
+        ("dune", (1400, 60, 2200, 1260), _mascot(worm_f[1], worm_p, 4), "#D4A054", 24, 1.75),
+        ("drone", (1680, 160, 2280, 1200), _mascot(quad_f[1], quad_p, 7), "#5ED0D8", 88, 0.62),
     )
     card_w, gap = 224, 22
     x = W - 48 - (card_w * 5 + gap * 4)
-    for theme_id, crop, mascot, accent, top in cards:
-        image.alpha_composite(_card(wallpapers[theme_id], crop, mascot, accent), (x, top))
+    for theme_id, crop, mascot, accent, top, gain in cards:
+        image.alpha_composite(_card(wallpapers[theme_id], crop, mascot, accent, gain), (x, top))
         x += card_w + gap
 
     flat = image.convert("RGB")
@@ -423,6 +469,7 @@ def render() -> None:
     flat.resize((1280, 320), Image.Resampling.NEAREST).save(docs / "banner-1280.png", quality=92)
     print("contrast " + " ".join(f"{name} {ratio:.2f}" for name, ratio in ratios.items()))
     print(f"banner {(docs / 'banner.png').stat().st_size} bytes")
+    _showcase()
 
 
 if __name__ == "__main__":
