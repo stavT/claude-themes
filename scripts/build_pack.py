@@ -350,7 +350,7 @@ THEMES = [
         "glyph": "✦",
         "tagline": "Science on the bridge",
         "universe": "Star Trek",
-        "description": "A dark nebula behind a small ship on the science station. The nacelles pulse while the calculation runs.",
+        "description": "A desert world from orbit on the science-station window. A small ship idles beside the card while the nacelles pulse.",
         "presentation": "window",
         "tags": ["star-trek", "spock", "space"],
         "shader": "stars",

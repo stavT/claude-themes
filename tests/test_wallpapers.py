@@ -32,12 +32,21 @@ def test_wallpapers_are_dark_on_the_left():
 
 
 def test_spock_wallpaper_is_a_graded_photo():
+    from themes_cli.color import contrast
+
     path = Path("pack/spock/assets/wallpaper.jpg")
     assert path.stat().st_size < 600_000
     image = Image.open(path).convert("RGB")
     assert image.size == (2560, 1440)
-    text = image.crop((0, 140, 1280, 1000))
-    corner = image.crop((0, 1100, 700, 1440))
-    brightness = _mean_channel(text)
-    assert 0.18 <= brightness <= 0.40
-    assert _mean_channel(corner) < brightness
+    sky = image.crop((40, 40, 800, 500))
+    planet = image.crop((1500, 800, 2480, 1400))
+    assert _mean_channel(sky) < 0.12
+    assert _mean_channel(planet) > 0.22
+    reds = [pixel[0] for pixel in planet.getdata()]
+    blues = [pixel[2] for pixel in planet.getdata()]
+    assert sum(reds) > sum(blues) * 1.4
+    sky_pixels = list(sky.getdata())
+    count = len(sky_pixels)
+    average = tuple(int(sum(pixel[channel] for pixel in sky_pixels) / count) for channel in range(3))
+    sky_hex = "#{:02X}{:02X}{:02X}".format(*average)
+    assert contrast("#D6E4F0", sky_hex) >= 4.5

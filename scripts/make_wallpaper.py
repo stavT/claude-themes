@@ -62,6 +62,21 @@ def _grade_toward(image: Image.Image, tint: tuple[int, int, int], amount: float)
     return image
 
 
+def _stars(image: Image.Image, color: tuple[int, int, int], count: int) -> Image.Image:
+    """A few crisp stars in the dark sky. They are not a pixel filter."""
+    if count <= 0:
+        return image
+    pixels = image.load()
+    for index in range(count):
+        x = 80 + (index * 173) % 820
+        y = 60 + (index * 97) % 420
+        red, green, blue = pixels[x, y]
+        if red + green + blue > 70:
+            continue
+        pixels[x, y] = color
+    return image
+
+
 def _accents(image: Image.Image, color: tuple[int, int, int], count: int) -> Image.Image:
     """A few crisp pixels. Not a pixel filter, and not a mascot."""
     if count <= 0:
@@ -73,6 +88,33 @@ def _accents(image: Image.Image, color: tuple[int, int, int], count: int) -> Ima
         for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1)):
             pixels[x + dx, y + dy] = color
     return image
+
+
+def _cool_darks(image: Image.Image, tint: tuple[int, int, int], amount: float) -> Image.Image:
+    """Shift only the black sky toward the theme tint. The planet stays its own color."""
+    pixels = image.load()
+    for y in range(image.height):
+        for x in range(image.width):
+            red, green, blue = pixels[x, y]
+            if red + green + blue > 90:
+                continue
+            pixels[x, y] = tuple(int(channel * (1 - amount) + aim * amount) for channel, aim in zip((red, green, blue), tint))
+    return image
+
+
+def place_orb(source: Path, output: Path, center: tuple[int, int], scale: float, tint: str, accent: str, accents: int, quality: int) -> None:
+    """Put a planet-on-black photograph on the canvas, limb toward the lower right."""
+    photo = Image.open(source).convert("RGB")
+    resized = photo.resize((round(photo.width * scale), round(photo.height * scale)), Image.Resampling.LANCZOS)
+    canvas = Image.new("RGB", (WIDTH, HEIGHT), (0, 0, 0))
+    left = int(center[0] - resized.width / 2)
+    top = int(center[1] - resized.height / 2)
+    canvas.paste(resized, (left, top))
+    canvas = _cool_darks(canvas, _hex(tint), 0.65)
+    canvas = _vignette(canvas)
+    canvas = _stars(canvas, _hex(accent), accents)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(output, "JPEG", quality=quality, optimize=True)
 
 
 def grade(source: Path, output: Path, tint: str, strength: float, accent: str, accents: int, quality: int, grade_amount: float) -> None:
@@ -98,7 +140,14 @@ def main() -> None:
     parser.add_argument("--accents", type=int, default=4)
     parser.add_argument("--quality", type=int, default=80)
     parser.add_argument("--grade", type=float, default=0.0)
+    parser.add_argument("--layout", choices=("cover", "orb"), default="cover")
+    parser.add_argument("--center", default="1760,980")
+    parser.add_argument("--scale", type=float, default=1.65)
     args = parser.parse_args()
+    if args.layout == "orb":
+        cx, cy = (int(part) for part in args.center.split(","))
+        place_orb(args.source, args.output, (cx, cy), args.scale, args.tint, args.accent, args.accents, args.quality)
+        return
     grade(args.source, args.output, args.tint, args.strength, args.accent, args.accents, args.quality, args.grade)
 
 
