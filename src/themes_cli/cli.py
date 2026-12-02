@@ -2,6 +2,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 from themes_cli.files import atomic_write
@@ -27,6 +28,30 @@ def _write_project(theme_id: str, directory: Path) -> None:
             current.setdefault("banner", "full")
             doc = current
     path.write_text(json.dumps(doc, indent=2) + "\n")
+
+
+def _play_banner(theme_id: str) -> None:
+    path = pack_dir() / theme_id / "theme.json"
+    if not path.is_file():
+        return
+    theme = json.loads(path.read_text())
+    frames = (theme.get("pixelArt") or {}).get("frames") or []
+    fps = (theme.get("pixelArt") or {}).get("fps") or 4
+    if not frames:
+        return
+    delay = 1 / fps
+    for step in range(3 * len(frames)):
+        text = render_banner(theme, "full", now=step / fps)
+        if step:
+            sys.stdout.write(f"\033[{text.count(chr(10)) + 1}A")
+        sys.stdout.write(text + "\n")
+        sys.stdout.flush()
+        time.sleep(delay)
+    settled = render_banner(theme, "full", now=10_000, banner_at=0)
+    if settled:
+        sys.stdout.write(f"\033[{settled.count(chr(10)) + 1}A")
+        sys.stdout.write(settled + "\n")
+        sys.stdout.flush()
 
 
 def _banner(home: Path, style: str | None) -> int:
@@ -86,6 +111,8 @@ def main(argv: list[str] | None = None) -> int:
         return uninstall(args.home)
     if args.command == "use":
         code = use_theme(args.home, pack, args.id, sys.stdout, sys.stdout.isatty())
+        if code == 0 and sys.stdout.isatty():
+            _play_banner(args.id)
         if code == 0 and args.project:
             _write_project(args.id, Path.cwd())
         return code

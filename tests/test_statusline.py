@@ -33,6 +33,21 @@ def test_render_includes_segments_and_drops_tail():
     assert "12%" not in narrow
 
 
+def test_rich_line_keeps_the_dot_until_powerline_is_on(monkeypatch):
+    plain = render_line(ACTIVE, "/work/themes", "main", 12, None)
+    assert "·" in plain
+    rich = render_line(
+        {**ACTIVE, "glyph": "✦", "model": "Opus", "moodMark": "✓", "muted": "#7A8BA3"},
+        "/work/themes",
+        "main",
+        12,
+        None,
+    )
+    assert "✦" in rich and "Opus" in rich and "✓" in rich
+    monkeypatch.setenv("THEMES_POWERLINE", "1")
+    assert "" in render_line(ACTIVE, "/work/themes", "main", 12, None)
+
+
 def test_session_bits_cursor_and_claude_shapes():
     directory, percent = session_bits({"workspace": {"current_dir": "/work/themes"}, "context_window": {"used_percentage": 12.2}})
     assert directory == "/work/themes"

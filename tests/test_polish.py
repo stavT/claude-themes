@@ -19,6 +19,9 @@ def test_banner_full_is_taller_than_compact():
     assert "▀" in full
     assert full.count("\n") > compact.count("\n")
     assert render_banner(theme, "full", now=0.3) != full
+    settled = render_banner(theme, "full", now=100, banner_at=0)
+    assert settled == render_banner(theme, "full", now=11 / 8, banner_at=None)
+    assert settled != full
 
 
 def test_check_commands_and_mood_file(tmp_path: Path):

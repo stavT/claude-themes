@@ -32,10 +32,15 @@ def test_pack_matches_spec_contract():
         assert len(theme.raw["spinnerVerbs"]) == 5
         assert len(theme.raw["banner"]) == 3
         assert all(len(line) == 10 for line in theme.raw["banner"])
-        assert theme.raw["pixelArt"]["fps"] == 4
         frames = theme.raw["pixelArt"]["frames"]
-        assert len(frames) == 4
-        assert all(len(frame) == 12 and all(len(row) == 20 for row in frame) for frame in frames)
+        if theme_id == "spock":
+            assert theme.raw["pixelArt"]["fps"] == 8
+            assert len(frames) == 12
+            assert all(len(frame) == 32 and all(len(row) == 64 for row in frame) for frame in frames)
+        else:
+            assert theme.raw["pixelArt"]["fps"] == 4
+            assert len(frames) == 4
+            assert all(len(frame) == 12 and all(len(row) == 20 for row in frame) for frame in frames)
         assert "sounds" not in theme.raw
         assert isinstance(theme.raw["persona"], list) and len(theme.raw["persona"]) == 1
         assert failing_contrast(theme) == []
@@ -43,8 +48,12 @@ def test_pack_matches_spec_contract():
 
 def test_animation_beats():
     themes = {theme.id: theme for theme in load_pack(pack_dir())}
-    assert "c.c" in themes["spock"].raw["pixelArt"]["frames"][3][5]
-    assert "c.c" not in themes["spock"].raw["pixelArt"]["frames"][0][5]
+    spock_frames = themes["spock"].raw["pixelArt"]["frames"]
+    tip = "w"
+    def tip_row(frame):
+        return min(index for index, row in enumerate(frame) if tip in row)
+    assert tip_row(spock_frames[6]) < tip_row(spock_frames[0])
+    assert spock_frames[0] != spock_frames[4]
     assert "yyyy" in themes["tardis"].raw["pixelArt"]["frames"][1][1]
     assert "kkkk" in themes["tardis"].raw["pixelArt"]["frames"][0][1]
     assert themes["rebel"].raw["pixelArt"]["frames"][2][2].startswith("..ffff")

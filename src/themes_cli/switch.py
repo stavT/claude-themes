@@ -52,8 +52,11 @@ def use_theme(home: Path, pack: Path, theme_id: str, stdout, is_tty: bool) -> in
         "foreground": terminal["foreground"],
         "background": terminal["background"],
         "banner": "full",
+        "bannerAt": now,
         "at": now,
     }
+    if theme.raw.get("glyph"):
+        active["glyph"] = theme.raw["glyph"]
     snapshot_config(ambiance_config)
     snapshot_config(claude_settings)
     snapshot_config(home / ".config" / "ghostty" / "config")

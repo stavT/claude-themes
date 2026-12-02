@@ -29,13 +29,25 @@ def _paint(text: str, hex_color: str) -> str:
     return f"\033[38;2;{red};{green};{blue}m{text}\033[0m"
 
 
+def _separator(active) -> str:
+    if os.environ.get("THEMES_POWERLINE") == "1" or active.get("powerline"):
+        return ""
+    return SEPARATOR
+
+
 def render_line(active, directory, branch, percent, columns):
     parts = [
         ("mark", f"{active['emoji']} {active['name']}", active["accent"]),
     ]
+    if active.get("glyph"):
+        parts.append(("glyph", str(active["glyph"]), active["accent"]))
     if active.get("session"):
         parts.append(("session", str(active["session"]), active.get("sessionColor", active["accent"])))
+    if active.get("moodMark"):
+        parts.append(("mood", str(active["moodMark"]), active["secondary"]))
     parts.append(("phrase", active["idle"], active["secondary"]))
+    if active.get("model"):
+        parts.append(("model", str(active["model"]), active.get("muted", active["foreground"])))
     if directory and Path(directory).name:
         parts.append(("folder", Path(directory).name, active["foreground"]))
     if branch:
@@ -43,12 +55,14 @@ def render_line(active, directory, branch, percent, columns):
     if percent is not None:
         parts.append(("percent", f"{percent}%", active["foreground"]))
 
+    separator = _separator(active)
+
     def plain() -> str:
-        return SEPARATOR.join(part[1] for part in parts)
+        return separator.join(part[1] for part in parts)
 
     if columns is not None:
         limit = columns - 4
-        droppable = {"folder", "branch", "percent"}
+        droppable = {"model", "folder", "branch", "percent"}
         while visible_width(plain()) > limit:
             index = next((i for i in range(len(parts) - 1, -1, -1) if parts[i][0] in droppable), None)
             if index is None:
@@ -57,7 +71,7 @@ def render_line(active, directory, branch, percent, columns):
     chunks = []
     for index, (_kind, text, color) in enumerate(parts):
         if index:
-            chunks.append(_paint(SEPARATOR, active["muted"]))
+            chunks.append(_paint(separator, active["muted"]))
         chunks.append(_paint(text, color))
     return "".join(chunks)
 
@@ -101,7 +115,7 @@ def _half_block(upper: tuple[int, int, int], lower: tuple[int, int, int]) -> str
     )
 
 
-def render_banner(theme: dict, style: str, now: float | None = None) -> str:
+def render_banner(theme: dict, style: str, now: float | None = None, banner_at: float | None = None) -> str:
     if style == "minimal":
         return ""
     art = theme.get("pixelArt") or {}
@@ -111,10 +125,17 @@ def render_banner(theme: dict, style: str, now: float | None = None) -> str:
         return ""
     moment = time.time() if now is None else now
     fps = art.get("fps") or 4
-    frame = frames[int(moment * fps) % len(frames)]
+    if banner_at is not None and moment - banner_at >= 3 * len(frames) / fps:
+        frame = frames[-1]
+    else:
+        frame = frames[int(moment * fps) % len(frames)]
     rows = list(frame)
     if style == "compact":
-        rows = rows[4:10] if len(rows) >= 10 else rows
+        if len(rows) >= 24:
+            start = len(rows) // 4
+            rows = rows[start : start + len(rows) // 2]
+        elif len(rows) >= 10:
+            rows = rows[4:10]
     background = _rgb((theme.get("terminal") or {}).get("background", "#000000"))
     lines = []
     for index in range(0, len(rows), 2):
@@ -224,6 +245,7 @@ def apply_mood(active: dict, data: Path, now: float) -> dict:
         shown["idle"] = mood["phrase"]
     if mood.get("color"):
         shown["secondary"] = mood["color"]
+    shown["moodMark"] = "✓" if mood.get("mood") == "proud" else "✗"
     return shown
 
 
@@ -249,11 +271,17 @@ def main() -> int:
     shown = apply_project(active, project_theme(directory), home)
     if isinstance(payload, dict) and payload.get("session_id") and not shown.get("session"):
         shown["session"] = str(payload["session_id"])[-4:]
+    if isinstance(payload, dict):
+        model = payload.get("model")
+        if isinstance(model, dict) and model.get("display_name"):
+            shown["model"] = str(model["display_name"])
     shown = apply_mood(shown, data if data.name == ".themes" else data, time.time())
     style = shown.get("banner", "minimal")
     theme_id = shown.get("id")
     theme = installed_theme(home, theme_id) if theme_id else None
-    banner = render_banner(theme, style) if theme else ""
+    started = shown.get("bannerAt")
+    banner_at = started / 1000 if isinstance(started, (int, float)) else None
+    banner = render_banner(theme, style, banner_at=banner_at) if theme else ""
     if banner:
         sys.stdout.write(banner + "\n")
     sys.stdout.write(render_line(shown, directory, branch, percent, _columns()) + "\n")

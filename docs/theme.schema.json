@@ -50,8 +50,8 @@
       "type": "object",
       "required": ["palette", "fps", "frames"],
       "properties": {
-        "fps": { "const": 4 },
-        "frames": { "type": "array", "minItems": 4, "maxItems": 4 }
+        "fps": { "type": "integer", "minimum": 4, "maximum": 12 },
+        "frames": { "type": "array", "minItems": 4, "maxItems": 16 }
       }
     },
     "quotes": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "type": "string" } },

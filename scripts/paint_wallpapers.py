@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+import json
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -14,11 +16,31 @@ def save(theme_id: str, bg: tuple[int, int, int], draw_fn) -> None:
     image.save(path, "JPEG", quality=90)
 
 
+def paint_spock(image: Image.Image) -> None:
+    """Bridge scene on the right. The left 40% stays the dark field."""
+    draw = ImageDraw.Draw(image)
+    for index in range(220):
+        x = 1100 + (index * 53) % 420
+        y = (index * 97) % 1400
+        draw.point((x, y), fill=(120, 150, 180) if index % 7 == 0 else (70, 90, 120))
+    theme = json.loads((ROOT / "spock" / "theme.json").read_text())
+    frame = theme["pixelArt"]["frames"][-1]
+    palette = theme["pixelArt"]["palette"]
+    scale = 16
+    art = Image.new("RGB", (len(frame[0]), len(frame)), (11, 16, 32))
+    pixels = art.load()
+    for y, row in enumerate(frame):
+        for x, char in enumerate(row):
+            color = palette.get(char, "#0B1020")
+            pixels[x, y] = tuple(int(color[i : i + 2], 16) for i in (1, 3, 5))
+    image.paste(art.resize((len(frame[0]) * scale, len(frame) * scale), Image.Resampling.NEAREST), (1536, 360))
+    draw.rectangle((1536, 1000, 2500, 1120), fill=(16, 28, 48))
+    for x in range(1600, 2400, 48):
+        draw.rectangle((x, 1030, x + 18, 1060), fill=(126, 182, 217) if (x // 48) % 3 else (230, 195, 106))
+
+
 def spock(draw) -> None:
-    draw.rectangle((1760, 360, 2140, 980), fill=(30, 74, 110))
-    draw.ellipse((1820, 280, 2100, 620), fill=(240, 210, 180))
-    draw.pieslice((1820, 260, 2100, 520), 200, 340, fill=(44, 36, 22))
-    draw.rectangle((1840, 600, 2080, 640), fill=(196, 165, 116))
+    paint_spock(draw._image)
 
 
 def tardis(draw) -> None:
@@ -55,12 +77,23 @@ def monolith(draw) -> None:
 
 
 def main() -> None:
-    save("spock", (11, 16, 32), spock)
-    save("tardis", (7, 16, 24), tardis)
-    save("rebel", (16, 14, 12), rebel)
-    save("dune", (26, 18, 8), dune)
-    save("monolith", (10, 10, 10), monolith)
-    save("jungle", (12, 20, 16), jungle)
+    chosen = set(sys.argv[1:]) or {"spock", "tardis", "rebel", "dune", "monolith", "jungle"}
+    if "spock" in chosen:
+        image = Image.new("RGB", (2560, 1440), (11, 16, 32))
+        paint_spock(image)
+        path = ROOT / "spock" / "assets" / "wallpaper.jpg"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        image.save(path, "JPEG", quality=90)
+    if "tardis" in chosen:
+        save("tardis", (7, 16, 24), tardis)
+    if "rebel" in chosen:
+        save("rebel", (16, 14, 12), rebel)
+    if "dune" in chosen:
+        save("dune", (26, 18, 8), dune)
+    if "monolith" in chosen:
+        save("monolith", (10, 10, 10), monolith)
+    if "jungle" in chosen:
+        save("jungle", (12, 20, 16), jungle)
 
 
 if __name__ == "__main__":
