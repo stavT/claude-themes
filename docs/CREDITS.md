@@ -14,7 +14,7 @@ The pixel mascot is an original drawing of a saucer, a neck, a secondary hull, a
 
 This is an unofficial fan tribute. It is not affiliated with or endorsed by Paramount or CBS. Star Trek and USS Enterprise are trademarks of Paramount and CBS.
 
-Great Wave’s wallpaper is a public-domain impression of Hokusai’s print, graded so the paper sky goes dark and the foam stays light. The curl mascot is not in the photograph.
+Great Wave’s wallpaper is a public-domain impression of Hokusai’s print, kept in its original orientation: the curl sits on the left under the text scrim, and Fuji stays in the frame. The paper is graded toward a dim warm grey-navy and the foam toward muted cream. The curl mascot is not in the photograph.
 
 - Title: Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave
 - Artist: Katsushika Hokusai, ca. 1830–32
