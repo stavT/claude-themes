@@ -146,6 +146,46 @@ def place_orb(source: Path, output: Path, center: tuple[int, int], scale: float,
     canvas.save(output, "JPEG", quality=quality, optimize=True)
 
 
+def _grade_print(image: Image.Image, tint: tuple[int, int, int]) -> Image.Image:
+    """Darken the paper sky. Keep the brightest foam warm and the ink blue."""
+    pixels = image.load()
+    tr, tg, tb = tint
+    for y in range(image.height):
+        for x in range(image.width):
+            red, green, blue = pixels[x, y]
+            luma = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255
+            if blue > red * 1.02 and blue > 48:
+                pixels[x, y] = (int(red * 0.35 + tr * 0.25), int(green * 0.42 + tg * 0.15), min(255, int(blue * 0.85)))
+            elif luma > 0.93 and (red - blue) < 28:
+                pixels[x, y] = (min(255, int(red * 0.98)), int(green * 0.94), int(blue * 0.86))
+            elif luma > 0.35:
+                mix = 0.90
+                pixels[x, y] = (
+                    int(red * (1 - mix) + tr * mix),
+                    int(green * (1 - mix) + tg * mix),
+                    int(blue * (1 - mix) + tb * mix),
+                )
+            else:
+                pixels[x, y] = (int(red * 0.55 + tr * 0.2), int(green * 0.55), int(blue * 0.7))
+    return image
+
+
+def place_print(source: Path, output: Path, tint: str, quality: int) -> None:
+    """Sit a print on the right so the left stays a dark field for text."""
+    src = Image.open(source).convert("RGB")
+    max_height = HEIGHT - 96
+    max_width = int(WIDTH * 0.64)
+    scale = min(max_width / src.width, max_height / src.height)
+    resized = src.resize((round(src.width * scale), round(src.height * scale)), Image.Resampling.LANCZOS)
+    graded = _grade_print(resized, _hex(tint))
+    canvas = Image.new("RGB", (WIDTH, HEIGHT), _hex(tint))
+    canvas.paste(graded, (WIDTH - graded.width - 36, (HEIGHT - graded.height) // 2))
+    canvas = _vignette(canvas)
+    canvas = canvas.filter(ImageFilter.SMOOTH)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(output, "JPEG", quality=quality, optimize=True)
+
+
 def grade(source: Path, output: Path, tint: str, strength: float, accent: str, accents: int, quality: int, grade_amount: float) -> None:
     image = _cover(Image.open(source))
     image = ImageEnhance.Color(image).enhance(0.85)
@@ -169,10 +209,13 @@ def main() -> None:
     parser.add_argument("--accents", type=int, default=4)
     parser.add_argument("--quality", type=int, default=80)
     parser.add_argument("--grade", type=float, default=0.0)
-    parser.add_argument("--layout", choices=("cover", "orb"), default="cover")
+    parser.add_argument("--layout", choices=("cover", "orb", "print"), default="cover")
     parser.add_argument("--center", default="1760,980")
     parser.add_argument("--scale", type=float, default=1.65)
     args = parser.parse_args()
+    if args.layout == "print":
+        place_print(args.source, args.output, args.tint, args.quality)
+        return
     if args.layout == "orb":
         cx, cy = (int(part) for part in args.center.split(","))
         place_orb(args.source, args.output, (cx, cy), args.scale, args.tint, args.accent, args.accents, args.quality)

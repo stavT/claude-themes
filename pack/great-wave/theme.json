@@ -1,0 +1,191 @@
+{
+  "$schema": "https://github.com/stavT/claude-themes/blob/main/docs/theme.schema.json",
+  "id": "great-wave",
+  "name": "Great Wave",
+  "tagline": "Under the curl",
+  "emoji": "\ud83c\udf0a",
+  "description": "A public-domain print of the Great Wave, graded dark, with a small original curl beside the card.",
+  "universe": "The Great Wave",
+  "author": "themes",
+  "tags": [
+    "hokusai",
+    "sea",
+    "print"
+  ],
+  "colors": {
+    "accent": "#7EB4D6",
+    "secondary": "#E4D2A8",
+    "muted": "#8AA0AE"
+  },
+  "banner": [
+    "  /\\/\\/\\  ",
+    " /~~~~~~\\ ",
+    "  \\____/  "
+  ],
+  "pixelArt": {
+    "palette": {
+      "B": "#143A66",
+      "I": "#2E6FA3",
+      "C": "#F4E7D2",
+      "F": "#FFF8EA",
+      "S": "#C4A574"
+    },
+    "fps": 4,
+    "frames": [
+      [
+        "........CCCCC...........",
+        ".....CCCIBBBBBC.........",
+        "...CCIBBBBBBBBBBC.......",
+        "..CIBBBBBBBBBBBBBC......",
+        ".CIBBBCCCCCCBBBBBC......",
+        "CIBBCC......CBBBBC......",
+        "IBBC........CBBBB.......",
+        "BBC........CBBB.........",
+        "BC.......CCBB...........",
+        "C.....CCCCB.............",
+        "..CCCCCCCC..............",
+        "........................"
+      ],
+      [
+        ".......FFFCCCFF.........",
+        ".....CCCIBBBBBCF........",
+        "...CCIBBBBBBBBBBC.......",
+        "..CIBBBBBBBBBBBBBC......",
+        ".CIBBBCCCCCCBBBBBC......",
+        "CIBBCC......CBBBBC......",
+        "IBBC........CBBBB.......",
+        "BBC........CBBB.........",
+        "BC.......CCBB...........",
+        "C.....CCCCB.............",
+        "..CCCCCCCC..............",
+        "........................"
+      ],
+      [
+        "........CCCCC...........",
+        ".....CCCIBBBBBC.........",
+        "...CCIBBBBBBBBBBFC......",
+        "..CIBBBBBBBBBBBBBC......",
+        ".CIBBBCCCCCCBBBBBC......",
+        "CIBBCC......CBBBBC......",
+        "IBBC........CBBBB.......",
+        "BBC........CBBB.........",
+        "BC.......CCBBF..........",
+        "C.....CCCCB.............",
+        "..CCCCCCCC..............",
+        "..........F............."
+      ],
+      [
+        ".......FFFCCCFF.........",
+        ".....CCCIBBBBBCF........",
+        "...CCIBBBBBBBBBBC.......",
+        "..CIBBBBBBBBBBBBBC......",
+        ".CIBBBCCCCCCBBBBBC......",
+        "CIBBCC......CBBBBC......",
+        "IBBC........CBBBB.......",
+        "BBC........CBBB.........",
+        "BC.......CCBB...........",
+        "C.....CCCCB.............",
+        "..CCCCCCCC..............",
+        "........................"
+      ]
+    ]
+  },
+  "quotes": [
+    "The curl holds the boats.",
+    "Foam on the lip, then the drop.",
+    "The mountain is a small mark.",
+    "The oars stay in the water.",
+    "A dark sky, and the wave is the light.",
+    "Count the boats, then the lines."
+  ],
+  "spinnerVerbs": [
+    "Reading the swell",
+    "Holding the oar",
+    "Watching the curl",
+    "Counting the boats",
+    "Waiting on the tide"
+  ],
+  "durationLines": [
+    "Held for {d}",
+    "Crossed in {d}"
+  ],
+  "status": {
+    "idle": "on the water",
+    "working": "holding the oar",
+    "activities": [
+      "on the water",
+      "under the curl"
+    ]
+  },
+  "welcome": "Great Wave: the curl is up.",
+  "persona": [
+    "You speak like someone in a small boat under a large wave, short and plain, with at most one image of foam, an oar, or a distant mountain per reply. You do not claim to be a figure in a print, and you do not quote one."
+  ],
+  "glyph": "\u223f",
+  "presentation": "window",
+  "moods": {
+    "error": {
+      "status": "the boat took water",
+      "quotes": [
+        "the boat took water"
+      ],
+      "frames": [
+        [
+          "........CCCCC...........",
+          ".....CCCIBBBBBC.........",
+          "...CCIBBBBBBBBBBC.......",
+          "..CIBBBBBBBBBBBBBC......",
+          ".CIBBBSSSSSSBBBBBC......",
+          "CIBBSS......SBBBBC......",
+          "IBBS........SBBBB.......",
+          "BBS........SBBB.........",
+          "BS.......SSBB...........",
+          "S.....SSSSB.............",
+          "..SSSSSSSS..............",
+          "........................"
+        ]
+      ]
+    },
+    "success": {
+      "status": "the line holds",
+      "quotes": [
+        "the line holds"
+      ]
+    }
+  },
+  "wallpapers": [
+    {
+      "name": "Under the curl",
+      "file": "assets/wallpaper.jpg"
+    }
+  ],
+  "terminal": {
+    "name": "Claude \u00b7 Great Wave",
+    "background": "#07141C",
+    "foreground": "#F3E6D0",
+    "cursorColor": "#7EB4D6",
+    "selectionBackground": "#213745",
+    "black": "#1A252A",
+    "red": "#D4786A",
+    "green": "#7DCEA0",
+    "yellow": "#E6C36A",
+    "blue": "#2E6FA3",
+    "purple": "#C4B0D4",
+    "cyan": "#8FD0D0",
+    "white": "#F3E6D0",
+    "brightBlack": "#6A7175",
+    "brightRed": "#E3A79E",
+    "brightGreen": "#AADFC1",
+    "brightYellow": "#EFD89E",
+    "brightBlue": "#77A1C3",
+    "brightPurple": "#D9CCE3",
+    "brightCyan": "#B6E0E0",
+    "brightWhite": "#FFFFFF",
+    "effects": {
+      "backgroundImage": "assets/wallpaper.jpg",
+      "backgroundImageOpacity": 0.85,
+      "backgroundImageStretchMode": "uniformToFill",
+      "shader": "glow"
+    }
+  }
+}

@@ -8,6 +8,7 @@ EXPECTED = {
     "dune": ("Dune", "🏜️", "suit sealed", "glow"),
     "monolith": ("Monolith", "🔴", "eye open", "crt"),
     "jungle": ("Jungle", "🌿", "canopy quiet", "fireflies"),
+    "great-wave": ("Great Wave", "🌊", "on the water", "glow"),
 }
 
 
@@ -27,6 +28,7 @@ def test_pack_matches_spec_contract():
             "dune": "Keep an uneven step.",
             "monolith": "The slab does not explain itself.",
             "jungle": "The canopy keeps its own hours.",
+            "great-wave": "The curl holds the boats.",
         }[theme_id]
         assert len(theme.raw["quotes"]) == 6
         assert len(theme.raw["spinnerVerbs"]) == 5
@@ -39,6 +41,12 @@ def test_pack_matches_spec_contract():
             assert all(len(frame) == 10 and all(len(row) == 28 for row in frame) for frame in frames)
             assert theme.raw["presentation"] == "window"
             assert theme.raw["status"]["activities"] == ["on the bridge", "at the science station"]
+        elif theme_id == "great-wave":
+            assert theme.raw["pixelArt"]["fps"] == 4
+            assert len(frames) == 4
+            assert all(len(frame) == 12 and all(len(row) == 24 for row in frame) for frame in frames)
+            assert theme.raw["presentation"] == "window"
+            assert theme.raw["status"]["activities"] == ["on the water", "under the curl"]
         else:
             assert theme.raw["pixelArt"]["fps"] == 4
             assert len(frames) == 4
@@ -65,3 +73,7 @@ def test_animation_beats():
     assert "R" not in themes["monolith"].raw["pixelArt"]["frames"][0][3]
     assert themes["jungle"].raw["pixelArt"]["frames"][0][6] != themes["jungle"].raw["pixelArt"]["frames"][1][6]
     assert "f" in themes["jungle"].raw["pixelArt"]["frames"][1][6]
+    wave_frames = themes["great-wave"].raw["pixelArt"]["frames"]
+    assert "F" not in "".join(wave_frames[0])
+    assert "F" in "".join(wave_frames[1])
+    assert wave_frames[1] != wave_frames[2]

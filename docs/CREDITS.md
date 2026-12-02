@@ -13,3 +13,13 @@ An alternate still, not the default wallpaper, is the Lagoon Nebula (`GSFC_20171
 The pixel mascot is an original drawing of a saucer, a neck, a secondary hull, and two nacelles. It is not traced from a still, a logo, or a screenshot.
 
 This is an unofficial fan tribute. It is not affiliated with or endorsed by Paramount or CBS. Star Trek and USS Enterprise are trademarks of Paramount and CBS.
+
+Great Wave’s wallpaper is a public-domain impression of Hokusai’s print, graded so the paper sky goes dark and the foam stays light. The curl mascot is not in the photograph.
+
+- Title: Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave
+- Artist: Katsushika Hokusai, ca. 1830–32
+- Source: https://www.metmuseum.org/art/collection/search/45434
+- Credit: The Metropolitan Museum of Art, Open Access. H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929. Object 45434. `isPublicDomain` is true.
+- File: `pack/great-wave/assets/wallpaper.jpg`
+
+The pixel mascot is an original curl. It is not traced from the print.

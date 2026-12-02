@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from spock_scene import enterprise
+from wave_scene import wave
 
 
 def rows(*lines: str) -> list[str]:
@@ -268,12 +269,18 @@ def _pixel_art(spec: dict) -> dict:
     if spec["id"] == "spock":
         palette, frames, _error = enterprise()
         return {"palette": palette, "fps": 4, "frames": frames}
+    if spec["id"] == "great-wave":
+        palette, frames, _error = wave()
+        return {"palette": palette, "fps": 4, "frames": frames}
     return {"palette": spec["palette"], "fps": 4, "frames": spec["frames"]}
 
 
 def _error_frame(spec: dict):
     if spec["id"] == "spock":
         _palette, _frames, error = enterprise()
+        return error
+    if spec["id"] == "great-wave":
+        _palette, _frames, error = wave()
         return error
     return spec["err_frame"]
 
@@ -501,6 +508,35 @@ THEMES = [
         "palette": {"l": "#1E4A32", "t": "#6B4423", "m": "#3E5A40", "a": "#E6B15A", "f": "#F6E27A", "r": "#E07A6A"},
         "frames": [jungle("a."), jungle(".f"), jungle("f."), jungle("a.")],
         "err_frame": jungle_error(),
+    },
+    {
+        "id": "great-wave",
+        "name": "Great Wave",
+        "emoji": "🌊",
+        "glyph": "∿",
+        "tagline": "Under the curl",
+        "universe": "The Great Wave",
+        "description": "A public-domain print of the Great Wave, graded dark, with a small original curl beside the card.",
+        "presentation": "window",
+        "tags": ["hokusai", "sea", "print"],
+        "shader": "glow",
+        "banner": ["  /\\/\\/\\  ", " /~~~~~~\\ ", "  \\____/  "],
+        "colors": {"bg": "#07141C", "fg": "#F3E6D0", "accent": "#7EB4D6", "sec": "#E4D2A8", "muted": "#8AA0AE", "red": "#D4786A", "green": "#7DCEA0", "yellow": "#E6C36A", "blue": "#2E6FA3", "purple": "#C4B0D4", "cyan": "#8FD0D0"},
+        "quotes": ["The curl holds the boats.", "Foam on the lip, then the drop.", "The mountain is a small mark.", "The oars stay in the water.", "A dark sky, and the wave is the light.", "Count the boats, then the lines."],
+        "spinner": ["Reading the swell", "Holding the oar", "Watching the curl", "Counting the boats", "Waiting on the tide"],
+        "duration": ["Held for {d}", "Crossed in {d}"],
+        "idle": "on the water",
+        "activities": ["on the water", "under the curl"],
+        "working": "holding the oar",
+        "welcome": "Great Wave: the curl is up.",
+        "persona": "You speak like someone in a small boat under a large wave, short and plain, with at most one image of foam, an oar, or a distant mountain per reply. You do not claim to be a figure in a print, and you do not quote one.",
+        "err_status": "the boat took water",
+        "err_quote": "the boat took water",
+        "ok_status": "the line holds",
+        "ok_quote": "the line holds",
+        "palette": {"B": "#143A66"},
+        "frames": ["." * 20] * 12,
+        "err_frame": ["." * 20] * 12,
     },
 ]
 

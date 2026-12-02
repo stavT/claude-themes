@@ -10,6 +10,7 @@ SHADER_FOR = {
     "dune": "sand",
     "monolith": "crt",
     "jungle": "fireflies",
+    "great-wave": "glow",
 }
 
 
