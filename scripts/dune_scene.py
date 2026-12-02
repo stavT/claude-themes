@@ -6,30 +6,37 @@ s is the hide, and the mouth is a gap in the head.
 
 
 def _worm(lift: int, tuck: int = 0) -> list[str]:
-    """A taper from the tail on the left to an open mouth on the right."""
-    grid = [["."] * 28 for _ in range(14)]
-    for x in range(2 + tuck, 26):
-        thickness = 1 + (x - 2) // 5
-        if x > 21:
-            thickness = 3
-        center = 7 - lift
-        for dy in range(-thickness, thickness + 1):
+    """A curving segmented body with a round mouth facing the side."""
+    grid = [["."] * 28 for _ in range(16)]
+    for x in range(1, 18):
+        if tuck and x < 1 + tuck:
+            continue
+        progress = (x - 1) / 16
+        center = 13 - int(7 * progress * progress) - min(lift, 2)
+        thick = 1 if x < 5 else 2
+        color = "d" if (x // 3) % 2 == 0 else "s"
+        for dy in range(-thick, thick + 1):
             y = center + dy
-            if 0 <= y < 14:
+            if 0 <= y < 16:
+                grid[y][x] = color
+    head_x, head_y = 22, 5 - min(lift, 2)
+    for y in range(16):
+        for x in range(28):
+            distance = ((x - head_x) ** 2 + (y - head_y) ** 2) ** 0.5
+            if 3.1 < distance <= 5.1:
                 grid[y][x] = "s"
-        if 22 <= x <= 24:
-            for dy in (-1, 0):
-                y = center + dy
-                if 0 <= y < 14:
-                    grid[y][x] = "."
+    for ox, oy in ((4, 0), (3, -2), (3, 2), (1, -4), (1, 4), (0, -5), (0, 5), (-2, -4), (-2, 4)):
+        x, y = head_x + ox, head_y + oy
+        if 0 <= x < 28 and 0 <= y < 16:
+            grid[y][x] = "t"
     return ["".join(row) for row in grid]
 
 
 def worm():
-    palette = {"s": "#C4924A"}
+    palette = {"s": "#C4924A", "d": "#7A4E20", "t": "#F0E2C4"}
     sunk = _worm(0)
     frames = (_worm(0), _worm(1), _worm(2), _worm(1, tuck=3))
     for frame in frames:
-        if len(frame) != 14 or any(len(row) != 28 for row in frame):
-            raise RuntimeError("worm grid must stay 28 by 14")
+        if len(frame) != 16 or any(len(row) != 28 for row in frame):
+            raise RuntimeError("worm grid must stay 28 by 16")
     return palette, [list(frame) for frame in frames], [row for row in sunk]

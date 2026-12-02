@@ -1,86 +1,95 @@
 """Pixel crest for the Great Wave theme.
 
-The grid is a 32 by 13 quantization of the public-domain print, matched to the
-reference still of that print. Sky is transparent. N is deep navy, B is faded
-Prussian, W is the foam. The other frames only move a few foam pixels.
+Three flat colors: N is deep navy, B is Prussian blue, W is cream foam. The
+crest hooks over an empty interior, and the claw tips are the only foam.
+The other frames move a claw pixel.
 """
 
 CREST = [
-    "................WWWWW...........",
-    "...............WWBBBW...........",
-    "..............WWBBWWWWW.........",
-    "..........WWWWWBBBWBBBW.........",
-    ".........WWNNNNNBWBWWWWWW.......",
-    ".......WWWBNNNNNNWWWWWBBWW......",
-    ".......WWNNNNNNNNBBWBWWBWWW.....",
-    ".......WWNNNNBNNNNWNBBBBWWW.....",
-    "WW.WWWWWWWNNNNNNNNBWWWWBBWW.....",
-    "NWWWWWWWWWWBNNNNBWWWWBWWWWW.....",
-    "WWWWWBWWWWWWBNNNBWWWWWBBWWW.....",
-    "WBWBWWNWWWWBWWBNWWWWWWWWWW......",
-    "BBBBNWWWBNNNWWNNWWW.WWWWWW......",
+    ".............WWWWW..........",
+    "...........WWBBBBWW.........",
+    ".........WWBBBBBBBWW........",
+    "........WBBBBBNNBBBBW.......",
+    ".......WBBBBN...NBBBBW......",
+    "......WBBBN.......NBBBWW....",
+    ".....WBBBN.........WBBBW....",
+    "....WBBBN...........WBW.W...",
+    "...WBBBN...............W.W..",
+    "...WBBN...................W.",
+    "..WBBBN.....................",
+    "..WBBBBN...........WW.......",
+    ".WBBBBBN..........WBBW......",
+    ".WBBBBBBN........WBBBBW.....",
+    "WBBBBBBBBNNNNWWBBBBBBBWWW...",
+    "NNNNNNNNNNNNNNNNNNNNNNNNNNNN",
 ]
 
-# Spray tucked.
 HOLD = [
-    "................WWWW............",
-    "...............WWBBBW...........",
-    "..............WWBBWWWWW.........",
-    "..........WWWWWBBBWBBBW.........",
-    ".........WWNNNNNBWBWWWWWW.......",
-    ".......WWWBNNNNNNWWWWWBBWW......",
-    ".......WWNNNNNNNNBBWBWWBWWW.....",
-    ".......WWNNNNBNNNNWNBBBBWWW.....",
-    "WW.WWWWWWWNNNNNNNNBWWWWBBWW.....",
-    "NWWWWWWWWWWBNNNNBWWWWBWWWWW.....",
-    "WWWWWBWWWWWWBNNNBWWWWWBBWWW.....",
-    "WBWBWWNWWWWBWWBNWWWWWWWWWW......",
-    "BBBBNWWWBNNNWWNNWWW.WWWWWW......",
+    ".............WWWW...........",
+    "...........WWBBBBWW.........",
+    ".........WWBBBBBBBWW........",
+    "........WBBBBBNNBBBBW.......",
+    ".......WBBBBN...NBBBBW......",
+    "......WBBBN.......NBBBWW....",
+    ".....WBBBN.........WBBBW....",
+    "....WBBBN...........WBW.W...",
+    "...WBBBN...............W.W..",
+    "...WBBN...................W.",
+    "..WBBBN.....................",
+    "..WBBBBN...........WW.......",
+    ".WBBBBBN..........WBBW......",
+    ".WBBBBBBN........WBBBBW.....",
+    "WBBBBBBBBNNNNWWBBBBBBBWWW...",
+    "NNNNNNNNNNNNNNNNNNNNNNNNNNNN",
 ]
 
-# A claw drops one cell.
 DRIP = [
-    "................WWWWW...........",
-    "...............WWBBBW...........",
-    "..............WWBBWWWWW.........",
-    "..........WWWWWBBBWBBBW.........",
-    ".........WWNNNNNBWBWWWWWW.......",
-    ".......WWWBNNNNNNWWWWWBBWWW.....",
-    ".......WWNNNNNNNNBBWBWWBWWW.....",
-    ".......WWNNNNBNNNNWNBBBBWWW.....",
-    "WW.WWWWWWWNNNNNNNNBWWWWBBWW.....",
-    "NWWWWWWWWWWBNNNNBWWWWBWWWWW.....",
-    "WWWWWBWWWWWWBNNNBWWWWWBBWWW.....",
-    "WBWBWWNWWWWBWWBNWWWWWWWWWW......",
-    "BBBBNWWWBNNNWWNNWWW.WWWWWW......",
+    ".............WWWWW..........",
+    "...........WWBBBBWW.........",
+    ".........WWBBBBBBBWW........",
+    "........WBBBBBNNBBBBW.......",
+    ".......WBBBBN...NBBBBW......",
+    "......WBBBN.......NBBBWW....",
+    ".....WBBBN.........WBBBW....",
+    "....WBBBN...........WBW.W...",
+    "...WBBBN...............W.WW.",
+    "...WBBN...................W.",
+    "..WBBBN.....................",
+    "..WBBBBN...........WW.......",
+    ".WBBBBBN..........WBBW......",
+    ".WBBBBBBN........WBBBBW.....",
+    "WBBBBBBBBNNNNWWBBBBBBBWWW...",
+    "NNNNNNNNNNNNNNNNNNNNNNNNNNNN",
 ]
 
-# Spray flicks left.
 FLICK = [
-    "...............WWWWW............",
-    "...............WWBBBW...........",
-    "..............WWBBWWWWW.........",
-    "..........WWWWWBBBWBBBW.........",
-    ".........WWNNNNNBWBWWWWWW.......",
-    ".......WWWBNNNNNNWWWWWBBWW......",
-    ".......WWNNNNNNNNBBWBWWBWWW.....",
-    ".......WWNNNNBNNNNWNBBBBWWW.....",
-    "WW.WWWWWWWNNNNNNNNBWWWWBBWW.....",
-    "NWWWWWWWWWWBNNNNBWWWWBWWWWW.....",
-    "WWWWWBWWWWWWBNNNBWWWWWBBWWW.....",
-    "WBWBWWNWWWWBWWBNWWWWWWWWWW......",
-    "BBBBNWWWBNNNWWNNWWW.WWWWWW......",
+    ".............WWWWW..........",
+    "...........WWBBBBWW.........",
+    ".........WWBBBBBBBWW........",
+    "........WBBBBBNNBBBBW.......",
+    ".......WBBBBN...NBBBBW......",
+    "......WBBBN.......NBBBWWW...",
+    ".....WBBBN.........WBBBW....",
+    "....WBBBN...........WBW.W...",
+    "...WBBBN...............W.W..",
+    "...WBBN...................W.",
+    "..WBBBN.....................",
+    "..WBBBBN...........WWW......",
+    ".WBBBBBN..........WBBW......",
+    ".WBBBBBBN........WBBBBW.....",
+    "WBBBBBBBBNNNNWWBBBBBBBWWW...",
+    "NNNNNNNNNNNNNNNNNNNNNNNNNNNN",
 ]
 
 
 def wave():
     palette = {
         "N": "#10243C",
-        "B": "#3C6484",
-        "W": "#E4D6BA",
+        "B": "#1A4E96",
+        "W": "#E8D6B0",
     }
     frames = (HOLD, CREST, DRIP, FLICK)
     for frame in frames:
-        if len(frame) != 13 or any(len(row) != 32 for row in frame):
-            raise RuntimeError("wave grid must stay 32 by 13")
+        if len(frame) != 16 or any(len(row) != 28 for row in frame):
+            raise RuntimeError("wave grid must stay 28 by 16")
     return palette, [list(frame) for frame in frames], [row for row in CREST]

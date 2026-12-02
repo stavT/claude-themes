@@ -14,7 +14,7 @@ The pixel mascot is an original drawing of a saucer, a neck, a secondary hull, a
 
 This is an unofficial fan tribute. It is not affiliated with or endorsed by Paramount or CBS. Star Trek and USS Enterprise are trademarks of Paramount and CBS.
 
-Great Wave’s wallpaper is a public-domain impression of Hokusai’s print, kept in its original orientation: the curl sits on the left under the text scrim, and Fuji stays in the frame. The paper is graded toward a dim warm grey-navy and the foam toward muted cream. The curl mascot is not in the photograph.
+Great Wave’s wallpaper is a public-domain impression of Hokusai’s print, kept in its original orientation: the curl sits on the left under the text scrim, and the right of the frame keeps the Prussian indigo and the cream foam. Fuji stays in the frame. The curl mascot is not in the photograph.
 
 - Title: Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave
 - Artist: Katsushika Hokusai, ca. 1830–32
@@ -22,7 +22,7 @@ Great Wave’s wallpaper is a public-domain impression of Hokusai’s print, kep
 - Credit: The Metropolitan Museum of Art, Open Access. H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929. Object 45434. `isPublicDomain` is true.
 - File: `pack/great-wave/assets/wallpaper.jpg`
 
-The pixel mascot is a 32 by 13 quantization of that same print, reduced to navy, faded Prussian, and cream. It is the crest of the print, not a separate drawing.
+The pixel mascot is the crest of that print, cleaned to three flat colors: navy, Prussian blue, and cream. The interior of the curl is empty. It is not a separate drawing.
 
 Rebel’s wallpaper is a public-domain NASA photograph of Saturn’s moon Mimas, graded dark so the text sits in the black sky and the crater stays on the right.
 
@@ -46,12 +46,12 @@ Dune’s wallpaper is a public-domain NASA photograph of linear dunes in the Nam
 
 The pixel sandworm is an original drawing. It is not a still from a film. This is an unofficial fan tribute. It is not affiliated with or endorsed by the rights holders of Dune.
 
-Drone’s wallpaper is a public-domain NASA aerial photograph of an airfield.
+Drone’s wallpaper is a public-domain NASA EarthKAM photograph looking straight down at open desert and center-pivot fields, graded dark with a faint cyan reticle.
 
-- Title: Hangar One, NAS Moffett Field, California
-- NASA ID: `ARC-1992-AC92-0222-98`
-- Source: https://images.nasa.gov/details/ARC-1992-AC92-0222-98
-- Credit: NASA Ames Research Center. Oblique aerial view.
+- Title: Sand Dunes and Center-Pivot Irrigation in Saudi Arabia
+- NASA ID: `PIA11069`
+- Source: https://images.nasa.gov/details/PIA11069
+- Credit: NASA EarthKAM. Pivot irrigation near As Sulayyil, with the edge of the Rub' al-Khali.
 - Use: NASA images are generally not copyrighted.
 - File: `pack/drone/assets/wallpaper.jpg`
 

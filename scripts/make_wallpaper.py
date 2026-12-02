@@ -8,7 +8,7 @@ pixel accents are applied. The mascot is not painted into the image.
 import argparse
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageEnhance, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 
 WIDTH, HEIGHT = 2560, 1440
 
@@ -154,39 +154,58 @@ def _smooth(edge0: float, edge1: float, value: float) -> float:
 
 
 def _grade_wave_photo(image: Image.Image, tint: tuple[int, int, int]) -> Image.Image:
-    """Low-key grade. Paper becomes a dim warm grey-navy, foam a muted cream, indigo a faded Prussian."""
+    """Keep the print readable. Indigo stays Prussian blue and the foam stays cream."""
     pixels = image.load()
     tr, tg, tb = tint
-    paper_hue = (tr * 0.18 + 28, tg * 0.18 + 30, tb * 0.14 + 36)
-    foam_cap = (96.0, 90.0, 78.0)
+    paper_hue = (tr * 0.2 + 42, tg * 0.2 + 40, tb * 0.15 + 36)
+    prussian = (16.0, 58.0, 132.0)
+    foam_cap = (214.0, 198.0, 162.0)
+    prussian_luma = 0.2126 * prussian[0] + 0.7152 * prussian[1] + 0.0722 * prussian[2]
     for y in range(image.height):
         for x in range(image.width):
             red, green, blue = [float(channel) for channel in pixels[x, y]]
             luma = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255
             chroma = (max(red, green, blue) - min(red, green, blue)) / 255
-            warmth = (red - blue) / 255
             blue_lead = max(0.0, blue - max(red, green)) / 255
-            gain = 0.17 + 0.30 * (1 - luma)
+            gain = 0.55 + 0.22 * (1 - luma)
             mixed_r = red * gain
             mixed_g = green * gain
             mixed_b = blue * gain
-            paper = (1 - _smooth(0.035, 0.16, chroma)) * _smooth(0.30, 0.68, luma)
-            paper *= 1 - _smooth(0.04, 0.14, blue_lead)
-            shift = paper * 0.92
+            paper = (1 - _smooth(0.04, 0.16, chroma)) * (1 - _smooth(0.02, 0.10, blue_lead))
+            shift = paper * 0.45
             mixed_r = mixed_r * (1 - shift) + paper_hue[0] * shift
             mixed_g = mixed_g * (1 - shift) + paper_hue[1] * shift
             mixed_b = mixed_b * (1 - shift) + paper_hue[2] * shift
-            # Keep the water's luminance, drop the chroma toward a grey Prussian.
-            tide = _smooth(0.012, 0.07, blue_lead) * (1 - paper) * 0.82
-            grey = 0.2126 * mixed_r + 0.7152 * mixed_g + 0.0722 * mixed_b
-            mixed_r = mixed_r * (1 - tide) + (grey * 0.82) * tide
-            mixed_g = mixed_g * (1 - tide) + (grey * 0.92) * tide
-            mixed_b = mixed_b * (1 - tide) + (grey * 1.05 + 8) * tide
-            foam = _smooth(0.58, 0.84, luma) * _smooth(0.0, 0.10, max(warmth, 0.0)) * (1 - min(1.0, tide))
+            tide = _smooth(0.015, 0.08, max(blue_lead, chroma * 0.35)) * (1 - paper)
+            tone = 0.2126 * mixed_r + 0.7152 * mixed_g + 0.0722 * mixed_b
+            scale = max(0.35, min(1.35, tone / prussian_luma))
+            mixed_r = mixed_r * (1 - tide) + prussian[0] * scale * tide
+            mixed_g = mixed_g * (1 - tide) + prussian[1] * scale * tide
+            mixed_b = mixed_b * (1 - tide) + prussian[2] * scale * tide
+            foam = _smooth(0.52, 0.78, luma) * (1 - _smooth(0.03, 0.12, blue_lead)) * (1 - tide * 0.85)
             pixels[x, y] = (
                 int(max(0.0, min(255.0, mixed_r * (1 - foam) + foam_cap[0] * foam))),
                 int(max(0.0, min(255.0, mixed_g * (1 - foam) + foam_cap[1] * foam))),
                 int(max(0.0, min(255.0, mixed_b * (1 - foam) + foam_cap[2] * foam))),
+            )
+    return image
+
+
+def _lift_wave_detail(image: Image.Image) -> Image.Image:
+    """Sharpen the crest. The right of the frame, where the scrim lifts, gets the most."""
+    soft = image.filter(ImageFilter.GaussianBlur(radius=1.3))
+    source = image.load()
+    blurred = soft.load()
+    width, height = image.size
+    for y in range(height):
+        for x in range(width):
+            amount = 0.35 + 0.85 * _smooth(0.42, 0.72, x / (width - 1))
+            red, green, blue = source[x, y]
+            br, bg, bb = blurred[x, y]
+            source[x, y] = (
+                int(max(0, min(255, red + (red - br) * amount))),
+                int(max(0, min(255, green + (green - bg) * amount))),
+                int(max(0, min(255, blue + (blue - bb) * amount))),
             )
     return image
 
@@ -245,22 +264,30 @@ def _remove_specks(image: Image.Image) -> Image.Image:
     return Image.fromarray(source.astype(np.uint8), "RGB")
 
 
-def _text_scrims(image: Image.Image) -> Image.Image:
+def _text_scrims(image: Image.Image, reach: float = 0.66, plateau: tuple[float, float, float] | None = None) -> Image.Image:
     """Feather a left scrim and a footer scrim. No flat band and no hard edge.
 
-    The densest point of the left scrim keeps about a fifth of the print,
-    so the water still reads through it.
+    The densest point of the left scrim keeps a little of the print, so the
+    water still reads through it. `reach` is how far a gaussian scrim spreads.
+    `plateau` is (hold, end, peak): full strength until `hold`, then gone by `end`.
     """
     pixels = image.load()
     width, height = image.size
     dark = (5, 8, 14)
     for y in range(height):
         y_term = y / (height - 1)
-        bottom = _smooth(0.58, 1.0, y_term) * 0.70
+        if plateau is None:
+            bottom = _smooth(0.58, 1.0, y_term) * 0.70
+        else:
+            bottom = _smooth(0.72, 0.90, y_term) * 0.92
         for x in range(width):
             x_term = x / (width - 1)
-            # Gaussian falloff from the left edge. Peak mix is 0.80, so 20% of the print remains.
-            left = 0.80 * (2.718281828 ** -((x_term / 0.66) ** 2))
+            if plateau is None:
+                # Gaussian falloff from the left edge. Peak mix is 0.80, so 20% of the print remains.
+                left = 0.80 * (2.718281828 ** -((x_term / reach) ** 2))
+            else:
+                hold, end, peak = plateau
+                left = peak * (1 - _smooth(hold, end, x_term))
             shade = 1 - (1 - left) * (1 - bottom)
             red, green, blue = pixels[x, y]
             pixels[x, y] = (
@@ -286,11 +313,30 @@ def place_print(source: Path, output: Path, tint: str, quality: int) -> None:
     image = src.crop((left, top, left + crop_w, top + crop_h))
     image = image.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
     image = _grade_wave_photo(image, _hex(tint))
-    image = _smooth_paper(image)
+    image = _lift_wave_detail(image)
     image = _remove_specks(image)
-    image = _text_scrims(image)
+    # The scrim covers the text column and is gone across the right 45%.
+    # Full strength through the text column, then a long feather so the right of the print has no edge.
+    image = _text_scrims(image, plateau=(0.44, 0.78, 0.87))
     output.parent.mkdir(parents=True, exist_ok=True)
     image.save(output, "JPEG", quality=quality, optimize=True)
+
+
+def _hud_brackets(image: Image.Image) -> Image.Image:
+    """A faint cyan reticle in the open upper-right, clear of the text column."""
+    overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    pen = ImageDraw.Draw(overlay)
+    color = (94, 208, 216, 78)
+    arm = 64
+    marks = ((1680, 150, 1, 1), (2320, 150, -1, 1), (2320, 520, -1, -1))
+    for x, y, sx, sy in marks:
+        pen.line([(x, y), (x + sx * arm, y)], fill=color, width=3)
+        pen.line([(x, y), (x, y + sy * arm)], fill=color, width=3)
+    cx, cy = 2060, 340
+    pen.ellipse((cx - 16, cy - 16, cx + 16, cy + 16), outline=color, width=2)
+    for start, end in (((cx - 40, cy), (cx - 22, cy)), ((cx + 22, cy), (cx + 40, cy)), ((cx, cy - 40), (cx, cy - 22)), ((cx, cy + 22), (cx, cy + 40))):
+        pen.line([start, end], fill=color, width=2)
+    return Image.alpha_composite(image.convert("RGBA"), overlay).convert("RGB")
 
 
 def place_scene(source: Path, output: Path, tint: str, quality: int, mode: str) -> None:
@@ -310,6 +356,12 @@ def place_scene(source: Path, output: Path, tint: str, quality: int, mode: str) 
         image = ImageEnhance.Color(image).enhance(0.5)
         image = ImageEnhance.Brightness(image).enhance(0.38)
         image = _grade_toward(image, _hex(tint), 0.35)
+    elif mode == "terrain":
+        image = _cover(src)
+        image = ImageEnhance.Color(image).enhance(0.72)
+        image = ImageEnhance.Brightness(image).enhance(0.46)
+        image = _grade_toward(image, _hex(tint), 0.28)
+        image = _hud_brackets(image)
     elif mode == "aerial":
         width, height = src.size
         src = src.crop((int(width * 0.18), 0, int(width * 0.83), height))
@@ -347,14 +399,14 @@ def main() -> None:
     parser.add_argument("--accents", type=int, default=4)
     parser.add_argument("--quality", type=int, default=80)
     parser.add_argument("--grade", type=float, default=0.0)
-    parser.add_argument("--layout", choices=("cover", "orb", "print", "moon", "dunes", "aerial"), default="cover")
+    parser.add_argument("--layout", choices=("cover", "orb", "print", "moon", "dunes", "aerial", "terrain"), default="cover")
     parser.add_argument("--center", default="1760,980")
     parser.add_argument("--scale", type=float, default=1.65)
     args = parser.parse_args()
     if args.layout == "print":
         place_print(args.source, args.output, args.tint, args.quality)
         return
-    if args.layout in {"moon", "dunes", "aerial"}:
+    if args.layout in {"moon", "dunes", "aerial", "terrain"}:
         place_scene(args.source, args.output, args.tint, args.quality, args.layout)
         return
     if args.layout == "orb":

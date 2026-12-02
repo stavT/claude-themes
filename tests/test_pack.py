@@ -40,18 +40,18 @@ def test_pack_matches_spec_contract():
         elif theme_id == "great-wave":
             assert theme.raw["pixelArt"]["fps"] == 4
             assert len(frames) == 4
-            assert all(len(frame) == 13 and all(len(row) == 32 for row in frame) for frame in frames)
+            assert all(len(frame) == 16 and all(len(row) == 28 for row in frame) for frame in frames)
             assert theme.raw["presentation"] == "window"
             assert theme.raw["status"]["activities"] == ["on the water", "under the curl"]
         elif theme_id == "rebel":
             assert theme.raw["pixelArt"]["fps"] == 4
             assert len(frames) == 4
-            assert all(len(frame) == 12 and all(len(row) == 28 for row in frame) for frame in frames)
+            assert all(len(frame) == 16 and all(len(row) == 28 for row in frame) for frame in frames)
             assert theme.raw["presentation"] == "window"
         elif theme_id == "dune":
             assert theme.raw["pixelArt"]["fps"] == 4
             assert len(frames) == 4
-            assert all(len(frame) == 14 and all(len(row) == 28 for row in frame) for frame in frames)
+            assert all(len(frame) == 16 and all(len(row) == 28 for row in frame) for frame in frames)
             assert theme.raw["presentation"] == "window"
         elif theme_id == "drone":
             assert theme.raw["pixelArt"]["fps"] == 4

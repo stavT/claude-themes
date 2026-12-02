@@ -3,8 +3,8 @@
 ## Unreleased
 
 - Removed TARDIS, Monolith, and Jungle. The pack is Spock, Great Wave, Rebel, Dune, and Drone.
-- Great Wave keeps Hokusai's print in its original orientation, full-bleed, with a feathered scrim and a crest quantized from the print.
-- Rebel, Dune, and Drone use the same window: a full-bleed public-domain photograph, a feathered scrim, and a small mascot. Rebel crosses Mimas, Dune crosses the Namib dunes, and Drone holds over a NASA airfield.
+- Great Wave keeps Hokusai's print in its original orientation, full-bleed. The left scrim stops before the right of the frame, so the Prussian indigo and cream foam stay visible. The crest mascot is three flat colors.
+- Rebel, Dune, and Drone use the same window: a full-bleed public-domain photograph, a feathered scrim, and a small mascot. Rebel crosses Mimas in an original starfighter, Dune crosses the Namib dunes on a segmented sandworm, and Drone holds over a NASA view of desert fields.
 - Spock's banner is a viewscreen, a nebula, and a ship crossing the glass.
 - The plugin command is `/theme:set`. The plugin name is `theme` and the command file is `set`, because `/theme` is Claude Code's built-in picker.
 
