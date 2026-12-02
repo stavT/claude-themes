@@ -36,7 +36,7 @@ def test_pack_matches_spec_contract():
         if theme_id == "spock":
             assert theme.raw["pixelArt"]["fps"] == 4
             assert len(frames) == 4
-            assert all(len(frame) == 12 and all(len(row) == 24 for row in frame) for frame in frames)
+            assert all(len(frame) == 16 and all(len(row) == 26 for row in frame) for frame in frames)
             assert theme.raw["presentation"] == "window"
             assert theme.raw["status"]["activities"] == ["on the bridge", "at the science station"]
         else:
@@ -53,8 +53,8 @@ def test_animation_beats():
     spock_frames = themes["spock"].raw["pixelArt"]["frames"]
     assert "b" not in "".join(spock_frames[0])
     assert "b" in "".join(spock_frames[1])
-    assert spock_frames[1][2] != spock_frames[2][2]
-    assert "rr" in spock_frames[1][1]
+    assert spock_frames[1][0] != spock_frames[2][0]
+    assert "rr" in spock_frames[1][0]
     assert spock_frames[0] != spock_frames[3]
     assert "yyyy" in themes["tardis"].raw["pixelArt"]["frames"][1][1]
     assert "kkkk" in themes["tardis"].raw["pixelArt"]["frames"][0][1]

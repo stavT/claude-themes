@@ -225,7 +225,7 @@ def render_banner(theme: dict, style: str, now: float | None = None, banner_at: 
         if len(rows) >= 24:
             start = len(rows) // 4
             rows = rows[start : start + len(rows) // 2]
-        elif len(rows) > 12:
+        elif len(rows) > 20:
             rows = rows[4:10]
     background = _rgb((theme.get("terminal") or {}).get("background", "#000000"))
     lines = []
