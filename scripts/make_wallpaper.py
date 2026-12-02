@@ -293,6 +293,37 @@ def place_print(source: Path, output: Path, tint: str, quality: int) -> None:
     image.save(output, "JPEG", quality=quality, optimize=True)
 
 
+def place_scene(source: Path, output: Path, tint: str, quality: int, mode: str) -> None:
+    """Full-bleed a public-domain photograph and lay the same feathered scrims on it."""
+    src = Image.open(source).convert("RGB")
+    if mode == "moon":
+        scale = 1180 / src.height
+        resized = src.resize((round(src.width * scale), round(src.height * scale)), Image.Resampling.LANCZOS)
+        image = Image.new("RGB", (WIDTH, HEIGHT), (0, 0, 0))
+        image.paste(resized, (int(1980 - resized.width / 2), int(820 - resized.height / 2)))
+        image = ImageEnhance.Brightness(image).enhance(0.62)
+        image = _grade_toward(image, _hex(tint), 0.18)
+    elif mode == "dunes":
+        width, height = src.size
+        src = src.crop((int(width * 0.12), int(height * 0.04), int(width * 0.98), int(height * 0.70)))
+        image = _cover(src)
+        image = ImageEnhance.Color(image).enhance(0.5)
+        image = ImageEnhance.Brightness(image).enhance(0.38)
+        image = _grade_toward(image, _hex(tint), 0.35)
+    elif mode == "aerial":
+        width, height = src.size
+        src = src.crop((int(width * 0.18), 0, int(width * 0.83), height))
+        image = _cover(src)
+        image = ImageEnhance.Color(image).enhance(0.4)
+        image = ImageEnhance.Brightness(image).enhance(0.34)
+        image = _grade_toward(image, _hex(tint), 0.5)
+    else:
+        raise SystemExit(f"unknown scene {mode}")
+    image = _text_scrims(image)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    image.save(output, "JPEG", quality=quality, optimize=True)
+
+
 def grade(source: Path, output: Path, tint: str, strength: float, accent: str, accents: int, quality: int, grade_amount: float) -> None:
     image = _cover(Image.open(source))
     image = ImageEnhance.Color(image).enhance(0.85)
@@ -316,12 +347,15 @@ def main() -> None:
     parser.add_argument("--accents", type=int, default=4)
     parser.add_argument("--quality", type=int, default=80)
     parser.add_argument("--grade", type=float, default=0.0)
-    parser.add_argument("--layout", choices=("cover", "orb", "print"), default="cover")
+    parser.add_argument("--layout", choices=("cover", "orb", "print", "moon", "dunes", "aerial"), default="cover")
     parser.add_argument("--center", default="1760,980")
     parser.add_argument("--scale", type=float, default=1.65)
     args = parser.parse_args()
     if args.layout == "print":
         place_print(args.source, args.output, args.tint, args.quality)
+        return
+    if args.layout in {"moon", "dunes", "aerial"}:
+        place_scene(args.source, args.output, args.tint, args.quality, args.layout)
         return
     if args.layout == "orb":
         cx, cy = (int(part) for part in args.center.split(","))

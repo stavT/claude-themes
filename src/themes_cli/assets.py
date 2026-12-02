@@ -8,6 +8,7 @@ SHADER_FOR = {
     "rebel": "rain",
     "dune": "sand",
     "great-wave": "glow",
+    "drone": "glow",
 }
 
 

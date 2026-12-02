@@ -67,6 +67,23 @@ Spock set the standard: a full-bleed photograph, a small mascot, and text that c
       <b>🌊 Great Wave</b><br>
       <code>great-wave</code>
     </td>
+    <td align="center">
+      <img src="docs/previews/rebel-mascot.png" width="200" alt="Rebel mascot, a small starfighter."><br>
+      <b>✨ Rebel</b><br>
+      <code>rebel</code>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/previews/dune-mascot.png" width="200" alt="Dune mascot, a sandworm."><br>
+      <b>🏜️ Dune</b><br>
+      <code>dune</code>
+    </td>
+    <td align="center">
+      <img src="docs/previews/drone-mascot.png" width="200" alt="Drone mascot, a quadcopter seen from above."><br>
+      <b>🚁 Drone</b><br>
+      <code>drone</code>
+    </td>
   </tr>
 </table>
 

@@ -35,6 +35,9 @@ GREEN = (125, 206, 160)
 RED = (224, 107, 107)
 
 
+MARKS_PATH = ROOT / "docs" / "fonts" / "ThemeMarks.ttf"
+
+
 def font_path(char: str) -> Path:
     if char == ASTERISK:
         return SYMBOL_PATH
@@ -42,6 +45,8 @@ def font_path(char: str) -> Path:
         return EMOJI_PATH
     if char == WAVE:
         return WAVE_PATH
+    if ord(char) in {0x2728, 0x1F3DC, 0xFE0F, 0x1F681}:
+        return MARKS_PATH
     return FONT_PATH
 
 
@@ -379,10 +384,71 @@ def main() -> None:
     print(f"frames {len(frames)} seconds {len(frames) / 4:.1f} bytes {raw.stat().st_size}")
 
 
+def render_theme(theme_id: str) -> None:
+    """Window, mascot, silhouette, and a composite demo GIF for one pack theme."""
+    theme = json.loads((ROOT / "pack" / theme_id / "theme.json").read_text())
+    frames = theme["pixelArt"]["frames"]
+    palette = theme["pixelArt"]["palette"]
+    accent = tuple(int(theme["colors"]["accent"].lstrip("#")[i : i + 2], 16) for i in (0, 2, 4))
+    amber = (230, 195, 106)
+    green = tuple(int(theme["terminal"]["green"].lstrip("#")[i : i + 2], 16) for i in (0, 2, 4))
+    red = tuple(int(theme["terminal"]["red"].lstrip("#")[i : i + 2], 16) for i in (0, 2, 4))
+    prompt = {"rebel": "lock the foils", "dune": "cross the ridge", "drone": "hold position"}[theme_id]
+    verbs = theme["spinnerVerbs"]
+    fail = theme["moods"]["error"]["status"]
+    ok = theme["moods"]["success"]["status"]
+    idle = theme["status"]["idle"]
+    preview_dir = ROOT / "docs" / "previews"
+    still = theme_window(
+        theme,
+        frames,
+        palette,
+        {"prompt": prompt, "body": f"{ASTERISK} {verbs[0]}…", "body_color": accent, "frame": 1, "phrase": idle},
+    )
+    still.save(preview_dir / f"{theme_id}-window.png")
+    _plate(frames[1], palette).save(preview_dir / f"{theme_id}-mascot.png")
+    _plate(frames[1], palette, solid=(236, 240, 246)).save(preview_dir / f"{theme_id}-silhouette.png")
+    beats = [
+        (16, {"frame": 0, "phrase": idle}),
+        (12, {"prompt": prompt, "frame": 1, "phrase": theme["status"].get("activities", [idle])[-1]}),
+        (8, {"prompt": prompt, "body": f"{ASTERISK} {verbs[0]}…", "body_color": accent, "frame": 1, "phrase": idle}),
+        (8, {"prompt": prompt, "body": f"{ASTERISK} {verbs[1]}…", "body_color": accent, "frame": 2, "phrase": idle}),
+        (8, {"prompt": prompt, "body": f"{ASTERISK} {verbs[2]}…", "body_color": accent, "frame": 1, "phrase": idle}),
+        (8, {"prompt": prompt, "body": f"{ASTERISK} {verbs[3]}…", "body_color": accent, "frame": 3, "phrase": idle}),
+        (16, {"prompt": prompt, "body": "The check failed.", "body_color": red, "frame": 0, "phrase": fail, "phrase_color": amber, "quote": theme["moods"]["error"]["quotes"][0]}),
+        (16, {"prompt": prompt, "body": "The check passed.", "body_color": green, "frame": 1, "phrase": ok, "phrase_color": green, "quote": theme["quotes"][0]}),
+        (12, {"prompt": prompt, "body": "The check passed.", "body_color": green, "input": "/theme:set", "frame": 2, "phrase": ok, "phrase_color": green}),
+        (12, {"prompt": prompt, "body": "The check passed.", "body_color": green, "input": f"/theme:set {theme_id}", "frame": 1, "phrase": idle}),
+    ]
+    gif_frames = []
+    for count, state in beats:
+        for step in range(count):
+            shown = dict(state)
+            shown["frame"] = (state.get("frame", 0) + step) % 4
+            gif_frames.append(theme_window(theme, frames, palette, shown).quantize(colors=48, method=Image.Quantize.MEDIANCUT))
+    raw = preview_dir / f"{theme_id}-demo.gif"
+    gif_frames[0].save(raw, save_all=True, append_images=gif_frames[1:], duration=250, loop=0, optimize=False, disposal=2)
+    import subprocess
+    import tempfile
+
+    palette_path = Path(tempfile.gettempdir()) / f"{theme_id}-palette.png"
+    packed = Path(tempfile.gettempdir()) / f"{theme_id}-demo.gif"
+    subprocess.run(["ffmpeg", "-y", "-i", str(raw), "-vf", "fps=4,palettegen=stats_mode=diff:max_colors=192", "-update", "1", str(palette_path)], check=True, capture_output=True)
+    subprocess.run(
+        ["ffmpeg", "-y", "-i", str(raw), "-i", str(palette_path), "-lavfi", "fps=4[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle", str(packed)],
+        check=True,
+        capture_output=True,
+    )
+    packed.replace(raw)
+    print(f"{theme_id} frames {len(gif_frames)} seconds {len(gif_frames) / 4:.1f} bytes {raw.stat().st_size}")
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "--theme" and sys.argv[2] == "great-wave":
         render_great_wave()
+    elif len(sys.argv) > 2 and sys.argv[1] == "--theme" and sys.argv[2] in {"rebel", "dune", "drone"}:
+        render_theme(sys.argv[2])
     elif len(sys.argv) == 1:
         main()
     else:
-        raise SystemExit("usage: render_window.py [--theme great-wave]")
+        raise SystemExit("usage: render_window.py [--theme great-wave|rebel|dune|drone]")

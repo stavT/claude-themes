@@ -56,7 +56,7 @@ def test_project_file_overrides_the_status_theme(tmp_path: Path):
     assert shown["session"] == "north-trail"
     assert shown["banner"] == "compact"
     assert shown["idle"] == "suit sealed"
-    assert "chrome" not in shown
+    assert shown["chrome"] == "window"
 
 
 def test_claude_theme_fills_in_when_the_project_file_is_absent(tmp_path: Path, monkeypatch):
@@ -74,7 +74,7 @@ def test_claude_theme_fills_in_when_the_project_file_is_absent(tmp_path: Path, m
     (home / ".ambiance" / "themes" / "dune" / "theme.json").write_text(json.dumps(dune))
     kept = apply_project(shown, {"id": "dune"}, home)
     assert kept["name"] == "Dune"
-    assert "chrome" not in kept
+    assert kept["chrome"] == "window"
 
 
 def test_stop_hook_prints_a_line_and_does_not_loop(tmp_path: Path):

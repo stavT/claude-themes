@@ -5,6 +5,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from drone_scene import quadcopter
+from dune_scene import worm
+from rebel_scene import fighter
 from spock_scene import enterprise
 from wave_scene import wave
 
@@ -207,6 +210,15 @@ def _pixel_art(spec: dict) -> dict:
     if spec["id"] == "great-wave":
         palette, frames, _error = wave()
         return {"palette": palette, "fps": 4, "frames": frames}
+    if spec["id"] == "rebel":
+        palette, frames, _error = fighter()
+        return {"palette": palette, "fps": 4, "frames": frames}
+    if spec["id"] == "dune":
+        palette, frames, _error = worm()
+        return {"palette": palette, "fps": 4, "frames": frames}
+    if spec["id"] == "drone":
+        palette, frames, _error = quadcopter()
+        return {"palette": palette, "fps": 4, "frames": frames}
     return {"palette": spec["palette"], "fps": 4, "frames": spec["frames"]}
 
 
@@ -216,6 +228,15 @@ def _error_frame(spec: dict):
         return error
     if spec["id"] == "great-wave":
         _palette, _frames, error = wave()
+        return error
+    if spec["id"] == "rebel":
+        _palette, _frames, error = fighter()
+        return error
+    if spec["id"] == "dune":
+        _palette, _frames, error = worm()
+        return error
+    if spec["id"] == "drone":
+        _palette, _frames, error = quadcopter()
         return error
     return spec["err_frame"]
 
@@ -320,7 +341,8 @@ THEMES = [
         "emoji": "✨",
         "tagline": "One pass over a pale moon",
         "universe": "Star Wars",
-        "description": "An orange starfighter crosses a pale moon. The foils open for the run, and the hull goes red when a check fails.",
+        "description": "An original starfighter crosses a pale moon. The foils open for the run, and the hull goes red when a check fails.",
+        "presentation": "window",
         "tags": ["star-wars", "rebel"],
         "shader": "stars",
         "banner": ["  __/\\__  ", " /_||||_\\ ", "   /  \\   "],
@@ -346,7 +368,8 @@ THEMES = [
         "emoji": "🏜️",
         "tagline": "A sealed suit on the ridge",
         "universe": "Dune",
-        "description": "A stillsuit stands on a dune. A worm sign breaks the sand, and the ridge splits when a check fails.",
+        "description": "A sandworm crosses a real dune field. The body rises, and the mouth stays open when a check fails.",
+        "presentation": "window",
         "tags": ["dune", "desert"],
         "shader": "glow",
         "banner": ["  /\\/\\/\\  ", " |  ||  | ", " /______\\ "],
@@ -392,6 +415,35 @@ THEMES = [
         "ok_status": "the line holds",
         "ok_quote": "the line holds",
         "palette": {"B": "#143A66"},
+        "frames": ["." * 20] * 12,
+        "err_frame": ["." * 20] * 12,
+    },
+    {
+        "id": "drone",
+        "name": "Drone",
+        "emoji": "🚁",
+        "glyph": "✚",
+        "tagline": "Autonomy online",
+        "universe": "The air",
+        "description": "A public-domain airfield from above, and a small quadcopter holding position. The rotors turn, and the nav light blinks.",
+        "presentation": "window",
+        "tags": ["drone", "aerial", "flight"],
+        "shader": "glow",
+        "banner": ["  __  __  ", " /__||__\\ ", "   /  \\   "],
+        "colors": {"bg": "#0C1418", "fg": "#E6F4F6", "accent": "#5ED0D8", "sec": "#E4D2A8", "muted": "#8AA8B0", "red": "#E07A6A", "green": "#7DCEA0", "yellow": "#E6C36A", "blue": "#5ED0D8", "purple": "#C4B0D4", "cyan": "#8FE0E4"},
+        "quotes": ["Hold the altitude.", "The lock is good.", "Four rotors, one heading.", "The wind is in the log.", "Stay inside the fence.", "The picture is steady."],
+        "spinner": ["Arming motors", "Acquiring GPS lock", "Holding position", "Planning waypoints", "Fusing IMU data"],
+        "duration": ["Flew for {d}", "Held for {d}"],
+        "idle": "on station",
+        "activities": ["on station", "holding position"],
+        "working": "holding position",
+        "welcome": "Drone: motors are armed.",
+        "persona": "You speak like a pilot reading a checklist, short and plain, with at most one image of a rotor, a light, or the ground below per reply. You do not claim a call sign, and you do not quote a manual.",
+        "err_status": "Failsafe: RTL",
+        "err_quote": "Failsafe: RTL",
+        "ok_status": "Mission complete",
+        "ok_quote": "Mission complete",
+        "palette": {"b": "#1E3A44"},
         "frames": ["." * 20] * 12,
         "err_frame": ["." * 20] * 12,
     },

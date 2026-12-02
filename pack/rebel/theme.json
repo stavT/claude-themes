@@ -4,7 +4,7 @@
   "name": "Rebel",
   "tagline": "One pass over a pale moon",
   "emoji": "\u2728",
-  "description": "An orange starfighter crosses a pale moon. The foils open for the run, and the hull goes red when a check fails.",
+  "description": "An original starfighter crosses a pale moon. The foils open for the run, and the hull goes red when a check fails.",
   "universe": "Star Wars",
   "author": "themes",
   "tags": [
@@ -24,67 +24,68 @@
   "pixelArt": {
     "palette": {
       "o": "#E07A3D",
-      "m": "#C4B49A",
-      "f": "#A89880",
+      "f": "#C4B49A",
+      "c": "#F0E6D2",
+      "e": "#E6C36A",
       "r": "#E06B5A"
     },
     "fps": 4,
     "frames": [
       [
-        "....................",
-        "............mmmm....",
-        "....................",
-        "......oooooooo......",
-        ".....foooooooof.....",
-        "....ffooooooooff....",
-        ".....foooooooof.....",
-        "......oooooooo......",
-        "....................",
-        "....................",
-        "....................",
-        "...................."
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "......ffffffffffffffoo......",
+        "........occooooooooooooooo..",
+        "........ocooooooooooooooooo.",
+        "......ffffffffffffffoo......",
+        "............................",
+        "............................",
+        "............................",
+        "............................"
       ],
       [
-        "....................",
-        "............mmmm....",
-        "....................",
-        "......oooooooo......",
-        ".....foooooooof.....",
-        "....ffooooooooff....",
-        ".....foooooooof.....",
-        "......oooooooo......",
-        "....................",
-        "....................",
-        "....................",
-        "...................."
+        "............................",
+        "..........ffffff............",
+        "..........ffffff............",
+        "........ffffffffff..........",
+        "........ooffffffoooooo......",
+        "........occooooooooooooooo..",
+        "........ocooooooooooooooooo.",
+        "........ooffffffoooooo......",
+        "........ffffffffff..........",
+        "..........ffffff............",
+        "..........ffffff............",
+        "............................"
       ],
       [
-        "....................",
-        "............mmmm....",
-        "..ffff..............",
-        "......oooooooo......",
-        ".....foooooooof.....",
-        "....ffooooooooff....",
-        ".....foooooooof.....",
-        "......oooooooo......",
-        "..ffff..............",
-        "....................",
-        "....................",
-        "...................."
+        "............................",
+        "............................",
+        "..........ffffff............",
+        "........ffffffffff..........",
+        "........oooooooooooooo......",
+        "........occooooooooooooooo..",
+        "........ocooooooooooooooooo.",
+        "........oooooooooooooo......",
+        "........ffffffffff..........",
+        "..........ffffff............",
+        "............................",
+        "............................"
       ],
       [
-        "....................",
-        "............mmmm....",
-        "..ffff..............",
-        "......oooooooo......",
-        ".....foooooooof.....",
-        "....ffooooooooff....",
-        ".....foooooooof.....",
-        "......oooooooo......",
-        "..ffff..............",
-        "....................",
-        "....................",
-        "...................."
+        "............................",
+        "..........ffffff............",
+        "..........ffffff............",
+        "........ffffffffff..........",
+        "........ooffffffoooooo......",
+        "........ecceeeeeeeeeeeoooo..",
+        "........eceeeeeeeeeeeeooooo.",
+        "........ooffffffoooooo......",
+        "........ffffffffff..........",
+        "..........ffffff............",
+        "..........ffffff............",
+        "............................"
       ]
     ]
   },
@@ -115,6 +116,7 @@
   "persona": [
     "You sound like a pilot on a short run, plain and steady, with at most one image of a ship, a moon, or open foils per reply. You do not name a film, and you do not quote one."
   ],
+  "presentation": "window",
   "moods": {
     "error": {
       "status": "abort the run",
@@ -123,18 +125,18 @@
       ],
       "frames": [
         [
-          "....................",
-          "............mmmm....",
-          "..ffff..............",
-          "......rrrrrrrr......",
-          ".....frrrrrrrrf.....",
-          "....ffrrrrrrrrff....",
-          ".....frrrrrrrrf.....",
-          "......rrrrrrrr......",
-          "..ffff..............",
-          "....................",
-          "....................",
-          "...................."
+          "............................",
+          "............................",
+          "............................",
+          "............................",
+          "......ffffffffffffffrr......",
+          "........rrrrrrrrrrrrrrrrrr..",
+          "........rrrrrrrrrrrrrrrrrrr.",
+          "......ffffffffffffffrr......",
+          "............................",
+          "............................",
+          "............................",
+          "............................"
         ]
       ]
     },

@@ -23,3 +23,36 @@ Great Wave’s wallpaper is a public-domain impression of Hokusai’s print, kep
 - File: `pack/great-wave/assets/wallpaper.jpg`
 
 The pixel mascot is a 32 by 13 quantization of that same print, reduced to navy, faded Prussian, and cream. It is the crest of the print, not a separate drawing.
+
+Rebel’s wallpaper is a public-domain NASA photograph of Saturn’s moon Mimas, graded dark so the text sits in the black sky and the crater stays on the right.
+
+- Title: Flying by the Death
+- NASA ID: `PIA12570`
+- Source: https://images.nasa.gov/details/PIA12570
+- Credit: NASA/JPL-Caltech/Space Science Institute. Cassini, closest flyby of Mimas.
+- Use: NASA images are generally not copyrighted.
+- File: `pack/rebel/assets/wallpaper.jpg`
+
+The pixel starfighter is an original drawing. It is not a still from a film. This is an unofficial fan tribute. It is not affiliated with or endorsed by Lucasfilm or Disney. Star Wars is a trademark of Lucasfilm and Disney.
+
+Dune’s wallpaper is a public-domain NASA photograph of linear dunes in the Namib Desert.
+
+- Title: Namib Desert, Namibia
+- NASA ID: `PIA17632`
+- Source: https://images.nasa.gov/details/PIA17632
+- Credit: NASA/GSFC/METI/ERSDAC/JAROS, and U.S./Japan ASTER Science Team. Terra.
+- Use: NASA images are generally not copyrighted.
+- File: `pack/dune/assets/wallpaper.jpg`
+
+The pixel sandworm is an original drawing. It is not a still from a film. This is an unofficial fan tribute. It is not affiliated with or endorsed by the rights holders of Dune.
+
+Drone’s wallpaper is a public-domain NASA aerial photograph of an airfield.
+
+- Title: Hangar One, NAS Moffett Field, California
+- NASA ID: `ARC-1992-AC92-0222-98`
+- Source: https://images.nasa.gov/details/ARC-1992-AC92-0222-98
+- Credit: NASA Ames Research Center. Oblique aerial view.
+- Use: NASA images are generally not copyrighted.
+- File: `pack/drone/assets/wallpaper.jpg`
+
+The pixel quadcopter is an original top-down drawing: an X frame, four rotors, and a blinking nav light. It is not traced from a photograph.

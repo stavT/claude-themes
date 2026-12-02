@@ -22,7 +22,7 @@ def _mean_channel(image: Image.Image) -> float:
 
 def test_wallpapers_are_dark_on_the_left():
     root = Path("pack")
-    for theme_id in ("rebel", "dune"):
+    for theme_id in ("rebel", "dune", "drone"):
         path = root / theme_id / "assets" / "wallpaper.jpg"
         assert path.is_file()
         assert path.stat().st_size < 1_000_000
@@ -81,4 +81,38 @@ def test_great_wave_wallpaper_is_a_full_bleed_print():
             for x in range(int(left * scale), min(image.width, int((left + width) * scale))):
                 red, green, blue = pixels[x, y]
                 worst = min(worst, contrast(color, f"#{red:02X}{green:02X}{blue:02X}"))
-        assert worst >= 4.5
+        assert worst >= 4.5, (left, top, color, worst)
+
+
+def test_window_themes_clear_text_on_their_worst_pixel():
+    from themes_cli.color import contrast
+
+    # Card origins follow render_window: scale from a 112px mascot, bottom at y=368.
+    specs = {
+        "rebel": (28, 12, "#E07A3D", "#A89880", "#F0E6D2"),
+        "dune": (28, 14, "#D4A054", "#B7A48A", "#F3E6C8"),
+        "drone": (22, 22, "#5ED0D8", "#8AA8B0", "#E6F4F6"),
+    }
+    scale = 2560 / 960
+    for theme_id, (width, height, accent, muted, fg) in specs.items():
+        image = Image.open(Path("pack") / theme_id / "assets" / "wallpaper.jpg").convert("RGB")
+        pixels = image.load()
+        cell = max(4, round(112 / width))
+        card_x = 28 + width * cell
+        card_y = 368 - height * cell
+        bands = (
+            (28, 74, 180, 16, muted),
+            (28, 140, 220, 18, accent),
+            (card_x, card_y, 360, 18, accent),
+            (card_x, card_y + 36, 250, 16, muted),
+            (28, 408, 180, 18, fg),
+            (800, 488, 140, 18, accent),
+            (790, 512, 150, 16, muted),
+        )
+        for left, top, band_w, band_h, color in bands:
+            worst = 99.0
+            for y in range(int(top * scale), min(image.height, int((top + band_h) * scale))):
+                for x in range(int(left * scale), min(image.width, int((left + band_w) * scale))):
+                    red, green, blue = pixels[x, y]
+                    worst = min(worst, contrast(color, f"#{red:02X}{green:02X}{blue:02X}"))
+            assert worst >= 4.5, (theme_id, left, top, worst)

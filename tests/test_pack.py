@@ -6,6 +6,7 @@ EXPECTED = {
     "rebel": ("Rebel", "✨", "foils locked", "stars"),
     "dune": ("Dune", "🏜️", "suit sealed", "glow"),
     "great-wave": ("Great Wave", "🌊", "on the water", "glow"),
+    "drone": ("Drone", "🚁", "on station", "glow"),
 }
 
 
@@ -23,6 +24,7 @@ def test_pack_matches_spec_contract():
             "rebel": "The foils are locked.",
             "dune": "Keep an uneven step.",
             "great-wave": "The curl holds the boats.",
+            "drone": "Hold the altitude.",
         }[theme_id]
         assert len(theme.raw["quotes"]) == 6
         assert len(theme.raw["spinnerVerbs"]) == 5
@@ -41,6 +43,24 @@ def test_pack_matches_spec_contract():
             assert all(len(frame) == 13 and all(len(row) == 32 for row in frame) for frame in frames)
             assert theme.raw["presentation"] == "window"
             assert theme.raw["status"]["activities"] == ["on the water", "under the curl"]
+        elif theme_id == "rebel":
+            assert theme.raw["pixelArt"]["fps"] == 4
+            assert len(frames) == 4
+            assert all(len(frame) == 12 and all(len(row) == 28 for row in frame) for frame in frames)
+            assert theme.raw["presentation"] == "window"
+        elif theme_id == "dune":
+            assert theme.raw["pixelArt"]["fps"] == 4
+            assert len(frames) == 4
+            assert all(len(frame) == 14 and all(len(row) == 28 for row in frame) for frame in frames)
+            assert theme.raw["presentation"] == "window"
+        elif theme_id == "drone":
+            assert theme.raw["pixelArt"]["fps"] == 4
+            assert len(frames) == 4
+            assert all(len(frame) == 22 and all(len(row) == 22 for row in frame) for frame in frames)
+            assert theme.raw["presentation"] == "window"
+            assert theme.raw["status"]["activities"] == ["on station", "holding position"]
+            assert theme.raw["moods"]["error"]["status"] == "Failsafe: RTL"
+            assert theme.raw["moods"]["success"]["status"] == "Mission complete"
         else:
             assert theme.raw["pixelArt"]["fps"] == 4
             assert len(frames) == 4
@@ -58,9 +78,13 @@ def test_animation_beats():
     assert spock_frames[1][2] != spock_frames[2][2]
     assert "R" in spock_frames[1][1]
     assert spock_frames[0] != spock_frames[3]
-    assert themes["rebel"].raw["pixelArt"]["frames"][2][2].startswith("..ffff")
-    assert themes["rebel"].raw["pixelArt"]["frames"][0][2] == "." * 20
-    assert "wwww" in themes["dune"].raw["pixelArt"]["frames"][3][7]
+    rebel_frames = themes["rebel"].raw["pixelArt"]["frames"]
+    assert rebel_frames[0] != rebel_frames[1]
+    assert "c" in "".join(rebel_frames[1])
+    assert themes["dune"].raw["pixelArt"]["frames"][0] != themes["dune"].raw["pixelArt"]["frames"][1]
+    drone_frames = themes["drone"].raw["pixelArt"]["frames"]
+    assert any("l" in "".join(frame) for frame in drone_frames)
+    assert any("l" not in "".join(frame) for frame in drone_frames)
     wave_frames = themes["great-wave"].raw["pixelArt"]["frames"]
     assert "W" in wave_frames[1][0]
     assert "N" in "".join(wave_frames[1])
