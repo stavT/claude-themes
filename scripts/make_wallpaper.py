@@ -47,6 +47,21 @@ def _vignette(image: Image.Image) -> Image.Image:
     return image
 
 
+def _grade_toward(image: Image.Image, tint: tuple[int, int, int], amount: float) -> Image.Image:
+    """Pull the photo's color toward the theme tint. Luminance stays put."""
+    if amount <= 0:
+        return image
+    pixels = image.load()
+    for y in range(image.height):
+        for x in range(image.width):
+            red, green, blue = pixels[x, y]
+            luma = 0.30 * red + 0.50 * green + 0.20 * blue
+            scale = luma / (0.30 * tint[0] + 0.50 * tint[1] + 0.20 * tint[2])
+            target = tuple(min(255, int(channel * scale)) for channel in tint)
+            pixels[x, y] = tuple(int(channel * (1 - amount) + aim * amount) for channel, aim in zip((red, green, blue), target))
+    return image
+
+
 def _accents(image: Image.Image, color: tuple[int, int, int], count: int) -> Image.Image:
     """A few crisp pixels. Not a pixel filter, and not a mascot."""
     if count <= 0:
@@ -60,9 +75,10 @@ def _accents(image: Image.Image, color: tuple[int, int, int], count: int) -> Ima
     return image
 
 
-def grade(source: Path, output: Path, tint: str, strength: float, accent: str, accents: int, quality: int) -> None:
+def grade(source: Path, output: Path, tint: str, strength: float, accent: str, accents: int, quality: int, grade_amount: float) -> None:
     image = _cover(Image.open(source))
     image = ImageEnhance.Color(image).enhance(0.85)
+    image = _grade_toward(image, _hex(tint), grade_amount)
     image = _tint(image, _hex(tint), strength)
     image = ImageEnhance.Brightness(image).enhance(1.05)
     image = _vignette(image)
@@ -81,8 +97,9 @@ def main() -> None:
     parser.add_argument("--accent", default="#7EB6D9")
     parser.add_argument("--accents", type=int, default=4)
     parser.add_argument("--quality", type=int, default=80)
+    parser.add_argument("--grade", type=float, default=0.0)
     args = parser.parse_args()
-    grade(args.source, args.output, args.tint, args.strength, args.accent, args.accents, args.quality)
+    grade(args.source, args.output, args.tint, args.strength, args.accent, args.accents, args.quality, args.grade)
 
 
 if __name__ == "__main__":
