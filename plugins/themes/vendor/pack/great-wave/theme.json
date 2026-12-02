@@ -223,7 +223,81 @@
         "tattatttataatffdatagawatttfwddaatttttwwwwwtttd..",
         "ttaaatattattattaggfffwfffaaaatf.fdNNddddddb...ww"
       ]
-    ]
+    ],
+    "small": {
+      "palette": {
+        "N": "#F8F3E1",
+        "d": "#F3F3E3",
+        "b": "#F9F2DE",
+        "m": "#F4EEDD",
+        "w": "#9BB3B7",
+        "f": "#C5CCC8",
+        "g": "#56697F",
+        "h": "#ECD7BA",
+        "a": "#435980",
+        "t": "#1A2A5D",
+        "u": "#CBBDA4",
+        "v": "#92A0A3"
+      },
+      "frames": [
+        [
+          ".......fm....",
+          "....fdgfgh...",
+          "...fgttgwg...",
+          "....tgtwdgw..",
+          "wfaffgu..f...",
+          "wgfNaau......",
+          "uagttNa......",
+          "dgwua..agggNg",
+          "ad...aw.dtttt",
+          "fw.fNdauwwfdd",
+          "atfwdffauggag",
+          "atttaatwatwt."
+        ],
+        [
+          ".......fm....",
+          "....fdgfgh...",
+          "...fgttgwg...",
+          "....tgtwdgw..",
+          "wfaffgu..f...",
+          "wgfNaau......",
+          "uagttNa......",
+          "dgwua..agggNg",
+          "ad...aw.dtttt",
+          "fw.fNdauwwfdd",
+          "atfwdffauggag",
+          "atttaatwatwt."
+        ],
+        [
+          ".......fm....",
+          "....fdgfgh...",
+          "...fgttgwg...",
+          "....tgtwdgw..",
+          "wfaffgu..f...",
+          "wgfdaau......",
+          "uagttNa......",
+          "dgwua..agggNg",
+          "ad...aw.dtttt",
+          "fw.fNdauwwfdd",
+          "atfwdffauggag",
+          "atttaatwatwt."
+        ],
+        [
+          ".......fm....",
+          "....fdgfgh...",
+          "...fgttgwg...",
+          "....tgtwdgw..",
+          "wfaffgu..f...",
+          "wgfdaau......",
+          "uagttNa......",
+          "dgwua..agggNg",
+          "ad...aw.dtttt",
+          "fw.fNdauwwfdd",
+          "atfwdffauggag",
+          "atttaatwatwt."
+        ]
+      ]
+    }
   },
   "quotes": [
     "The curl holds the boats.",

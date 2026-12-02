@@ -69,9 +69,9 @@ def _sample_grid(image: Image.Image) -> Image.Image:
     return sampled
 
 
-def _fit(width: int, height: int) -> tuple[int, int]:
-    scale = min(MAX_W / width, MAX_H / height)
-    return max(1, min(MAX_W, round(width * scale))), max(1, min(MAX_H, round(height * scale)))
+def _fit(width: int, height: int, max_w: int = MAX_W, max_h: int = MAX_H) -> tuple[int, int]:
+    scale = min(max_w / width, max_h / height)
+    return max(1, min(max_w, round(width * scale))), max(1, min(max_h, round(height * scale)))
 
 
 def _frames(grid: list[str], palette: dict[str, str]) -> list[list[str]]:
@@ -95,7 +95,31 @@ def _frames(grid: list[str], palette: dict[str, str]) -> list[list[str]]:
     return [paint((first,)), exact, paint((second,)), paint((first, second))]
 
 
-def load_sprite(path: Path, colors: int = COLORS) -> tuple[dict[str, str], list[list[str]], list[str]]:
+def downsample_frames(frames: list[list[str]], max_w: int, max_h: int) -> list[list[str]]:
+    """Nearest-sample an existing grid. Used for art that is already a letter grid."""
+    height = len(frames[0])
+    width = len(frames[0][0])
+    scale = min(max_w / width, max_h / height)
+    tw = max(1, min(max_w, round(width * scale)))
+    th = max(1, min(max_h, round(height * scale)))
+    if th % 2:
+        th = max(2, th - 1) if th > 1 else 2
+    sampled = []
+    for frame in frames:
+        rows = []
+        for y in range(th):
+            sy = min(height - 1, int((y + 0.5) * height / th))
+            row = []
+            for x in range(tw):
+                sx = min(width - 1, int((x + 0.5) * width / tw))
+                source = frame[sy]
+                row.append(source[sx] if sx < len(source) else ".")
+            rows.append("".join(row))
+        sampled.append(rows)
+    return sampled
+
+
+def load_sprite(path: Path, colors: int = COLORS, max_w: int = MAX_W, max_h: int = MAX_H) -> tuple[dict[str, str], list[list[str]], list[str]]:
     image = Image.open(path).convert("RGBA")
     _flood(image)
     sampled = _sample_grid(image)
@@ -104,7 +128,7 @@ def load_sprite(path: Path, colors: int = COLORS) -> tuple[dict[str, str], list[
     if box is None:
         raise SystemExit(f"{path} has no opaque pixels")
     crop = sampled.crop(box)
-    target = _fit(*crop.size)
+    target = _fit(*crop.size, max_w, max_h)
     # Nearest first, so the palette is taken from the pixels that survive the grid.
     fitted = crop.resize(target, Image.Resampling.NEAREST)
     alpha = fitted.split()[-1]
@@ -134,5 +158,7 @@ def load_sprite(path: Path, colors: int = COLORS) -> tuple[dict[str, str], list[
         for x in range(width):
             row.append("." if alpha_px[x, y] == 0 else letter[pixels[x, y]])
         grid.append("".join(row))
+    if len(grid) % 2:
+        grid.append("." * len(grid[0]))
     frames = _frames(grid, palette)
     return palette, frames, list(frames[1])

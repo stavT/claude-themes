@@ -72,16 +72,39 @@ def with_wallpaper(profile: dict, path: str) -> dict:
     return updated
 
 
+# Names Terminal.app reads from an imported .terminal profile.
+_PROFILE_COLORS = (
+    ("BackgroundColor", "background"),
+    ("TextColor", "foreground"),
+    ("BoldTextColor", "foreground"),
+    ("CursorColor", "cursorColor"),
+    ("SelectionColor", "selectionBackground"),
+)
+_ANSI_COLORS = (
+    "ANSIBlackColor",
+    "ANSIRedColor",
+    "ANSIGreenColor",
+    "ANSIYellowColor",
+    "ANSIBlueColor",
+    "ANSIMagentaColor",
+    "ANSICyanColor",
+    "ANSIWhiteColor",
+    "ANSIBrightBlackColor",
+    "ANSIBrightRedColor",
+    "ANSIBrightGreenColor",
+    "ANSIBrightYellowColor",
+    "ANSIBrightBlueColor",
+    "ANSIBrightMagentaColor",
+    "ANSIBrightCyanColor",
+    "ANSIBrightWhiteColor",
+)
+
+
 def terminal_app_plist(theme: Theme, wallpaper: str | None = None) -> str:
     terminal = theme.raw["terminal"]
-    colors = [
-        ("background", terminal["background"]),
-        ("foreground", terminal["foreground"]),
-        ("cursor", terminal["cursorColor"]),
-        ("selection", terminal["selectionBackground"]),
-    ]
-    for index, key in enumerate(_ANSI):
-        colors.append((f"ansi{index}", terminal[key]))
+    colors = [(name, terminal[key]) for name, key in _PROFILE_COLORS]
+    for name, key in zip(_ANSI_COLORS, _ANSI):
+        colors.append((name, terminal[key]))
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">',
@@ -98,6 +121,9 @@ def terminal_app_plist(theme: Theme, wallpaper: str | None = None) -> str:
         lines.append(f"<key>Green Component</key><real>{green}</real>")
         lines.append(f"<key>Blue Component</key><real>{blue}</real>")
         lines.append("<key>Color Space</key><string>sRGB</string></dict>")
+    # Terminal.app shows this image full-bleed. It has no tint control for an
+    # opaque photo, so the path is a darkened copy and the background color
+    # fills anything the image does not cover.
     if wallpaper:
         lines.append("<key>BackgroundImagePath</key>")
         lines.append(f"<string>{wallpaper}</string>")

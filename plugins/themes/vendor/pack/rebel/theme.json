@@ -162,7 +162,85 @@
         ".................cahha..........................................",
         ".................ab............................................."
       ]
-    ]
+    ],
+    "small": {
+      "palette": {
+        "a": "#DDC0A5",
+        "b": "#FBE8CD",
+        "c": "#1F1627",
+        "d": "#823C2A",
+        "e": "#F4863E",
+        "f": "#FDA946",
+        "g": "#675D5F",
+        "h": "#937F83",
+        "i": "#B29E99",
+        "j": "#C75F39",
+        "k": "#3E3648",
+        "l": "#AD3429",
+        "m": "#FBBE63",
+        "n": "#D0CFD2",
+        "o": "#000000",
+        "p": "#616890"
+      },
+      "frames": [
+        [
+          "....................abc....",
+          "....defcgac.cc.....chccic..",
+          "......jchccckcbc.alla....cc",
+          "....c....caikbckaad........",
+          ".jmciclalakhcccnc..........",
+          "...jccaocchchapcc..........",
+          ".......hckcchllabbkac......",
+          ".....caaahacccgilalccckc...",
+          "...kllac..ii....giabc.c.cb.",
+          "...cbc.............cg....c.",
+          "......bc...................",
+          ".......hc.................."
+        ],
+        [
+          "....................abc....",
+          "....defcgac.cc.....chccic..",
+          "......jchccckcbc.alla....cc",
+          "....c....caikbckaac........",
+          ".jmciclalakhcccnc..........",
+          "...jccaocchchapcc..........",
+          ".......hckcchllabbkac......",
+          ".....caaahacccgilalccckc...",
+          "...kllac..ii....giabc.c.cb.",
+          "...cbc.............cg....c.",
+          "......bc...................",
+          ".......hc.................."
+        ],
+        [
+          "....................abc....",
+          "....defcgac.cc.....chccic..",
+          "......jchccckcbc.alla....cc",
+          "....c....caikbckaac........",
+          ".jmciclalakhcccnc..........",
+          "...jccaocchchapcc..........",
+          ".......hckcchllabbkad......",
+          ".....caaahacccgilalccckc...",
+          "...kllac..ii....giabc.c.cb.",
+          "...cbc.............cg....c.",
+          "......bc...................",
+          ".......hc.................."
+        ],
+        [
+          "....................abc....",
+          "....defcgac.cc.....chccic..",
+          "......jchccckcbc.alla....cc",
+          "....c....caikbckaad........",
+          ".jmciclalakhcccnc..........",
+          "...jccaocchchapcc..........",
+          ".......hckcchllabbkad......",
+          ".....caaahacccgilalccckc...",
+          "...kllac..ii....giabc.c.cb.",
+          "...cbc.............cg....c.",
+          "......bc...................",
+          ".......hc.................."
+        ]
+      ]
+    }
   },
   "quotes": [
     "The foils are locked.",

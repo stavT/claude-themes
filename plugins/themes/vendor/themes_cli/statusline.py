@@ -183,6 +183,55 @@ def _half_block(upper: tuple[int, int, int], lower: tuple[int, int, int]) -> str
     )
 
 
+def _cell(upper: tuple[int, int, int] | None, lower: tuple[int, int, int] | None) -> str:
+    """Half-block cell. A transparent half gets no background escape."""
+    if upper is None and lower is None:
+        return " "
+    if upper is not None and lower is not None:
+        return _half_block(upper, lower)
+    if upper is not None:
+        red, green, blue = upper
+        return f"\033[38;2;{red};{green};{blue}m▀\033[0m"
+    red, green, blue = lower
+    return f"\033[38;2;{red};{green};{blue}m▄\033[0m"
+
+
+def _shrink_frames(frames: list, max_h: int = 12) -> list:
+    height = len(frames[0])
+    if height <= max_h:
+        return frames
+    width = max(len(row) for row in frames[0])
+    th = max_h if max_h % 2 == 0 else max_h - 1
+    tw = max(1, round(width * th / height))
+    shrunk = []
+    for frame in frames:
+        rows = []
+        for y in range(th):
+            sy = min(len(frame) - 1, int((y + 0.5) * len(frame) / th))
+            source = frame[sy]
+            row = []
+            for x in range(tw):
+                sx = min(len(source) - 1, int((x + 0.5) * len(source) / tw))
+                row.append(source[sx] if source else ".")
+            rows.append("".join(row))
+        shrunk.append(rows)
+    return shrunk
+
+
+def _banner_art(theme: dict, style: str) -> dict:
+    if style == "scene":
+        return theme.get("sceneArt") or theme.get("pixelArt") or {}
+    art = theme.get("pixelArt") or {}
+    if theme.get("presentation") == "window":
+        small = art.get("small")
+        if isinstance(small, dict) and small.get("frames"):
+            return small
+        frames = art.get("frames") or []
+        if frames and len(frames[0]) > 12:
+            return {"palette": art.get("palette") or {}, "fps": art.get("fps") or 4, "frames": _shrink_frames(frames)}
+    return art
+
+
 def _intro_card(theme: dict, frame_index: int) -> list[str]:
     colors = theme.get("colors") or {}
     terminal = theme.get("terminal") or {}
@@ -202,10 +251,7 @@ def _intro_card(theme: dict, frame_index: int) -> list[str]:
 def render_banner(theme: dict, style: str, now: float | None = None, banner_at: float | None = None) -> str:
     if style == "minimal":
         return ""
-    if style == "scene":
-        art = theme.get("sceneArt") or theme.get("pixelArt") or {}
-    else:
-        art = theme.get("pixelArt") or {}
+    art = _banner_art(theme, style)
     frames = art.get("frames") or []
     palette = art.get("palette") or {}
     if not frames:
@@ -227,7 +273,6 @@ def render_banner(theme: dict, style: str, now: float | None = None, banner_at: 
             rows = rows[start : start + len(rows) // 2]
         elif len(rows) > 20:
             rows = rows[4:10]
-    background = _rgb((theme.get("terminal") or {}).get("background", "#000000"))
     lines = []
     for index in range(0, len(rows), 2):
         upper_row = rows[index]
@@ -235,9 +280,9 @@ def render_banner(theme: dict, style: str, now: float | None = None, banner_at: 
         width = max(len(upper_row), len(lower_row))
         chunks = []
         for column in range(width):
-            upper = _pixel(upper_row, column, palette, background)
-            lower = _pixel(lower_row, column, palette, background)
-            chunks.append(_half_block(upper, lower))
+            upper = _pixel(upper_row, column, palette)
+            lower = _pixel(lower_row, column, palette)
+            chunks.append(_cell(upper, lower))
         lines.append("".join(chunks))
     if style == "full" and theme.get("presentation") == "window":
         card = _intro_card(theme, frame_index)
@@ -250,12 +295,12 @@ def render_banner(theme: dict, style: str, now: float | None = None, banner_at: 
     return "\n".join(lines)
 
 
-def _pixel(row: str, column: int, palette: dict, background: tuple[int, int, int]):
+def _pixel(row: str, column: int, palette: dict):
     if column >= len(row) or row[column] == ".":
-        return background
+        return None
     color = palette.get(row[column])
     if not color:
-        return background
+        return None
     return _rgb(color)
 
 

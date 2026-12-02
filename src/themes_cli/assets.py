@@ -59,3 +59,14 @@ def install_wallpaper(home: Path, theme_id: str) -> Path | None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(source, dest)
     return dest
+
+
+def install_terminal_wallpaper(home: Path, theme_id: str) -> Path | None:
+    """Darkened copy Terminal.app can show. It cannot tint an opaque photo."""
+    source = pack_dir() / theme_id / "assets" / "wallpaper-terminal.jpg"
+    if not source.is_file():
+        return install_wallpaper(home, theme_id)
+    dest = home / ".themes" / "wallpapers" / f"{theme_id}-terminal.jpg"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, dest)
+    return dest

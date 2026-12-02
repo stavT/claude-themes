@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from raster_mascot import downsample_frames
 from drone_scene import quadcopter
 from dune_scene import worm
 from rebel_scene import fighter
@@ -222,6 +223,24 @@ def _pixel_art(spec: dict) -> dict:
     return {"palette": spec["palette"], "fps": 4, "frames": spec["frames"]}
 
 
+def _small_art(spec: dict) -> dict:
+    """A status-line grid, about six terminal rows, from the same source art."""
+    if spec["id"] == "great-wave":
+        palette, frames, _error = wave()
+        return {"palette": palette, "frames": downsample_frames(frames, 64, 12)}
+    loaders = {
+        "spock": enterprise,
+        "rebel": fighter,
+        "dune": worm,
+        "drone": quadcopter,
+    }
+    loader = loaders.get(spec["id"])
+    if loader is None:
+        return {"palette": spec["palette"], "frames": spec["frames"]}
+    palette, frames, _error = loader(max_w=64, max_h=12)
+    return {"palette": palette, "frames": frames}
+
+
 def _error_frame(spec: dict):
     if spec["id"] == "spock":
         _palette, _frames, error = enterprise()
@@ -270,7 +289,7 @@ def document(spec: dict) -> dict:
             "muted": colors["muted"],
         },
         "banner": spec["banner"],
-        "pixelArt": _pixel_art(spec),
+        "pixelArt": {**_pixel_art(spec), "small": _small_art(spec)},
         "quotes": spec["quotes"],
         "spinnerVerbs": spec["spinner"],
         "durationLines": spec["duration"],

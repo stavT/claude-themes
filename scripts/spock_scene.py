@@ -235,9 +235,9 @@ def paint(frame, error=False):
     return canvas
 
 
-def enterprise():
+def enterprise(max_w: int = 64, max_h: int = 40):
     """Spock holding a tricorder, sampled from docs/art/spock.png."""
-    return load_sprite(ROOT / "docs/art/spock.png")
+    return load_sprite(ROOT / "docs/art/spock.png", max_w=max_w, max_h=max_h)
 
 
 def scene():

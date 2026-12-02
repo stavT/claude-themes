@@ -3,7 +3,8 @@ import sys
 import time
 from pathlib import Path
 
-from themes_cli.assets import install_shader, install_wallpaper
+from themes_cli.assets import install_shader, install_terminal_wallpaper, install_wallpaper
+from themes_cli.terminal_app import apply_terminal_app
 from themes_cli.install import install
 from themes_cli.files import (
     ConfigError,
@@ -26,7 +27,7 @@ def _artifacts_ready(home: Path, theme_id: str) -> bool:
     )
 
 
-def _report(stdout, home: Path, theme_id: str) -> int:
+def _report(stdout, home: Path, theme_id: str, theme_name: str, terminal_applied: bool) -> int:
     theme_path = home / ".claude" / "themes" / f"{theme_id}.json"
     if not theme_path.is_file():
         print(f"theme file is missing: {theme_path}", file=sys.stderr)
@@ -39,10 +40,15 @@ def _report(stdout, home: Path, theme_id: str) -> int:
     if status.is_file():
         stdout.write(f"Status line: {status}.\n")
     stdout.write("Restart Claude Code to see colors/status line.\n")
-    stdout.write(
-        "terminal wallpaper: run `open "
-        f"{terminal}` for Terminal.app, or Ghostty config was updated.\n"
-    )
+    if terminal_applied:
+        stdout.write(
+            f'Terminal.app profile "Claude · {theme_name}" is now the default. Open a new window to see it.\n'
+        )
+    else:
+        stdout.write(
+            "terminal wallpaper: run `open "
+            f"{terminal}` for Terminal.app, or Ghostty config was updated.\n"
+        )
     return 0
 
 
@@ -130,9 +136,10 @@ def use_theme(home: Path, pack: Path, theme_id: str, stdout, is_tty: bool) -> in
             home / ".themes" / "terminals" / "iterm" / f"{item.id}.json",
             json.dumps(profile, indent=2) + "\n",
         )
+        terminal_wallpaper = install_terminal_wallpaper(home, item.id)
         atomic_write(
             home / ".themes" / "terminals" / "terminal" / f"{item.id}.terminal",
-            terminal_app_plist(item, str(wallpaper) if wallpaper else None),
+            terminal_app_plist(item, str(terminal_wallpaper) if terminal_wallpaper else None),
         )
         install_shader(home, item.id)
     ghostty_dir = home / ".config" / "ghostty"
@@ -171,4 +178,6 @@ def use_theme(home: Path, pack: Path, theme_id: str, stdout, is_tty: bool) -> in
         print("iTerm2 support directory is absent; skipped the live iTerm2 file", file=sys.stderr)
     if is_tty:
         stdout.write(osc_payload(theme))
-    return _report(stdout, home, theme.id)
+    terminal_file = home / ".themes" / "terminals" / "terminal" / f"{theme.id}.terminal"
+    applied = apply_terminal_app(home, theme.name, terminal_file)
+    return _report(stdout, home, theme.id, theme.name, applied)

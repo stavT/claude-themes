@@ -210,7 +210,84 @@
         "...bdcedcbbbbccbbbcceebbbbbbdddbbddbdbbaaaeeecbbbddb.b....",
         "..................cbbbbb..bb....c..cccbbbbbb..cccc..c.pp.."
       ]
-    ]
+    ],
+    "small": {
+      "palette": {
+        "a": "#F2A956",
+        "b": "#E59746",
+        "c": "#B24F31",
+        "d": "#BC6B4C",
+        "e": "#7A2D23",
+        "f": "#5F3128",
+        "g": "#521C1B",
+        "h": "#9B4F25",
+        "i": "#261114",
+        "j": "#672411",
+        "k": "#D9804C",
+        "l": "#7F473A",
+        "m": "#F9C87C",
+        "n": "#F9BA6B",
+        "o": "#BA6E2C"
+      },
+      "frames": [
+        [
+          "..........abc....",
+          "........daeefg...",
+          ".......cheiiijg..",
+          "......kbbdiiige..",
+          ".....cdlcgbigkf..",
+          "....hddgffmfgee..",
+          "....dchlggehne...",
+          "...boclfg........",
+          "..alklgge........",
+          ".okaknfflo.......",
+          "..kohanalhho.k...",
+          "bbhaaooabkahkak.."
+        ],
+        [
+          "..........abc....",
+          "........daeefg...",
+          ".......cheiiijg..",
+          "......kbbdiiige..",
+          ".....cdlcgbigke..",
+          "....hddgffmfgee..",
+          "....dchlggehne...",
+          "...boclfg........",
+          "..alklgge........",
+          ".okaknfflo.......",
+          "..kohanalhho.k...",
+          "bbhaaooabkahkak.."
+        ],
+        [
+          "..........abc....",
+          "........daeefg...",
+          ".......cheiiijg..",
+          "......kbbdiiige..",
+          ".....cdlcgbigke..",
+          "....hddgffmfgee..",
+          "....dchlggehne...",
+          "...boclfg........",
+          "..alklgge........",
+          ".akaknfflo.......",
+          "..kohanalhho.k...",
+          "bbhaaooabkahkak.."
+        ],
+        [
+          "..........abc....",
+          "........daeefg...",
+          ".......cheiiijg..",
+          "......kbbdiiige..",
+          ".....cdlcgbigkf..",
+          "....hddgffmfgee..",
+          "....dchlggehne...",
+          "...boclfg........",
+          "..alklgge........",
+          ".akaknfflo.......",
+          "..kohanalhho.k...",
+          "bbhaaooabkahkak.."
+        ]
+      ]
+    }
   },
   "quotes": [
     "Keep an uneven step.",

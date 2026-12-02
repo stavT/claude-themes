@@ -7,8 +7,10 @@
 [Install](#install) · [Themes](#themes) · [Make your own](#make-your-own) · [Details](docs/THEMES.md)
 
 <p align="center">
-  <img src="docs/showcase.png" alt="Five theme windows. Top row: Spock, Great Wave, and Rebel. Bottom row: Dune and Drone. Each window is a full-bleed photograph, a mascot, and a footer." width="1280">
+  <img src="docs/showcase.png" alt="Five Terminal.app windows. Each one is the theme wallpaper with the real status line painted on it." width="1280">
 </p>
+
+Terminal.app, with the profile's darkened wallpaper. Terminal.app can show that image full-bleed, but it cannot tint a photo, so the profile uses a darkened copy. Ghostty uses the original photograph.
 
 ## Install
 
@@ -17,7 +19,7 @@ claude plugin marketplace add stavT/claude-themes
 claude plugin install theme@claude-themes
 ```
 
-Quit and reopen Claude Code, then `/theme:set spock`. Restart once more to see colors and the status line. Claude Code's built-in welcome mascot can't be replaced; the theme mascot shows in the status line and banner.
+Quit and reopen Claude Code, then `/theme:set spock`. Restart once more to see colors and the status line. In Terminal.app, open a new window for the profile. Claude Code's built-in welcome mascot can't be replaced; the theme mascot shows in the status line. `custom:spock` is a real Claude Code theme: `~/.claude/themes/spock.json`.
 
 Already installed: `claude plugin marketplace update claude-themes`, then `claude plugin update theme@claude-themes`, then restart.
 

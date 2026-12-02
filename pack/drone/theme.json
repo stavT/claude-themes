@@ -139,7 +139,85 @@
         ".......................aeae.....................................",
         ".......................aca......................................"
       ]
-    ]
+    ],
+    "small": {
+      "palette": {
+        "a": "#8C857C",
+        "b": "#15141B",
+        "c": "#A49787",
+        "d": "#5C5A5E",
+        "e": "#38363C",
+        "f": "#2D2B30",
+        "g": "#50544B",
+        "h": "#7B7668",
+        "i": "#6D685F",
+        "j": "#B3A693",
+        "k": "#000000",
+        "l": "#C1B5A2",
+        "m": "#F6851B",
+        "n": "#EF7013",
+        "o": "#DDD2C8",
+        "p": "#454440"
+      },
+      "frames": [
+        [
+          "........aa................bcb......",
+          ".....bdebf.ebb........bbee.fbeebb..",
+          "........ag................bcb......",
+          "...bhg..abicgb..........jcbedbi....",
+          ".bbe.fkege.bghaaahgbbjcgbgddebbeedf",
+          "....aggbbbbbbllldicgbbbk....kmnb...",
+          "....agggdeggffdbfdgggbgjjjjjjagb...",
+          "....bg.....cfdfbddgoggbgdb...bg....",
+          "...........llljfpggdgmb.......b....",
+          "...........bbbgggbbbb..............",
+          "............bag.....b..............",
+          ".............gb...................."
+        ],
+        [
+          "........aa................bcb......",
+          ".....bdebf.ebb........bbee.fbeebb..",
+          "........ag................bcb......",
+          "...bhg..abicgb..........jcbedbi....",
+          ".bbe.fkege.bghaaaggbbjcgbgddebbeedf",
+          "....aggbbbbbbllldicgbbbk....kmnb...",
+          "....agggdeggffdbfdgggbgjjjjjjagb...",
+          "....bg.....cfdfbddgoggbgdb...bg....",
+          "...........llljfpggdgmb.......b....",
+          "...........bbbgggbbbb..............",
+          "............bag.....b..............",
+          ".............gb...................."
+        ],
+        [
+          "........aa................bcb......",
+          ".....bdebf.ebb........bbee.fbeebb..",
+          "........ag................bcb......",
+          "...bhg..abicgb..........jcbedbi....",
+          ".bbe.fkege.bghaaaggbbjcgbgddebbeedf",
+          "....aggbbbbbbllldicgbbbk....kmnb...",
+          "....agggdeggffdbfdgggcgjjjjjjagb...",
+          "....bg.....cfdfbddgoggbgdb...bg....",
+          "...........llljfpggdgmb.......b....",
+          "...........bbbgggbbbb..............",
+          "............bag.....b..............",
+          ".............gb...................."
+        ],
+        [
+          "........aa................bcb......",
+          ".....bdebf.ebb........bbee.fbeebb..",
+          "........ag................bcb......",
+          "...bhg..abicgb..........jcbedbi....",
+          ".bbe.fkege.bghaaahgbbjcgbgddebbeedf",
+          "....aggbbbbbbllldicgbbbk....kmnb...",
+          "....agggdeggffdbfdgggcgjjjjjjagb...",
+          "....bg.....cfdfbddgoggbgdb...bg....",
+          "...........llljfpggdgmb.......b....",
+          "...........bbbgggbbbb..............",
+          "............bag.....b..............",
+          ".............gb...................."
+        ]
+      ]
+    }
   },
   "quotes": [
     "Hold the altitude.",

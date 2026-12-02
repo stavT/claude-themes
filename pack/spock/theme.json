@@ -211,7 +211,85 @@
         ".aaccccbbbbbnnacbbbbbbanmbbaggnahhhgga.......",
         "..accccbbbbbnnacbbbcanbbmobbaanahhha........."
       ]
-    ]
+    ],
+    "small": {
+      "palette": {
+        "a": "#000000",
+        "b": "#413648",
+        "c": "#F9A75C",
+        "d": "#BA683D",
+        "e": "#875C3B",
+        "f": "#F8BD7E",
+        "g": "#2E1B12",
+        "h": "#CBAC9B",
+        "i": "#A0888D",
+        "j": "#DA8E53",
+        "k": "#F38113",
+        "l": "#5C5163",
+        "m": "#55639C",
+        "n": "#222446",
+        "o": "#363C6C",
+        "p": "#7C4C19"
+      },
+      "frames": [
+        [
+          ".....abb......",
+          "....abbaa.....",
+          "...acaaaab....",
+          "....cadcc.....",
+          "....ecccf.....",
+          "....ccccg..hgi",
+          "...bajjc...kgl",
+          ".amnoag...hggg",
+          "aoomomnomcggg.",
+          "moonmoopgdcae.",
+          "aooaomoocjgc..",
+          "anooaoojgoej.."
+        ],
+        [
+          ".....abb......",
+          "....abbaa.....",
+          "...acaaaab....",
+          "....cadcc.....",
+          "....ecccf.....",
+          "....ccccg..hgi",
+          "...aajjc...kgl",
+          ".amnoag...hggg",
+          "aoomomnomcggg.",
+          "moonmoopgdcae.",
+          "aooaomoocjgc..",
+          "anooaoojgoej.."
+        ],
+        [
+          ".....abb......",
+          "....abbaa.....",
+          "...acaaaab....",
+          "....cadcc.....",
+          "....ecccf.....",
+          "....ccccg..hgi",
+          "...aajjc...kgl",
+          ".amnoag...hggg",
+          "aoomomnomcggg.",
+          "mooomoopgdcae.",
+          "aooaomoocjgc..",
+          "anooaoojgoej.."
+        ],
+        [
+          ".....abb......",
+          "....abbaa.....",
+          "...acaaaab....",
+          "....cadcc.....",
+          "....ecccf.....",
+          "....ccccg..hgi",
+          "...bajjc...kgl",
+          ".amnoag...hggg",
+          "aoomomnomcggg.",
+          "mooomoopgdcae.",
+          "aooaomoocjgc..",
+          "anooaoojgoej.."
+        ]
+      ]
+    }
   },
   "quotes": [
     "The conclusion follows from the data.",

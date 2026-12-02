@@ -65,6 +65,10 @@ def test_pack_matches_spec_contract():
             assert theme.raw["pixelArt"]["fps"] == 4
             assert len(frames) == 4
             assert all(len(frame) == 12 and all(len(row) == 20 for row in frame) for frame in frames)
+        small = theme.raw["pixelArt"]["small"]["frames"]
+        assert len(small) == 4
+        assert all(0 < len(frame) <= 12 and len(frame) % 2 == 0 for frame in small)
+        assert all(len(frame) // 2 <= 6 for frame in small)
         assert "sounds" not in theme.raw
         assert isinstance(theme.raw["persona"], list) and len(theme.raw["persona"]) == 1
         assert failing_contrast(theme) == []

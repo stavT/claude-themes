@@ -14,6 +14,7 @@ from themes_cli.files import (
     read_json_object,
     snapshot_config,
 )
+from themes_cli.terminal_app import restore_terminal_app
 from themes_cli.terminal_theme import ghostty_body, iterm_profile
 from themes_cli.theme import failing_contrast, load_pack
 
@@ -114,6 +115,7 @@ def _write_status(path: Path, doc, block: dict) -> None:
 
 
 def uninstall(home: Path) -> int:
+    restore_terminal_app(home)
     restored = []
     for path in (
         home / ".claude" / "settings.json",
