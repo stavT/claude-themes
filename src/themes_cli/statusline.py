@@ -23,56 +23,82 @@ def visible_width(text: str) -> int:
     return width
 
 
-def _paint(text: str, hex_color: str) -> str:
+def _rgb_of(hex_color: str) -> tuple[int, int, int]:
     raw = hex_color.lstrip("#")
-    red, green, blue = (int(raw[i : i + 2], 16) for i in (0, 2, 4))
-    return f"\033[38;2;{red};{green};{blue}m{text}\033[0m"
+    return tuple(int(raw[i : i + 2], 16) for i in (0, 2, 4))
 
 
-def _separator(active) -> str:
-    if os.environ.get("THEMES_POWERLINE") == "1" or active.get("powerline"):
-        return ""
-    return SEPARATOR
+def _paint(text: str, hex_color: str, background: str | None = None) -> str:
+    red, green, blue = _rgb_of(hex_color)
+    painted = f"\033[38;2;{red};{green};{blue}m{text}"
+    if background:
+        back_red, back_green, back_blue = _rgb_of(background)
+        painted = f"\033[48;2;{back_red};{back_green};{back_blue}m" + painted
+    return painted + "\033[0m"
+
+
+def _nerd(active) -> bool:
+    return os.environ.get("THEMES_NERD") == "1" or bool(active.get("nerd")) or os.environ.get("THEMES_POWERLINE") == "1"
+
+
+def _mood_colors(active) -> tuple[str, str]:
+    mark = active.get("moodMark")
+    name = active.get("moodName")
+    if name == "proud" or mark == "✓":
+        return "#042018", "#7DCEA0"
+    if name == "angry" or mark == "✗":
+        return "#2A1408", "#E6C36A"
+    return active.get("secondary", "#C4A574"), "#1C2A40"
 
 
 def render_line(active, directory, branch, percent, columns):
-    parts = [
-        ("mark", f"{active['emoji']} {active['name']}", active["accent"]),
-    ]
+    nerd = _nerd(active)
+    secondary_sep = "  \ue0b1  " if nerd else SEPARATOR
+    parts = [("mark", f"{active['emoji']} {active['name']}")]
     if active.get("glyph"):
-        parts.append(("glyph", str(active["glyph"]), active["accent"]))
+        parts.append(("glyph", str(active["glyph"])))
     if active.get("session"):
-        parts.append(("session", str(active["session"]), active.get("sessionColor", active["accent"])))
+        parts.append(("session", str(active["session"])))
+    phrase = str(active["idle"])
     if active.get("moodMark"):
-        parts.append(("mood", str(active["moodMark"]), active["secondary"]))
-    parts.append(("phrase", active["idle"], active["secondary"]))
+        phrase = f"{active['moodMark']} {phrase}"
+    parts.append(("phrase", phrase))
+    tail = []
     if active.get("model"):
-        parts.append(("model", str(active["model"]), active.get("muted", active["foreground"])))
+        tail.append(("model", str(active["model"])))
     if directory and Path(directory).name:
-        parts.append(("folder", Path(directory).name, active["foreground"]))
+        folder = Path(directory).name
+        if nerd:
+            folder = f"\uf07b {folder}"
+        tail.append(("folder", folder))
     if branch:
-        parts.append(("branch", branch, active["foreground"]))
+        shown = f"\ue0a0 {branch}" if nerd else branch
+        tail.append(("branch", shown))
     if percent is not None:
-        parts.append(("percent", f"{percent}%", active["foreground"]))
-
-    separator = _separator(active)
+        tail.append(("percent", f"{percent}%"))
 
     def plain() -> str:
-        return separator.join(part[1] for part in parts)
+        body = " ".join(part[1] for part in parts)
+        extra = secondary_sep.join(part[1] for part in tail)
+        return body if not extra else f"{body}{secondary_sep}{extra}"
 
     if columns is not None:
         limit = columns - 4
-        droppable = {"model", "folder", "branch", "percent"}
-        while visible_width(plain()) > limit:
-            index = next((i for i in range(len(parts) - 1, -1, -1) if parts[i][0] in droppable), None)
-            if index is None:
-                break
-            del parts[index]
+        while tail and visible_width(plain()) > limit:
+            tail.pop()
     chunks = []
-    for index, (_kind, text, color) in enumerate(parts):
-        if index:
-            chunks.append(_paint(separator, active["muted"]))
-        chunks.append(_paint(text, color))
+    for kind, text in parts:
+        if kind == "session":
+            chunks.append(_paint(f" {text} ", "#0B1020", active["accent"]))
+        elif kind == "phrase":
+            foreground, background = _mood_colors(active)
+            chunks.append(_paint(f" {text} ", foreground, background))
+        elif kind == "glyph":
+            chunks.append(_paint(text, active["accent"]))
+        else:
+            chunks.append(_paint(text, active["accent"]))
+    if tail:
+        chunks.append(_paint(secondary_sep + secondary_sep.join(part[1] for part in tail), active["muted"]))
     return "".join(chunks)
 
 
@@ -130,6 +156,9 @@ def render_banner(theme: dict, style: str, now: float | None = None, banner_at: 
     else:
         frame = frames[int(moment * fps) % len(frames)]
     rows = list(frame)
+    if style == "compact" and rows and len(rows[0]) > 48:
+        start = max(0, (len(rows[0]) - 48) // 2)
+        rows = [row[start : start + 48] for row in rows]
     if style == "compact":
         if len(rows) >= 24:
             start = len(rows) // 4
@@ -246,6 +275,7 @@ def apply_mood(active: dict, data: Path, now: float) -> dict:
     if mood.get("color"):
         shown["secondary"] = mood["color"]
     shown["moodMark"] = "✓" if mood.get("mood") == "proud" else "✗"
+    shown["moodName"] = mood.get("mood")
     return shown
 
 

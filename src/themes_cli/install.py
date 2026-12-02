@@ -82,8 +82,8 @@ def install(home: Path, pack: Path, probe=None) -> int:
     status_path.chmod(status_path.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
     command = str(status_path)
     _write_status(claude_settings, claude_doc, {"type": "command", "command": command, "refreshInterval": 1})
-    command_path = home / ".claude" / "commands" / "theme.md"
-    packaged = Path(__file__).resolve().parents[2] / "plugins" / "themes" / "commands" / "theme.md"
+    command_path = home / ".claude" / "commands" / "theme-set.md"
+    packaged = Path(__file__).resolve().parents[2] / "plugins" / "themes" / "commands" / "set.md"
     atomic_write(command_path, packaged.read_text() if packaged.is_file() else THEME_COMMAND)
     _write_status(
         cursor_settings,
@@ -132,9 +132,10 @@ def uninstall(home: Path) -> int:
         restored.append(str(ghostty))
     elif ghostty.is_file():
         _strip_ghostty(ghostty)
-    command = home / ".claude" / "commands" / "theme.md"
-    if command.is_file() and COMMAND_MARKER in command.read_text():
-        command.unlink()
+    for command_name in ("theme.md", "theme-set.md"):
+        command = home / ".claude" / "commands" / command_name
+        if command.is_file() and COMMAND_MARKER in command.read_text():
+            command.unlink()
     persona = home / ".claude" / "output-styles" / "theme-persona.md"
     if persona.is_file():
         persona.unlink()

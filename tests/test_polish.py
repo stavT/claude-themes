@@ -22,6 +22,9 @@ def test_banner_full_is_taller_than_compact():
     settled = render_banner(theme, "full", now=100, banner_at=0)
     assert settled == render_banner(theme, "full", now=11 / 8, banner_at=None)
     assert settled != full
+    import re
+    sample = re.sub(r"\033\[[0-9;]*m", "", compact.split("\n")[0])
+    assert len(sample) <= 48
 
 
 def test_check_commands_and_mood_file(tmp_path: Path):

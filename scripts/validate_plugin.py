@@ -38,9 +38,9 @@ def main() -> int:
     manifest = json.loads(manifest_path.read_text())
     if manifest.get("name") != entry["name"]:
         fail("plugin.json name must match the marketplace entry")
-    command = plugin_root / "commands" / "theme.md"
+    command = plugin_root / "commands" / "set.md"
     if not command.is_file() or "themes-cli-command" not in command.read_text():
-        fail("slash command theme.md is missing")
+        fail("slash command set.md is missing")
     hooks = json.loads((plugin_root / "hooks" / "hooks.json").read_text())
     events = hooks.get("hooks") or {}
     for event in ("PostToolUse", "PostToolUseFailure", "Stop"):

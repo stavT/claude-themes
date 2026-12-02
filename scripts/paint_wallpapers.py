@@ -26,7 +26,7 @@ def paint_spock(image: Image.Image) -> None:
     theme = json.loads((ROOT / "spock" / "theme.json").read_text())
     frame = theme["pixelArt"]["frames"][-1]
     palette = theme["pixelArt"]["palette"]
-    scale = 16
+    scale = 12
     art = Image.new("RGB", (len(frame[0]), len(frame)), (11, 16, 32))
     pixels = art.load()
     for y, row in enumerate(frame):

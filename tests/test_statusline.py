@@ -33,19 +33,25 @@ def test_render_includes_segments_and_drops_tail():
     assert "12%" not in narrow
 
 
-def test_rich_line_keeps_the_dot_until_powerline_is_on(monkeypatch):
+def test_rich_line_paints_a_mood_pill_and_a_nerd_fallback(monkeypatch):
     plain = render_line(ACTIVE, "/work/themes", "main", 12, None)
     assert "·" in plain
-    rich = render_line(
-        {**ACTIVE, "glyph": "✦", "model": "Opus", "moodMark": "✓", "muted": "#7A8BA3"},
+    assert "\ue0a0" not in plain
+    proud = render_line(
+        {**ACTIVE, "glyph": "✦", "model": "Opus", "moodMark": "✓", "moodName": "proud", "session": "bridge", "muted": "#7A8BA3"},
         "/work/themes",
         "main",
         12,
         None,
     )
-    assert "✦" in rich and "Opus" in rich and "✓" in rich
-    monkeypatch.setenv("THEMES_POWERLINE", "1")
-    assert "" in render_line(ACTIVE, "/work/themes", "main", 12, None)
+    assert "✦" in proud and "Opus" in proud and "bridge" in proud
+    assert "48;2;125;206;160" in proud
+    angry = render_line({**ACTIVE, "moodMark": "✗", "moodName": "angry", "idle": "The hypothesis does not hold."}, None, None, None, None)
+    assert "48;2;230;195;106" in angry
+    monkeypatch.setenv("THEMES_NERD", "1")
+    nerd = render_line(ACTIVE, "/work/themes", "main", 12, None)
+    assert "\ue0a0" in nerd
+    assert "\uf07b" in nerd
 
 
 def test_session_bits_cursor_and_claude_shapes():

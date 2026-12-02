@@ -8,7 +8,7 @@
   },
   "plugins": [
     {
-      "name": "themes",
+      "name": "theme",
       "source": "./plugins/themes",
       "description": "Switch a theme, show its pixel banner, and color the status line from test results.",
       "version": "0.2.0",
