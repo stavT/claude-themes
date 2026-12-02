@@ -2,7 +2,7 @@ import json
 import stat
 from pathlib import Path
 
-from themes_cli.install import PLUGIN_LINE, install
+from themes_cli.install import install
 
 
 def _pack(tmp_path: Path) -> Path:
@@ -44,7 +44,7 @@ def _pack(tmp_path: Path) -> Path:
     return tmp_path / "pack"
 
 
-def test_install_preserves_key_backs_up_once_and_prints_plugin_line(tmp_path: Path, capsys):
+def test_install_preserves_key_and_backs_up_once(tmp_path: Path, capsys):
     home = tmp_path / "home"
     settings = home / ".claude" / "settings.json"
     settings.parent.mkdir(parents=True)
@@ -63,7 +63,9 @@ def test_install_preserves_key_backs_up_once_and_prints_plugin_line(tmp_path: Pa
     script = home / ".themes" / "statusline"
     assert script.stat().st_mode & stat.S_IXUSR
     assert script.read_text().startswith("#!/usr/bin/env python3")
-    assert PLUGIN_LINE in capsys.readouterr().out
+    output = capsys.readouterr().out
+    assert "plugin install" not in output
+    assert "sytem643" not in output
 
 
 def test_broken_settings_writes_nothing(tmp_path: Path):

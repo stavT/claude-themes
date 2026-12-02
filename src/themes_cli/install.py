@@ -1,7 +1,6 @@
 import json
 import shutil
 import stat
-import subprocess
 import sys
 from pathlib import Path
 
@@ -18,7 +17,6 @@ from themes_cli.files import (
 from themes_cli.terminal_theme import ghostty_body, iterm_profile
 from themes_cli.theme import failing_contrast, load_pack
 
-PLUGIN_LINE = "claude plugin install ambiance --marketplace sytem643/claude-code-themes"
 COMMAND_MARKER = "themes-cli-command"
 THEME_COMMAND = """---
 description: List themes or switch the active one
@@ -90,9 +88,7 @@ def install(home: Path, pack: Path, probe=None) -> int:
         cursor_doc,
         {"type": "command", "command": command, "updateIntervalMs": 2000, "timeoutMs": 2000},
     )
-    stdout = probe() if probe is not None else _default_probe()
-    if stdout is None or "ambiance" not in stdout:
-        print(PLUGIN_LINE)
+    del probe
     return 0
 
 
@@ -189,11 +185,3 @@ def _strip_owned_keys(path: Path) -> None:
     atomic_write(path, json.dumps(doc, indent=2) + "\n")
 
 
-def _default_probe():
-    if shutil.which("claude") is None:
-        return None
-    try:
-        proc = subprocess.run(["claude", "plugin", "list"], capture_output=True, text=True, timeout=5, check=False)
-    except (OSError, subprocess.TimeoutExpired):
-        return None
-    return proc.stdout
