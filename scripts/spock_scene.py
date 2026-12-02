@@ -230,66 +230,78 @@ def paint(frame, error=False):
 
 
 def enterprise():
-    """Hand-drawn mascot. Saucer, secondary hull, two nacelles. Not a trace."""
+    """Side profile: saucer, neck, hull, two nacelles. Original pixels."""
     base = (
-        "................",
-        ".....aaaaaaaa...",
-        "...aaaaaaaaaaa..",
-        "..aaawwaawwaaa..",
-        "...aaaaaaaaaaa..",
-        "......ssss......",
-        "....ssssssss....",
-        "..nn......nn....",
-        ".nnnn....nnnn...",
-        "................",
+        "........................",
+        "...........rrnnnnnnnnnn.",
+        "..aaaaaaaaa.nnnnnnnnnnn.",
+        ".aaaaaaaaaaa.....pp.....",
+        ".aawwaawwaaaaa..........",
+        ".aaaaaaaaaaa.rrnnnnnnn..",
+        "..aaaaaaaaa..nnnnnnnnnn.",
+        ".......hhh.......pp.....",
+        ".........hhhhhhhhhhhhh..",
+        ".........hhhhhhhhhhhhh..",
+        "........................",
+        "........................",
     )
     glow = (
-        "................",
-        ".....aaaaaaaa...",
-        "...aaaaaaaaaaa..",
-        "..aaawwaawwaaa..",
-        "...aaaaaaaaaaa..",
-        "......ssss......",
-        "....ssssssss....",
-        "..nn......nn....",
-        ".nnnn....nnnn...",
-        ".r..........b...",
+        "........................",
+        "...........rrnnnnnnnnnn.",
+        "..aaaaaaaaa.nnnnnnnnnbb.",
+        ".aaaaaaaaaaa.....pp.....",
+        ".aawwaawwaaaaa..........",
+        ".aaaaaaaaaaa.rrnnnnnnn..",
+        "..aaaaaaaaa..nnnnnnnnbb.",
+        ".......hhh.......pp.....",
+        ".........hhhhhhhhhhhhh..",
+        ".........hhhhhhhhhhhhh..",
+        "........................",
+        "........................",
     )
     shimmer = (
-        "................",
-        ".....aaaaaaaa...",
-        "...aaaaaaaaaaa..",
-        "..aawwaawwaaaa..",
-        "...aaaaaaaaaaa..",
-        "......ssss......",
-        "....ssssssss....",
-        "..nn......nn....",
-        ".nnnn....nnnn...",
-        "..r........b....",
+        "........................",
+        "...........rrnnnnnnnnnn.",
+        "..aaaaaaaaa.nnnnnnnnbbb.",
+        ".aaaaaaaaaaa.....pp.....",
+        ".aaawwaawwaaaa..........",
+        ".aaaaaaaaaaa.rrnnnnnnn..",
+        "..aaaaaaaaa..nnnnnnnbbb.",
+        ".......hhh.......pp.....",
+        ".........hhhhhhhhhhhhh..",
+        ".........hhhhhhhhhhhhh..",
+        "........................",
+        "........................",
     )
     pulse = (
-        "................",
-        ".....aaaaaaaa...",
-        "...aaaaaaaaaaa..",
-        "..aaawwaawwaaa..",
-        "...aaaaaaaaaaa..",
-        "......ssss......",
-        "....ssssssss....",
-        "..nn......nn....",
-        ".nnnn....nnnn...",
-        "r............b..",
+        "........................",
+        "...........rrnnnnnnnnnn.",
+        "..aaaaaaaaa.nnnnnnnnnnb.",
+        ".aaaaaaaaaaa.....pp.....",
+        ".aawwaawwaaaaa..........",
+        ".aaaaaaaaaaa.rrnnnnnnn..",
+        "..aaaaaaaaa..nnnnnnnnnb.",
+        ".......hhh.......pp.....",
+        ".........hhhhhhhhhhhhh..",
+        ".........hhhhhhhhhhhhh..",
+        "........................",
+        "........................",
     )
-    failed = [row for row in glow]
-    failed[-1] = ".r..........r..."
+    failed = [row.replace("b", "r") for row in glow]
     palette = {
-        "a": "#E7EEF6",
-        "s": "#8FB4D4",
-        "w": "#F7FBFF",
-        "n": "#24344E",
-        "r": "#E06B6B",
-        "b": "#7EB6FF",
+        "a": "#ECF2F8",
+        "w": "#FFFFFF",
+        "h": "#96BAD6",
+        "n": "#BECAD8",
+        "p": "#607694",
+        "r": "#E86830",
+        "b": "#50B0FF",
     }
-    return palette, [base, glow, shimmer, pulse], failed
+    frames = [base, glow, shimmer, pulse]
+    for frame in frames:
+        if len(frame) != 12 or any(len(row) != 24 for row in frame):
+            raise SystemExit("enterprise frame is not 24 by 12")
+    return palette, frames, failed
 
 
 def scene():
