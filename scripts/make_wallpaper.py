@@ -154,44 +154,71 @@ def _smooth(edge0: float, edge1: float, value: float) -> float:
 
 
 def _grade_wave_photo(image: Image.Image, tint: tuple[int, int, int]) -> Image.Image:
-    """Darken and shift the paper toward navy. Every pixel keeps its own tone."""
+    """Pull the print down to a low key. Paper goes grey-navy, foam stays a muted cream."""
     pixels = image.load()
     tr, tg, tb = tint
+    paper_hue = (tr * 0.25 + 36, tg * 0.3 + 40, tb * 0.2 + 52)
+    foam_cap = (118.0, 110.0, 96.0)
     for y in range(image.height):
         for x in range(image.width):
             red, green, blue = [float(channel) for channel in pixels[x, y]]
             luma = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255
             warmth = (red - blue) / 255
-            paper = _smooth(0.04, 0.16, warmth) * _smooth(0.5, 0.82, luma)
-            foam = _smooth(0.8, 0.95, luma) * (1 - _smooth(0.07, 0.16, warmth))
-            shift = paper * 0.74 * (1 - foam)
-            gain = (0.34 + 0.62 * luma) * (1 - paper * 0.45) + 0.22 * paper
-            hue = (tr * 0.4 + 18, tg * 0.45 + 32, tb * 0.35 + 70)
-            mixed_r = (red * (1 - shift) + hue[0] * shift) * gain
-            mixed_g = (green * (1 - shift) + hue[1] * shift) * gain
-            mixed_b = (blue * (1 - shift) + hue[2] * shift) * gain
-            cream_r = min(255.0, red * 0.82 + 28)
-            cream_g = min(255.0, green * 0.78 + 18)
-            cream_b = min(255.0, blue * 0.62 + 8)
+            paper = _smooth(0.03, 0.14, warmth) * _smooth(0.4, 0.75, luma)
+            foam = _smooth(0.72, 0.92, luma) * (1 - _smooth(0.05, 0.16, warmth))
+            gain = 0.16 + 0.34 * (1 - luma)
+            darkened_r = red * gain
+            darkened_g = green * gain
+            darkened_b = blue * gain
+            shift = paper * 0.8 * (1 - foam * 0.35)
+            mixed_r = darkened_r * (1 - shift) + paper_hue[0] * shift
+            mixed_g = darkened_g * (1 - shift) + paper_hue[1] * shift
+            mixed_b = darkened_b * (1 - shift) + paper_hue[2] * shift
             pixels[x, y] = (
-                int(max(0.0, min(255.0, mixed_r * (1 - foam) + cream_r * foam))),
-                int(max(0.0, min(255.0, mixed_g * (1 - foam) + cream_g * foam))),
-                int(max(0.0, min(255.0, mixed_b * (1 - foam) + cream_b * foam))),
+                int(max(0.0, min(255.0, mixed_r * (1 - foam) + foam_cap[0] * foam))),
+                int(max(0.0, min(255.0, mixed_g * (1 - foam) + foam_cap[1] * foam))),
+                int(max(0.0, min(255.0, mixed_b * (1 - foam) + foam_cap[2] * foam))),
+            )
+    return image
+
+
+def _text_scrims(image: Image.Image) -> Image.Image:
+    """Darken the left text column and the footer. The print stays in its own orientation."""
+    pixels = image.load()
+    width, height = image.size
+    for y in range(height):
+        y_term = y / (height - 1)
+        bottom = _smooth(0.68, 0.92, y_term)
+        for x in range(width):
+            x_term = x / (width - 1)
+            if x_term <= 0.46:
+                left = 1.0
+            else:
+                left = 1 - _smooth(0.46, 0.60, x_term)
+            shade = 1 - (1 - left * 0.86) * (1 - bottom * 0.74)
+            red, green, blue = pixels[x, y]
+            pixels[x, y] = (
+                int(red * (1 - shade) + 5 * shade),
+                int(green * (1 - shade) + 8 * shade),
+                int(blue * (1 - shade) + 14 * shade),
             )
     return image
 
 
 def place_print(source: Path, output: Path, tint: str, quality: int) -> None:
-    """Full-bleed the print. The curl sits on the right; the calmer paper is on the left."""
-    src = Image.open(source).convert("RGB").transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-    scale = max(WIDTH / src.width, HEIGHT / src.height)
+    """Full-bleed the print in its original orientation, with the curl kept large."""
+    src = Image.open(source).convert("RGB")
+    src = src.filter(ImageFilter.GaussianBlur(radius=0.6))
+    scale = max(WIDTH / src.width, HEIGHT / src.height) * 1.12
     resized = src.resize((round(src.width * scale), round(src.height * scale)), Image.Resampling.LANCZOS)
-    left = max(0, (resized.width - WIDTH) // 2)
-    overflow = max(0, resized.height - HEIGHT)
-    top = int(overflow * 0.36)
+    left = int((resized.width - WIDTH) * 0.18)
+    overflow = resized.height - HEIGHT
+    top = int(overflow * 0.34)
     image = resized.crop((left, top, left + WIDTH, top + HEIGHT))
     image = _grade_wave_photo(image, _hex(tint))
+    image = image.filter(ImageFilter.MedianFilter(size=3))
     image = _vignette(image)
+    image = _text_scrims(image)
     output.parent.mkdir(parents=True, exist_ok=True)
     image.save(output, "JPEG", quality=quality, optimize=True)
 

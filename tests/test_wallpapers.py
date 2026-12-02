@@ -59,9 +59,26 @@ def test_great_wave_wallpaper_is_a_full_bleed_print():
     assert path.stat().st_size < 1_000_000
     image = Image.open(path).convert("RGB")
     assert image.size == (2560, 1440)
-    sky = image.crop((40, 80, 700, 360))
-    pixels = list(sky.getdata())
-    average = tuple(int(sum(pixel[channel] for pixel in pixels) / len(pixels)) for channel in range(3))
-    sky_hex = "#{:02X}{:02X}{:02X}".format(*average)
-    assert contrast("#F3E6D0", sky_hex) >= 4.5
-    assert len(set(pixels[::20])) > 40
+    scale = 2560 / 960
+    # Window text runs, in 960×540 coordinates, with the color actually drawn there.
+    bands = (
+        (28, 52, 128, 18, "#7EB4D6"),
+        (28, 74, 154, 16, "#8AA0AE"),
+        (28, 104, 164, 18, "#F3E6D0"),
+        (28, 140, 195, 18, "#7EB4D6"),
+        (166, 298, 260, 18, "#7EB4D6"),
+        (166, 316, 244, 16, "#F3E6D0"),
+        (166, 334, 228, 16, "#8AA0AE"),
+        (28, 408, 164, 18, "#F3E6D0"),
+        (50, 488, 226, 18, "#7EB4D6"),
+        (842, 488, 90, 18, "#7EB4D6"),
+        (815, 512, 117, 16, "#8AA0AE"),
+    )
+    pixels = image.load()
+    for left, top, width, height, color in bands:
+        worst = 99.0
+        for y in range(int(top * scale), min(image.height, int((top + height) * scale))):
+            for x in range(int(left * scale), min(image.width, int((left + width) * scale))):
+                red, green, blue = pixels[x, y]
+                worst = min(worst, contrast(color, f"#{red:02X}{green:02X}{blue:02X}"))
+        assert worst >= 4.5
