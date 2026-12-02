@@ -115,15 +115,15 @@ def window(state: dict) -> Image.Image:
         text(draw, (28, 140), body, body_color, 16)
     frame = FRAMES[state.get("frame", 1)]
     scale = 4
-    mascot_y = 312
+    mascot_y = 328
     blit_mascot(image, frame, (28, mascot_y), scale)
     card_x = 28 + len(frame[0]) * scale + 18
-    text(draw, (card_x, mascot_y + 8), "SPOCK", ACCENT, 16)
+    text(draw, (card_x, mascot_y + 2), "SPOCK", ACCENT, 16)
     tag = " · " + THEME["tagline"]
-    text(draw, (card_x + line_width(draw, "SPOCK", 16), mascot_y + 8), tag, SECONDARY, 16)
+    text(draw, (card_x + line_width(draw, "SPOCK", 16), mascot_y + 2), tag, SECONDARY, 16)
     quote = state.get("quote", THEME["quotes"][0])
-    text(draw, (card_x, mascot_y + 32), f"“{quote}”", FG, 15)
-    text(draw, (card_x, mascot_y + 54), "/theme:set to switch · hide", MUTED, 14)
+    text(draw, (card_x, mascot_y + 20), f"“{quote}”", FG, 15)
+    text(draw, (card_x, mascot_y + 38), "/theme:set to switch · hide", MUTED, 14)
     rule = (90, 104, 128)
     draw.line((28, 400, WIDTH - 28, 400), fill=rule, width=1)
     typed = state.get("input", "")
